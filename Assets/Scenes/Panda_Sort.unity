@@ -522,6 +522,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226333129}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &344914898 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7029948723529949830, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
+  m_PrefabInstance: {fileID: 1607613992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &344914899
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344914898}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 42.459846, y: 42.459843, z: 0}
+  m_Center: {x: 21.229923, y: -21.229921, z: 0}
 --- !u!1 &376471435
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,27 +938,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!65 &439465761
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1607613994}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 41.17695, y: 0.0000017999016, z: 41.17695}
-  m_Center: {x: -0.000016212463, y: 0.00000014999173, z: 3.4314108}
 --- !u!1 &523085792
 GameObject:
   m_ObjectHideFlags: 0
@@ -3944,7 +3949,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6769948961182576610, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -6769948961182576610, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3977,6 +3982,10 @@ PrefabInstance:
     - target: {fileID: -1760714182489039777, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -1117200123045353136, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1117200123045353136, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -4037,18 +4046,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -4986469602309673917, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1607614000}
-    - targetCorrespondingSourceObject: {fileID: -1117200123045353136, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -7029948723529949830, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 439465761}
+      addedObject: {fileID: 344914899}
   m_SourcePrefab: {fileID: 100100000, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
 --- !u!4 &1607613993 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
-  m_PrefabInstance: {fileID: 1607613992}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1607613994 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -1117200123045353136, guid: 6c7197659d84d8d42b3ea42b865db13a, type: 3}
   m_PrefabInstance: {fileID: 1607613992}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1607613995 stripped
@@ -5150,6 +5154,18 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
       propertyPath: m_Name
       value: Panda_Toys
+      objectReference: {fileID: 0}
+    - target: {fileID: 5701141332351658234, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.812
+      objectReference: {fileID: 0}
+    - target: {fileID: 5701141332351658234, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.034
+      objectReference: {fileID: 0}
+    - target: {fileID: 5701141332351658234, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.068
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

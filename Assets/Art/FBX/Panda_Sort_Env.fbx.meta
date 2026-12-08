@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 64af45957c5fdd641b80ff370972df0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Panda_Atlas_1
     second: {fileID: 2100000, guid: 0dd0b73d972fbb84aadbee247e450fbf, type: 2}
   - first:
