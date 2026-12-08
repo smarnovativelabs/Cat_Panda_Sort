@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Panda_Atlas_png
     second: {fileID: 2100000, guid: 6b1f55e7e7984544d845e8e250f86e0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: emission
+    second: {fileID: 2100000, guid: 3026fb0e1baef094298bb28c030a507a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
