@@ -3,7 +3,12 @@ guid: dfeddb4c595b3bd47b59abb6463b11a4
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Panda_Racks
+    second: {fileID: 2100000, guid: b15ce18341810ea4ab5ed6a3d9e627a0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
