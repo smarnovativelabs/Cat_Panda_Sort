@@ -1,0 +1,926 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Unity.Cinemachine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.LowLevel;
+using UnityEngine.PlayerLoop;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace CatPanda.Editor
+{
+    // Run in a batch editor without -quit. The editor exits after the normal Play Mode lifecycle.
+    [InitializeOnLoad]
+    public static class PandaPlayAcceptance
+    {
+        const string Key = "CatPanda.QA.Play.";
+        const string Intro = "CatPanda.Intro.Floor1", Language = "CatPanda.Language.v1";
+        static readonly string[] IntKeys = { Intro, "CatPanda.Event.floor_start", "CatPanda.Event.first_pick", "CatPanda.Event.first_place",
+            "CatPanda.TutorialStep","CatPanda.TutorialViewed","CatPanda.ReducedMotion" };
+        static readonly string[] StringKeys = { Language, "CatPanda.Quality", "CatPanda.PendingEarnedReward" };
+        static bool sawOpening;
+        static readonly HashSet<string> observed=new HashSet<string>();
+        static void Observe(string name,string context,double value){observed.Add(name);}
+        static bool hasRenderHook;
+        static readonly Queue<string> pendingCaptures=new Queue<string>();
+        static int step, firstFrame, destinationRack;
+        static double nextStep;
+        static PandaOpening fastOpening, slowOpening;
+        static bool fastHandedOff, slowHandedOff;
+        static int setupFrames, lastSetupFrame=-1;
+        static string captureDirectory => Environment.GetEnvironmentVariable("CATPANDA_QA_CAPTURE_DIR");
+
+        static PandaPlayAcceptance()
+        {
+            EditorApplication.update += Tick;
+            EditorApplication.playModeStateChanged += PlayChanged;
+            Application.logMessageReceived += OnLog;
+        }
+
+        public static void Run()
+        {
+            if (!Application.isBatchMode) throw new InvalidOperationException("Use a batch editor to isolate this run.");
+            var scene = AssetDatabase.LoadAssetAtPath<SceneAsset>(PandaBoot.StartScene);
+            if (!scene) throw new FileNotFoundException("Missing configured bootstrap.", PandaBoot.StartScene);
+            if (!string.IsNullOrWhiteSpace(captureDirectory))
+            {
+                Directory.CreateDirectory(captureDirectory);
+                foreach (var name in new[] { "intro", "gameplay", "settings", "pause", "store", "catalogue", "guide", "placed" })
+                    if (File.Exists(CapturePath(name))) throw new IOException("Choose an empty capture directory to preserve earlier evidence.");
+            }
+            foreach (string k in IntKeys) SavePref(k, false);
+            foreach (string k in StringKeys) SavePref(k, true);
+            foreach(string key in IntKeys)PlayerPrefs.DeleteKey(key);
+#if CATPANDA_LIVE_SERVICES
+            SessionState.SetBool(SupplyCommerce.SuppressEditorServicesKey,true);
+#endif
+            PlayerPrefs.DeleteKey("CatPanda.PendingEarnedReward");
+            PlayerPrefs.DeleteKey(Language);
+            PlayerPrefs.Save();
+            string journal = Path.Combine(Application.temporaryCachePath, "panda-play-" + Guid.NewGuid().ToString("N") + ".journal");
+            SessionState.SetString(Key + "journal", journal);
+            Environment.SetEnvironmentVariable("CATPANDA_QA_JOURNAL", journal);
+            SessionState.SetString(Key + "startScene", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            SessionState.SetBool(Key + "active", true);
+            SessionState.SetBool(Key + "finishing", false);
+            SessionState.SetString(Key + "error", "");
+            SessionState.SetFloat(Key + "deadline", (float)(EditorApplication.timeSinceStartup + 240));
+            EditorSceneManager.playModeStartScene = scene;
+            EditorSceneManager.OpenScene(PandaBoot.StartScene);
+            EditorApplication.EnterPlaymode();
+        }
+
+        static void SavePref(string key, bool text)
+        {
+            SessionState.SetBool(Key + key + ".exists", PlayerPrefs.HasKey(key));
+            if (text) SessionState.SetString(Key + key, PlayerPrefs.GetString(key));
+            else SessionState.SetInt(Key + key, PlayerPrefs.GetInt(key));
+        }
+        static void RestorePref(string key, bool text)
+        {
+            if (!SessionState.GetBool(Key + key + ".exists", false)) PlayerPrefs.DeleteKey(key);
+            else if (text) PlayerPrefs.SetString(key, SessionState.GetString(Key + key, ""));
+            else PlayerPrefs.SetInt(key, SessionState.GetInt(Key + key, 0));
+        }
+        static void OnLog(string message, string stack, LogType type)
+        {
+            // Unity Search 6000.3 can throw during the editor's own project-index refresh.
+            // Its editor-only task is independent of scenes and the running player.
+            if (stack != null && stack.Contains("UnityEditor.Search.SearchDatabase")) return;
+            if (type == LogType.Exception && SessionState.GetBool(Key + "active", false) &&
+                string.IsNullOrEmpty(SessionState.GetString(Key + "error", "")))
+                SessionState.SetString(Key + "error", message + "\n" + stack);
+        }
+        static void Tick()
+        {
+            if (!SessionState.GetBool(Key + "active", false) || SessionState.GetBool(Key + "finishing", false)) return;
+            try
+            {
+                string error = SessionState.GetString(Key + "error", "");
+                if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException(error);
+                Require(EditorApplication.timeSinceStartup < SessionState.GetFloat(Key + "deadline", 0),
+                    "Timed out in Play Mode smoke stage " + step + ".");
+                if (!EditorApplication.isPlaying || pendingCaptures.Count>0) return;
+                RunFrame();
+            }
+            catch (Exception e) { Finish(e.ToString()); }
+        }
+        static void RunFrame()
+        {
+            if (step == 0)
+            {
+                PandaServices.EventObserved-=Observe;PandaServices.EventObserved+=Observe;
+                var boot = PandaBoot.Active;
+                if (boot && !sawOpening && boot.GetComponentInChildren<CinemachineCamera>() &&
+                    boot.GetComponentInChildren<CinemachineImpulseSource>() && boot.GetComponentInChildren<CinemachineBrain>())
+                {
+                    sawOpening = true;
+                    nextStep = EditorApplication.timeSinceStartup + .35;
+                }
+                if (sawOpening && boot && EditorApplication.timeSinceStartup >= nextStep)
+                {
+                    Capture("intro");
+                    step = 1;
+                }
+                return;
+            }
+            if (step == 1)
+            {
+                var entry = Object.FindFirstObjectByType<PandaFloorEntry>();
+                if (entry && !entry.Ready && entry.World)
+                {
+                    Require(!entry.Playable && !entry.Player.enabled && !entry.View.enabled,
+                        "Player or gameplay camera became active during first-view setup.");
+                    if (lastSetupFrame!=Time.frameCount){setupFrames++;lastSetupFrame=Time.frameCount;}
+                }
+                if (!entry || !entry.Playable || PandaBoot.Active) return;
+                var languageRoot=GameObject.Find("Modal backdrop");
+                if(!PlayerPrefs.HasKey(Language))
+                {
+                    if(!languageRoot)return;
+                    ButtonIn("Cat Panda services UI","en").onClick.Invoke();
+                }
+                if(GameObject.Find("Modal backdrop"))return;
+                Require(SceneManager.GetActiveScene().path == PandaBoot.ShopScene && entry.Ready &&
+                    entry.World.FirstViewReady && entry.View.enabled && Camera.main == entry.View && entry.Player.enabled,
+                    "The bootstrap did not hand control to the shop camera, renderer and player.");
+                Require(entry.Floor.ToyCount == 6600 && entry.Floor.PlacedCount == 0, "Unexpected starting inventory.");
+                nextStep = EditorApplication.timeSinceStartup + .8;
+                firstFrame = Time.frameCount;
+                step = 2;
+                return;
+            }
+            if (EditorApplication.timeSinceStartup < nextStep || Time.frameCount <= firstFrame) return;
+            if (step == 2)
+            {
+                VerifyProgress(0);
+                VerifyRackMarker(true);
+                Capture("gameplay");
+                firstFrame = Time.frameCount;
+                nextStep = EditorApplication.timeSinceStartup + .2;
+                step = 5;
+            }
+            else if (step == 5)
+            {
+                ButtonIn("Sorting HUD","Pause").onClick.Invoke();
+                firstFrame = Time.frameCount;
+                nextStep = EditorApplication.timeSinceStartup + .55;
+                step = 3;
+            }
+            else if (step == 3)
+            {
+                Capture("pause");nextStep=EditorApplication.timeSinceStartup+.35;step=22;return;
+            }
+            else if(step==22)
+            {
+                ButtonIn("Cat Panda services UI","Settings").onClick.Invoke();
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.45;step=23;return;
+            }
+            else if(step==23)
+            {
+                var close = ButtonIn("Cat Panda services UI", "Close");
+                Require(GameObject.Find("Modal backdrop") && close.interactable, "Settings did not open a usable modal.");
+                ButtonIn("Cat Panda services UI","Reduced motion").onClick.Invoke();
+                Require(PlayerPrefs.GetInt("CatPanda.ReducedMotion")==1,"Reduced motion was not saved.");
+                ButtonIn("Cat Panda services UI","Reduced motion").onClick.Invoke();
+                Require(PlayerPrefs.GetInt("CatPanda.ReducedMotion")==0,"Reduced motion could not be turned off.");
+                Capture("settings");
+                // Leave the modal painted through a complete frame so the asynchronous screenshot includes it.
+                firstFrame = Time.frameCount;
+                nextStep = EditorApplication.timeSinceStartup + .5;
+                step = 4;
+            }
+            else if (step == 4)
+            {
+                if (!string.IsNullOrWhiteSpace(captureDirectory))
+                    foreach (var name in new[] { "intro", "gameplay", "settings" })
+                        if (!File.Exists(CapturePath(name)) || new FileInfo(CapturePath(name)).Length < 1000) return;
+                ButtonIn("Cat Panda services UI", "Close").onClick.Invoke();
+                var cover=GameObject.Find("Modal backdrop");
+                Require(cover && !cover.GetComponent<CanvasGroup>().interactable,"Animated close left controls enabled.");
+                firstFrame=Time.frameCount;step=26;
+            }
+            else if(step==26)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                ButtonIn("Sorting HUD","Pause").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Settings").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Language").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","pl").onClick.Invoke();
+                firstFrame=Time.frameCount;step=27;
+            }
+            else if(step==27)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                ButtonIn("Sorting HUD","Pause").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Settings").onClick.Invoke();
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.45;step=28;
+            }
+            else if(step==28)
+            {
+                Require(PandaServices.Language=="pl","Language picker did not apply Polish.");
+                VerifyRackMarker(true);
+                Require(ButtonIn("Cat Panda services UI","Privacy").GetComponentInChildren<Text>().text!="Privacy options","Privacy remained in English.");
+                Capture("settings-pl");firstFrame=Time.frameCount;step=29;
+            }
+            else if(step==29)
+            {
+                ButtonIn("Cat Panda services UI","Language").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","en").onClick.Invoke();
+                firstFrame=Time.frameCount;step=15;
+            }
+            else if(step==15)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                ButtonIn("Sorting HUD","Store").onClick.Invoke();
+                Require(ButtonIn("Cat Panda services UI","Close"),"HUD Store did not open.");
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.55;step=24;return;
+            }
+            else if(step==24)
+            {
+                var scroll=GameObject.Find("Store viewport").GetComponent<ScrollRect>();
+                ButtonIn("Cat Panda services UI","Next").onClick.Invoke();
+                Require(scroll.horizontalNormalizedPosition>.4f,"Store navigation did not reveal more products.");
+                ButtonIn("Cat Panda services UI","Previous").onClick.Invoke();
+                Require(scroll.content.childCount==6 && scroll.horizontalNormalizedPosition<.01f,"Store catalogue or its return position was incorrect.");
+                Capture("store");firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.25;step=25;return;
+            }
+            else if(step==25)
+            {
+                ButtonIn("Cat Panda services UI","Close").onClick.Invoke();
+                firstFrame=Time.frameCount;step=18;
+            }
+            else if(step==18)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                ButtonIn("Sorting HUD","Refill Search").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Bundle Search").onClick.Invoke();
+                Require(PandaServices.Instance.Player.GetComponentInParent<PandaFloorEntry>().Floor.SupplyBalance("Search")==5,"HUD refill did not buy the five-use bundle.");
+                ButtonIn("Cat Panda services UI","Store").onClick.Invoke();
+                Require(ButtonIn("Cat Panda services UI","Restore"),"Refill shortcut did not open the store.");
+                ButtonIn("Cat Panda services UI","Close").onClick.Invoke();
+                firstFrame=Time.frameCount;step=16;
+            }
+            else if(step==16)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                ButtonIn("Sorting HUD", "Floor progress • All items").onClick.Invoke();
+                firstFrame = Time.frameCount;
+                nextStep = EditorApplication.timeSinceStartup + .55;
+                step = 6;
+            }
+            else if (step == 6)
+            {
+                Capture("catalogue");
+                firstFrame = Time.frameCount;
+                nextStep = EditorApplication.timeSinceStartup + .25;
+                step = 7;
+            }
+            else if (step == 7)
+            {
+                if (!string.IsNullOrWhiteSpace(captureDirectory) && !File.Exists(CapturePath("catalogue"))) return;
+                var entry = Object.FindFirstObjectByType<PandaFloorEntry>();
+                var floor = entry.Floor;
+                var portraits = new HashSet<Sprite>();
+                for (int page = 0; page < 5; page++)
+                {
+                    int shown = 0;
+                    foreach (var image in GameObject.Find("Modal backdrop").GetComponentsInChildren<Image>())
+                    {
+                        if (image.name != "Front portrait") continue;
+                        Require(image.sprite && image.preserveAspect && portraits.Add(image.sprite), "Catalogue portrait duplicated, absent, or distorted.");
+                        shown++;
+                    }
+                    Require(shown == 5, "Catalogue should show five front portraits per page.");
+                    var next = ButtonIn("Cat Panda services UI", "Next");
+                    Require(next.interactable == (page < 4), "Incorrect catalogue paging limit.");
+                    if (next.interactable) next.onClick.Invoke();
+                }
+                ButtonIn("Cat Panda services UI", "Close").onClick.Invoke();
+                firstFrame=Time.frameCount;step=17;
+            }
+            else if(step==17)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var floor=entry.Floor;
+                var services = PandaServices.Instance;
+                int start = floor.SupplyBalance("Search");
+                const string receipt = "qa-repeat-earned-reward";
+                Require(services.JournalReward(SupplyKind.Search, 1, receipt) &&
+                    services.JournalReward(SupplyKind.Search, 1, receipt) && floor.SupplyBalance("Search") == start + 1,
+                    "Two calls for an earned reward did not result in exactly one credit.");
+                Vector3 eye = entry.View.transform.position;
+                int hit = entry.World.AimToy(entry.View.ViewportPointToRay(new Vector3(.5f, .5f)), 3.5f);
+                Require(hit == 0, "The starting camera does not target the starter panda within pickup reach.");
+                VerifyToyScale(entry,hit,1.5f);
+                int nearest = 0;
+                for (int r = 1; r < floor.RackCount; r++)
+                {
+                    if ((floor.RackBase(r)-eye).sqrMagnitude < (floor.RackBase(nearest)-eye).sqrMagnitude) nearest = r;
+                }
+                var sight = entry.World.GetRackBounds(nearest).center + Vector3.up * .25f - eye;
+                Require(entry.World.AimToy(new Ray(eye, sight.normalized), sight.magnitude)<0,
+                    "A floor toy blocks the view of the nearest rack from spawn.");
+                ButtonIn("Sorting HUD", "Interact").onClick.Invoke();
+                Require(floor.SelectedId==hit && floor.InventoryCount==1, "The HUD pickup failed on the targeted starter panda.");
+                ButtonIn("Sorting HUD","Satchel").onClick.Invoke();
+                ButtonIn("Sorting HUD","Select held toy").onClick.Invoke();
+                Require(floor.SelectedId==hit && !GameObject.Find("Carried toys"),"Inventory selection did not return to the held toy.");
+                ButtonIn("Sorting HUD","Rack guide").onClick.Invoke();
+                destinationRack=entry.Player.GuidedRack;
+                var marker=GameObject.Find("Rack route marker");
+                Require(marker && destinationRack>=0 && floor.CanPlace(hit,destinationRack) &&
+                    marker.transform.Find("Direction arrow").GetComponent<Image>().enabled,
+                    "Guide did not show a directional arrow to an eligible rack after pickup.");
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.2;step=11;
+            }
+            else if(step==11)
+            {
+                Capture("cue-direction");
+                firstFrame=Time.frameCount;step=51;
+            }
+            else if(step==51)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var eye=entry.View.transform.position;
+                // Use a deterministic legal position on the same rack approach a player can walk down.
+                // The next ordinary gameplay update performs the real obstacle and rack hit tests.
+                var target=entry.World.GetRackBounds(destinationRack).center;
+                var forward=entry.View.transform.forward;
+                var approach=target-forward*((eye.y-target.y)/-forward.y);
+                approach.y=entry.Player.transform.position.y;
+                entry.Player.SetEditorView(approach,entry.World.RackPosition(destinationRack));
+                firstFrame=Time.frameCount;
+                nextStep=EditorApplication.timeSinceStartup+.45;
+                step=8;
+            }
+            else if (step==8)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var aim=entry.View.ViewportPointToRay(new Vector3(.5f,.5f));
+                Require(entry.World.AimRack(aim,3.5f)==destinationRack,"The deterministic approach missed the destination rack.");
+                var marker=GameObject.Find("Rack route marker");
+                var pin=marker?marker.transform.Find("Rack pin").GetComponent<Image>():null;
+                Require(pin && pin.enabled && entry.Player.GuidedRack==destinationRack,
+                    "Arrival did not pin the rack that the player can place into.");
+                Capture("guide");
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.25;step=12;
+            }
+            else if(step==12)
+            {
+                if(!string.IsNullOrWhiteSpace(captureDirectory)&&!File.Exists(CapturePath("guide")))return;
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                ButtonIn("Sorting HUD","Interact").onClick.Invoke();
+                Require(entry.Floor.PlacedCount==1 && entry.Floor.RackFilled(destinationRack)==1 && entry.Floor.InventoryCount==0,
+                    "The real HUD Place action did not update ownership and rack count.");
+                Require(entry.Player.GuidedRack<0 && !GameObject.Find("Rack route marker"),"Empty hands retained the old rack guide.");
+                firstFrame=Time.frameCount;
+                nextStep=EditorApplication.timeSinceStartup+.55;
+                step=9;
+            }
+            else if (step==9)
+            {
+                VerifyProgress(1f/6600f);
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                VerifyRackMarker(false,entry.Floor.RackSlots(destinationRack));
+                VerifyToyScale(entry,0,1f);
+                Capture("placed");
+                firstFrame=Time.frameCount;
+                nextStep=EditorApplication.timeSinceStartup+.25;
+                step=10;
+            }
+            else if (step==10)
+            {
+                if (!string.IsNullOrWhiteSpace(captureDirectory) && !File.Exists(CapturePath("placed"))) return;
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                Require(PlayerPrefs.GetInt("CatPanda.TutorialStep",-1)==4,"Placement did not advance the guided lesson.");
+                for(int i=0;i<3;i++)ButtonIn("Cat Panda services UI","Tutorial action").onClick.Invoke();
+                Require(entry.Floor.SupplyBalance("Cash")==173 && PlayerPrefs.GetInt("CatPanda.TutorialViewed")==1,
+                    "Guided completion did not grant the one-time bonus.");
+                foreach(var name in new[]{"tutorial_begin","tutorial_step","tutorial_complete","floor_start","first_pick","first_place","rack_assigned","booster_used"})
+                    Require(observed.Contains(name),"Missing gameplay event: "+name);
+                ButtonIn("Sorting HUD","Pause").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Settings").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Help").onClick.Invoke();
+                ButtonIn("Cat Panda services UI","Replay tutorial").onClick.Invoke();
+                firstFrame=Time.frameCount;step=19;
+            }
+            else if(step==19)
+            {
+                if(GameObject.Find("Modal backdrop")||!GameObject.Find("Guided tutorial"))return;
+                ButtonIn("Cat Panda services UI","Tutorial action").onClick.Invoke();
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                Require(!GameObject.Find("Guided tutorial")&&entry.Floor.SupplyBalance("Cash")==173&&observed.Contains("tutorial_skip"),
+                    "Skipping the replay left a tutorial running or changed the wallet.");
+                Debug.Log("PANDA_SERVICES_PLAY_PASS | first-run language, Reduced motion, modal input lock, HUD store, cash refill, tutorial actions, replay/skip and eight gameplay event triggers");
+                Debug.Log("PANDA_PLAY_ACCEPTANCE_PASS | real bootstrap, Cinemachine camera/impulse setup, playable first view, 6600 stock, HUD settings open/close, 25 unique catalogue portraits, idempotent earned reward, actual HUD Pick, rack guide arrow, arrival pin, Place, guide clear, bound rack | near=" +
+                    entry.World.NearInstances + " cells=" + entry.World.VisibleCells);
+                fastOpening=CreateLoadingProbe();
+                slowOpening=CreateLoadingProbe();
+                Require(!HintVisible(fastOpening) && !HintVisible(slowOpening),"Fast load flashed a hint upon reaching black.");
+                fastOpening.Reveal(entry.View,()=>fastHandedOff=true);
+                Require(!fastHandedOff,"Control returned at the start of the fast reveal.");
+                nextStep=EditorApplication.timeSinceStartup+.65;
+                firstFrame=Time.frameCount;step=13;
+            }
+            else if(step==13)
+            {
+                Require(!HintVisible(fastOpening) && HintVisible(slowOpening),"Black-screen loading hint did not distinguish a quick reveal from a longer wait.");
+                slowOpening.Reveal(Object.FindFirstObjectByType<PandaFloorEntry>().View,()=>slowHandedOff=true);
+                Require(!HintVisible(slowOpening) && !slowHandedOff,"Loading hint or control remained active at the start of the slow reveal.");
+                firstFrame=Time.frameCount;step=14;
+            }
+            else if(step==14)
+            {
+                Require(!HintVisible(fastOpening) && !HintVisible(slowOpening),"Loading hint reappeared during a reveal.");
+                if(!fastHandedOff || !slowHandedOff)return;
+                Object.Destroy(fastOpening.gameObject);
+                Object.Destroy(slowOpening.gameObject);
+                Debug.Log("PANDA_LOADING_HANDOFF_PASS | fast reveal hid loading, slow wait showed it; controls followed fade | setup frames observed="+setupFrames);
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                entry.Player.SetMenu(true);
+                brushToy=1;
+                var point=entry.Floor.DisplayCenter(brushToy);
+                Require(entry.World.TryEditorDisplayMatrix(brushToy,out dryPose),"Missing loose toy for wave check.");
+                Require(entry.World.WalkThrough(point,point,.2f)==0,"Standing still started a brush.");
+                Require(entry.World.WalkThrough(point+Vector3.right*3,point,.2f)==0,"Teleport started a brush.");
+                entry.World.WalkThrough(point+Vector3.right*.48f,point,.16f);
+                Require(entry.World.TryEditorDisplayMatrix(brushToy,out var pressed)&&pressed!=dryPose,"Contact failed to press the loose toy.");
+                brushHits=0;firstFrame=Time.frameCount;step=30;
+            }
+            else if(step==30)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var point=entry.Floor.DisplayCenter(brushToy);
+                var cue=entry.World.WalkThrough(point+Vector3.right*.48f,point,.16f);
+                if(cue>0){Require(cue<=.251f,"Brush gain exceeded its limit.");brushHits++;}
+                if(++brushSamples<5){nextStep=EditorApplication.timeSinceStartup+.17;return;}
+                Require(brushHits==1,"A short sequence of contacts should play one quiet brush.");
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.60;step=31;
+            }
+            else if(step==31)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                Require(entry.World.TryEditorDisplayMatrix(brushToy,out var settled)&&settled==dryPose,"Contact moved the saved rest pose.");
+                Require(Resources.Load<AudioClip>("CatPanda/ActionAudio/PlushBrush"),"Missing brush recording.");
+                Debug.Log("PANDA_CONTACT_PASS | loose mesh pressed, returned to rest; idle and teleport silent; nearby contacts coalesced to one soft cue");
+                if(string.IsNullOrWhiteSpace(captureDirectory)){CheckReturnVisit();return;}
+                var hud=GameObject.Find("Sorting HUD");if(hud)hud.SetActive(false);
+                SpillView(entry,new Vector3(-5.2f,2.05f,31.1f),new Vector3(-6.62f,.06f,33.83f));
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.6;step=32;
+            }
+            else if(step==32)
+            {
+                Capture("spill-close");firstFrame=Time.frameCount;step=33;
+            }
+            else if(step==33)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                SpillView(entry,new Vector3(-3.25f,2.85f,29.40f),new Vector3(-6.8f,.10f,33.45f));
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.6;step=34;
+            }
+            else if(step==34)
+            {
+                Capture("spill-overview");firstFrame=Time.frameCount;step=35;
+            }
+            else if(step==35)CheckReturnVisit();
+            else if(step==36)
+            {
+                var boot=PandaBoot.Active;
+                if(boot)Require(!boot.GetComponentInChildren<CinemachineCamera>(true),"Returning player saw the rack-fall shot twice.");
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                if(boot||!entry||!entry.Playable)return;
+                Require(entry.Floor.Restored&&entry.Floor.PlacedCount==1,"Return visit did not restore the sorted toy.");
+                Debug.Log("PANDA_RETURN_VISIT_PASS | second Bootstrap launch bypassed the Cinemachine fall and restored the playable floor");
+                int variant=entry.Floor.RackType(destinationRack);
+                int next=entry.Floor.NearestLoose(variant,entry.Player.transform.position);
+                Require(entry.Floor.Pick(next),"Missing second toy for the rack-limit HUD test.");
+                float nearest=float.MaxValue;
+                for(int r=0;r<entry.Floor.RackCount;r++)
+                {
+                    if(entry.Floor.IsIslandBin(r)||entry.Floor.IsTallShelf(r)||entry.Floor.Placement(next,r)!=PandaPlacement.Limit)continue;
+                    float distance=(entry.Floor.RackBase(r)-entry.Floor.RackBase(destinationRack)).sqrMagnitude;
+                    if(distance<nearest){nearest=distance;blockedBoard=r;}
+                }
+                Require(blockedBoard>=0,"No adjacent empty wall bin for the rack-limit HUD test.");
+                var approach=entry.Floor.RackBase(blockedBoard)+entry.Floor.RackRotation(blockedBoard)*Vector3.forward*1.8f;
+                approach.y=entry.Player.transform.position.y;
+                entry.Player.SetEditorView(approach,entry.World.RackPosition(blockedBoard));
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.40;step=43;
+            }
+            else if(step==43)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var hint=GameObject.Find("Target name").GetComponent<Text>();
+                var limit=PandaServices.Translate("Rack limit reached");
+                Require(hint.text==limit,"Wrong limit hint at aim: "+hint.text);
+                Require(entry.World.EditorGhostRack<0,"A quota-blocked empty rack showed a slot preview.");
+                int held=entry.Floor.SelectedId;
+                ButtonIn("Sorting HUD","Interact").onClick.Invoke();
+                Require(GameObject.Find("Status").GetComponent<Text>().text==limit && held>=0 && entry.Floor.SelectedId==held &&
+                    entry.Floor.RackType(blockedBoard)<0 && entry.Player.GuidedRack==destinationRack,"Limit tap changed ownership or missed the matching rack guide.");
+                Debug.Log("PANDA_RACK_LIMIT_HUD_PASS | short hint on aim and tap, held item preserved, matching rack pinned or indicated");
+                if(string.IsNullOrWhiteSpace(captureDirectory)){BeginCueChecks(entry);return;}
+                entry.Player.enabled=false;
+                var hud=GameObject.Find("Sorting HUD");if(hud)hud.SetActive(false);
+                BoardView(entry,destinationRack,1,false);
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.4;step=37;
+            }
+            else if(step==37){Capture("rack-wall");firstFrame=Time.frameCount;step=38;}
+            else if(step==38)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var floor=entry.Floor;
+                for(islandBoard=0;islandBoard<floor.RackCount;islandBoard++)if(floor.IsIslandBin(islandBoard))break;
+                int toy=floor.NearestLoose(0,floor.RackBase(islandBoard));
+                Require(floor.Pick(toy)&&floor.Place(toy,islandBoard,out _),"Could not bind the island board.");
+                BoardView(entry,islandBoard,1,true);
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.4;step=39;
+            }
+            else if(step==39){Capture("rack-island");firstFrame=Time.frameCount;step=40;}
+            else if(step==40)
+            {
+                BoardView(Object.FindFirstObjectByType<PandaFloorEntry>(),islandBoard,-1,true);
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.4;step=41;
+            }
+            else if(step==41)
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var p=entry.World.RackPosition(islandBoard);
+                var sign=Array.Find(Object.FindObjectsByType<PandaRackSign>(FindObjectsSortMode.None),s=>(s.transform.position-p).sqrMagnitude<.0001f);
+                Require(sign && sign.Amount=="1/"+entry.Floor.RackSlots(islandBoard) &&
+                    entry.World.AimRack(new Ray(p-entry.Floor.RackRotation(islandBoard)*Vector3.forward*2f,entry.Floor.RackRotation(islandBoard)*Vector3.forward),3f)==islandBoard,
+                    "Opposite aisle lost its island target or count.");
+                Capture("rack-island-reverse");firstFrame=Time.frameCount;step=42;
+            }
+            else if(step==42 && File.Exists(CapturePath("rack-island-reverse")))
+            {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var floor=entry.Floor;
+                int type=floor.RackType(destinationRack);
+                for(int id=0;id<floor.ToyCount;id++)
+                {
+                    if(floor.ToyType(id)!=type||floor.ToyState(id)==PandaDisplayState.Placed)continue;
+                    if(floor.ToyState(id)==PandaDisplayState.Loose)Require(floor.Pick(id),"Full board fixture pickup failed.");
+                    Require(floor.Place(id,destinationRack,out _),"Full board fixture placement failed.");
+                }
+                Require(floor.RackFilled(destinationRack)==floor.RackSlots(destinationRack) &&
+                    entry.World.RackPosition(destinationRack).y-.35f>floor.RackStockTop(destinationRack),"Filled stock hid its board.");
+                BoardView(entry,destinationRack,1,false);
+                firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.3;step=44;
+            }
+            else if(step==44){Capture("rack-full");firstFrame=Time.frameCount;step=45;}
+            else if(step==45 && File.Exists(CapturePath("rack-full")))
+            {
+                Debug.Log("PANDA_RACK_BOARD_PASS | wall and full-stock clearance, both island approaches, Polish empty hint and sign targeting");
+                BeginCueChecks(Object.FindFirstObjectByType<PandaFloorEntry>());
+            }
+            else if(step==52)
+            {
+                AimAtCue(Object.FindFirstObjectByType<PandaFloorEntry>(),-1);step=49;
+            }
+            else if(step>=46 && step<=50)CheckPlacementCue();
+        }
+        static int cueRack,cueToy;
+        static Matrix4x4 previewBeforeTap;
+        static void BeginCueChecks(PandaFloorEntry entry)
+        {
+            Require(entry.World.EditorGhostRack<0,"Ineligible rack showed a ghost.");
+            entry.Player.enabled=true;entry.Player.SetMenu(false);
+            var floor=entry.Floor;
+            while(floor.SelectedId>=0)
+            {
+                int id=floor.SelectedId;
+                Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not clear the test hand.");
+            }
+            StageCue(entry,1,false);
+            step=46;
+        }
+        static void StageCue(PandaFloorEntry entry,int type,bool island)
+        {
+            var floor=entry.Floor;
+            cueToy=floor.NearestLoose(type,entry.Player.transform.position);
+            Require(floor.Pick(cueToy),"No loose toy for slot preview.");
+            cueRack=-1;
+            for(int r=0;r<floor.RackCount;r++)
+                if(r!=blockedBoard && floor.IsIslandBin(r)==island&&!floor.IsTallShelf(r)&&floor.CanPlace(cueToy,r)){cueRack=r;break;}
+            Require(cueRack>=0,"No eligible rack for preview.");
+            if(floor.RackFilled(cueRack)==0)
+            {
+                Require(floor.Place(cueToy,cueRack,out _),"Could not seed the board.");
+                cueToy=floor.NearestLoose(type,floor.RackBase(cueRack));
+                Require(floor.Pick(cueToy),"No second toy for slot preview.");
+            }
+            AimAtCue(entry,1);
+        }
+        static void AimAtCue(PandaFloorEntry entry,int side)
+        {
+            // Use the capture target's projection while the ordinary HUD positions the pin.
+            if(!string.IsNullOrWhiteSpace(captureDirectory))entry.View.aspect=1280f/720f;
+            var floor=entry.Floor;
+            Require(floor.TryPlacementPose(cueToy,cueRack,out var pose),"No preview pose.");
+            var front=floor.RackRotation(cueRack)*Vector3.forward;
+            var right=floor.RackRotation(cueRack)*Vector3.right;
+            var basePoint=floor.RackBase(cueRack);
+            float across=Vector3.Dot(pose.position-basePoint,right);
+            var feet=basePoint+front*(1.80f*side)+right*across*.75f;
+            feet.y=.04f;
+            var board=entry.World.RackPosition(cueRack);
+            entry.Player.SetEditorView(feet,board+right*Mathf.Clamp(across,-.60f,.60f)-Vector3.up*.20f);
+            firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.55;
+        }
+        static void CheckPlacementCue()
+        {
+            var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+            if(step==47||step==50)
+            {
+                ButtonIn("Sorting HUD","Interact").onClick.Invoke();
+                Require(entry.Floor.ItemRack(cueToy)==cueRack && entry.World.EditorGhostRack<0,
+                    "HUD placement missed the projected slot or left the ghost visible.");
+                var model=PandaArt.Load().toys[entry.Floor.ToyType(cueToy)];
+                var placed=Matrix4x4.TRS(entry.Floor.DisplayCenter(cueToy),entry.Floor.DisplayRotation(cueToy),Vector3.one)*model.MeshMatrix;
+                Require(placed==previewBeforeTap,"Committed pose differs from the preview mesh.");
+                if(step==50)
+                {
+                    Debug.Log("PANDA_SLOT_CUES_PASS | wall and both island approaches, pin, exact committed mesh, invalid and empty hand");
+                    CheckRackBoosterHud(entry);Finish("");return;
+                }
+                StageCue(entry,0,true);step=48;return;
+            }
+            Require(entry.World.EditorGhostRack==cueRack,"Aimed bin did not show its next slot on step "+step);
+            if(entry.Player.GuidedRack<0)ButtonIn("Sorting HUD","Rack guide").onClick.Invoke();
+            var marker=GameObject.Find("Rack route marker");
+            Require(marker && marker.transform.Find("Rack pin").GetComponent<Image>().enabled &&
+                entry.Player.GuidedRack==cueRack,"Aimed board did not get the arrival pin on step "+step);
+            previewBeforeTap=entry.World.EditorGhostMatrix;
+            Capture(step==46?"cue-wall":step==48?"cue-island":"cue-island-reverse");
+            step++;firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.18;
+            if(step==49)step=52;
+        }
+        static int islandBoard,blockedBoard=-1;
+        static void CheckRackBoosterHud(PandaFloorEntry entry)
+        {
+            var floor=entry.Floor;
+            entry.Player.enabled=true;
+            entry.Player.SetMenu(false);
+            while(floor.SelectedId>=0)
+            {
+                int id=floor.SelectedId;
+                Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not empty the test hand.");
+            }
+            int rack=0;
+            while(rack<floor.RackCount && (floor.RackFilled(rack)==0 ||
+                floor.NearestLoose(floor.RackType(rack),Vector3.zero)<0))rack++;
+            Require(rack<floor.RackCount,"Missing stocked rack with loose matches.");
+            int type=floor.RackType(rack),stock=floor.RackFilled(rack);
+            int Wallet()=>floor.SupplyBalance("Cash")+PandaFloor.SearchPrice*floor.SupplyBalance("Search")+
+                PandaFloor.MagnetPrice*floor.SupplyBalance("Magnet");
+            void Aim(int index)
+            {
+                var sign=entry.World.RackPosition(index);
+                SpillView(entry,sign+floor.RackRotation(index)*Vector3.forward*1.8f,sign);
+                Physics.SyncTransforms();
+            }
+            var search=ButtonIn("Sorting HUD","Search");
+            var magnet=ButtonIn("Sorting HUD","Magnet");
+            int initial=Wallet();
+            Aim(blockedBoard);
+            search.onClick.Invoke();magnet.onClick.Invoke();
+            Require(Wallet()==initial && floor.InventoryCount==0,"Empty bin accepted a HUD booster.");
+            Aim(rack);
+            var blocker=new GameObject("Test rack sight obstruction").AddComponent<BoxCollider>();
+            blocker.transform.position=entry.View.transform.position+entry.View.transform.forward*.4f;
+            blocker.size=Vector3.one*.20f;
+            Physics.SyncTransforms();
+            search.onClick.Invoke();magnet.onClick.Invoke();
+            Require(Wallet()==initial && floor.InventoryCount==0,"Booster used stock through a wall.");
+            blocker.enabled=false;Object.Destroy(blocker.gameObject);
+            Physics.SyncTransforms();
+            search.onClick.Invoke();search.onClick.Invoke();
+            Require(Wallet()==initial-PandaFloor.SearchPrice && floor.InventoryCount==0,"Rack search missed or charged twice.");
+            magnet.onClick.Invoke();
+            Require(Wallet()==initial-PandaFloor.SearchPrice-PandaFloor.MagnetPrice && floor.InventoryCount>0 &&
+                floor.ToyType(floor.SelectedId)==type && floor.RackFilled(rack)==stock,"Rack HUD magnet changed stock or charged incorrectly.");
+            Debug.Log("PANDA_RACK_BOOSTER_HUD_PASS | empty/occluded targets rejected, stocked sign search and magnet accepted, search repeat free");
+        }
+        static void BoardView(PandaFloorEntry entry,int rack,int side,bool island)
+        {
+            var floor=entry.Floor;
+            var rotation=floor.RackRotation(rack);
+            var forward=rotation*Vector3.forward;
+            var offset=entry.World.RackPosition(rack)-floor.RackBase(rack);
+            float depth=Vector3.Dot(offset,forward);
+            Require(island?Mathf.Abs(depth)<.01f:depth<-.25f,"Board left its mounting position.");
+            var p=entry.World.RackPosition(rack);
+            Require(entry.World.AimRack(new Ray(p+forward*(2f*side),-forward*side),3f)==rack,"Aiming at the board missed its bin.");
+            var across=rotation*Vector3.right;
+            var mid=p+across*(island?1.42f:.80f);
+            var eye=mid+forward*(island?3.8f*side:3.7f)+across*.45f;eye.y=1.65f;
+            SpillView(entry,eye,mid-Vector3.up*.21f);
+        }
+        static void CheckReturnVisit()
+        {
+            Require(PlayerPrefs.GetInt(Intro)==1,"First visit did not persist the intro flag.");
+            step=36;firstFrame=Time.frameCount;
+            SceneManager.LoadScene(PandaBoot.StartScene);
+        }
+        static int brushToy,brushHits,brushSamples;
+        static Matrix4x4 dryPose;
+        static void SpillView(PandaFloorEntry entry,Vector3 eye,Vector3 aim)
+        {
+            entry.View.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(aim-eye));
+        }
+        static PandaOpening CreateLoadingProbe()
+        {
+            var root=new GameObject("Loading transition check",typeof(Camera),typeof(PandaOpening));
+            var camera=root.GetComponent<Camera>();camera.enabled=false;
+            var opening=root.GetComponent<PandaOpening>();
+            opening.Begin(camera,false);
+            Require(opening.Opaque,"Return-visit transition did not start fully covered.");
+            return opening;
+        }
+        static bool HintVisible(PandaOpening opening)
+        {
+            var hint=opening.transform.Find("Intro transition/Fade/Loading");
+            Require(hint,"Opening has no loading label.");
+            return hint.gameObject.activeInHierarchy;
+        }
+        static Button ButtonIn(string rootName, string name)
+        {
+            var root = GameObject.Find(rootName);
+            if (root) foreach (var button in root.GetComponentsInChildren<Button>())
+                if (button.name == name && button.isActiveAndEnabled) return button;
+            throw new InvalidOperationException("Missing active " + rootName + "/" + name + " button.");
+        }
+        static void VerifyProgress(float expected)
+        {
+            var fill=GameObject.Find("Progress fill");
+            Require(fill && Mathf.Abs(fill.GetComponent<RectTransform>().anchorMax.x-expected)<.00001f,
+                "The visible progress bar fill does not match the actual sorted count.");
+        }
+        static void VerifyToyScale(PandaFloorEntry entry,int id,float scale)
+        {
+            var art=PandaArt.Load();
+            var authored=art.toys[entry.Floor.ToyType(id)].MeshMatrix;
+            Require(entry.World.TryEditorDisplayMatrix(id,out var actual),"Toy is missing from the renderer.");
+            foreach(var axis in new[]{Vector3.right,Vector3.up,Vector3.forward})
+            {
+                float ratio=actual.MultiplyVector(axis).magnitude/authored.MultiplyVector(axis).magnitude;
+                Require(Mathf.Abs(ratio-scale)<.001f,"Incorrect rendered toy scale: "+id+" at "+ratio);
+            }
+        }
+        static void VerifyRackMarker(bool empty,int capacity=0)
+        {
+            foreach (var sign in Object.FindObjectsByType<PandaRackSign>(FindObjectsSortMode.None))
+            {
+                if(empty ? !string.IsNullOrEmpty(sign.Amount) : sign.Amount!="1/"+capacity)continue;
+                Require(empty?sign.Title==PandaServices.Translate("Place a toy"):!string.IsNullOrEmpty(sign.Title),"Incorrect rack board title.");
+                var boards=sign.GetComponentInParent<PandaRackBoards>();
+                Require(boards&&boards.GetComponentsInChildren<Renderer>().Length==1&&
+                    boards.GetComponent<MeshFilter>().sharedMesh.subMeshCount==1,"Rack board print needs a single mesh and renderer.");
+                return;
+            }
+            throw new InvalidOperationException("No visible marker with the expected item count.");
+        }
+        static string CapturePath(string name) => Path.Combine(captureDirectory, name + ".png");
+        static void Capture(string name)
+        {
+            if (string.IsNullOrWhiteSpace(captureDirectory)) return;
+            pendingCaptures.Enqueue(name);
+            if(name=="gameplay"||name=="settings"||name=="settings-pl")
+            {
+                pendingCaptures.Enqueue(name+"-tablet");
+                pendingCaptures.Enqueue(name+"-wide");
+            }
+            if (hasRenderHook) return;
+            var loop = PlayerLoop.GetCurrentPlayerLoop();
+            var sections = loop.subSystemList;
+            int beforeRender = Array.FindIndex(sections, s => s.type == typeof(PreLateUpdate));
+            Require(beforeRender >= 0, "Missing LateUpdate player-loop phase.");
+            var systems = sections[beforeRender].subSystemList;
+            Array.Resize(ref systems, systems.Length + 1);
+            systems[systems.Length - 1] = new PlayerLoopSystem { type = typeof(PandaPlayAcceptance), updateDelegate = CaptureAfterLateUpdate };
+            sections[beforeRender].subSystemList = systems;
+            PlayerLoop.SetPlayerLoop(loop);
+            hasRenderHook = true;
+        }
+        static void CaptureAfterLateUpdate()
+        {
+            if(pendingCaptures.Count==0)return;
+            string name=pendingCaptures.Dequeue();
+            try
+            {
+                if(name.EndsWith("-tablet"))RenderCapture(name,1024,768);
+                else if(name.EndsWith("-wide"))RenderCapture(name,1600,720);
+                else RenderCapture(name);
+            }
+            catch (Exception e) { SessionState.SetString(Key + "error", e.ToString()); }
+        }
+        static void RenderCapture(string name,int width=1280,int height=720)
+        {
+            // Batch Play Mode has no guaranteed Game view backbuffer. Render before the original
+            // frame clears dynamically submitted instanced meshes and impostors from LateUpdate.
+            var camera = Camera.main;
+            Require(camera, "No active camera for " + name);
+            var overlays = Array.FindAll(Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None),
+                c => c.isActiveAndEnabled && c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay);
+            var previousCanvasCameras = Array.ConvertAll(overlays, c => c.worldCamera);
+            var previousPlanes = Array.ConvertAll(overlays, c => c.planeDistance);
+            var previousTarget = camera.targetTexture;
+            var previousMask = camera.cullingMask;
+            var previousActive = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+            var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
+            try
+            {
+                camera.targetTexture = target;
+                foreach (var overlay in overlays)
+                {
+                    overlay.renderMode = RenderMode.ScreenSpaceCamera;
+                    overlay.worldCamera = camera;
+                    overlay.planeDistance = camera.nearClipPlane + .3f - .0001f * overlay.sortingOrder;
+                    foreach (var renderer in overlay.GetComponentsInChildren<CanvasRenderer>())
+                        camera.cullingMask |= 1 << renderer.gameObject.layer;
+                }
+                Canvas.ForceUpdateCanvases();
+                if(name.StartsWith("settings"))
+                {
+                    foreach(var button in GameObject.Find("Modal backdrop").GetComponentsInChildren<Button>())
+                    {
+                        var face=button.targetGraphic as Image;
+                        Require(face && face.sprite && (face.type==Image.Type.Sliced||face.preserveAspect),"Distorted face: "+button.name);
+                        var scale=face.rectTransform.lossyScale;
+                        Require(Mathf.Abs(scale.x-scale.y)<.0001f,"Nonuniform scale on "+button.name);
+                        var label=button.GetComponentInChildren<Text>();
+                        if(!label)continue;
+                        var box=label.rectTransform;
+                        Require(box.anchorMin.x>0f && box.anchorMax.x<1f && box.anchorMin.y>0f && box.anchorMax.y<1f,"Missing text margin on "+button.name);
+                        var gen=label.cachedTextGenerator;
+                        Require(gen.characterCountVisible>=label.text.TrimEnd().Length,"Clipped label: "+label.text);
+                    }
+                }
+                camera.Render();
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                pixels.Apply();
+                File.WriteAllBytes(CapturePath(name), pixels.EncodeToPNG());
+            }
+            finally
+            {
+                camera.targetTexture = previousTarget;
+                camera.cullingMask = previousMask;
+                for (int i = 0; i < overlays.Length; i++)
+                {
+                    overlays[i].planeDistance = previousPlanes[i];
+                    overlays[i].worldCamera = previousCanvasCameras[i];
+                    overlays[i].renderMode = RenderMode.ScreenSpaceOverlay;
+                }
+                Canvas.ForceUpdateCanvases();
+                RenderTexture.active = previousActive;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(pixels);
+            }
+        }
+        static void Require(bool condition, string message)
+        {
+            if (!condition) throw new InvalidOperationException(message);
+        }
+        static void Finish(string error)
+        {
+            SessionState.SetString(Key + "error", error);
+            SessionState.SetBool(Key + "finishing", true);
+            if (EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
+            else Exit();
+        }
+        static void PlayChanged(PlayModeStateChange change)
+        {
+            if (change != PlayModeStateChange.EnteredEditMode || !SessionState.GetBool(Key + "active", false)) return;
+            if (!SessionState.GetBool(Key + "finishing", false)) SessionState.SetString(Key + "error", "Play Mode ended before smoke verification completed.");
+            // Finish scene restoration before terminating the batch editor.
+            EditorApplication.delayCall += Exit;
+        }
+        static void Exit()
+        {
+            string error = SessionState.GetString(Key + "error", "");
+            SessionState.SetBool(Key + "active", false);
+#if CATPANDA_LIVE_SERVICES
+            SessionState.EraseBool(SupplyCommerce.SuppressEditorServicesKey);
+#endif
+            foreach (string k in IntKeys) RestorePref(k, false);
+            foreach (string k in StringKeys) RestorePref(k, true);
+            PlayerPrefs.Save();
+            string path = SessionState.GetString(Key + "startScene", "");
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(path);
+            Environment.SetEnvironmentVariable("CATPANDA_QA_JOURNAL", null);
+            string journal = SessionState.GetString(Key + "journal", "");
+            if (File.Exists(journal)) File.Delete(journal);
+            if (!string.IsNullOrEmpty(error)) Debug.LogError("PANDA_PLAY_ACCEPTANCE_FAIL | " + error);
+            EditorApplication.Exit(string.IsNullOrEmpty(error) ? 0 : 1);
+        }
+    }
+}

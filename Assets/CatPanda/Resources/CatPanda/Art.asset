@@ -1,0 +1,235 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8540791e5affc7f9f744ad6e2cdf044d, type: 3}
+  m_Name: Art
+  m_EditorClassIdentifier: Assembly-CSharp::CatPanda.PandaArt
+  toys:
+  - mesh: {fileID: 5129557545961958217, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 0fc24f3ea00057344b9ba946e28a26cd, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.00034075975, y: -0.11555455, z: -0.0026689172}
+    size: {x: 0.2906651, y: 0.22906283, z: 0.24046472}
+  - mesh: {fileID: -4642088651803360714, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: f1b329195a5632347b8b66054b717b9c, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.00096684694, y: -0.15360767, z: 0.04398185}
+    size: {x: 0.19188467, y: 0.3114313, z: 0.4332651}
+  - mesh: {fileID: 6291723501531594653, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: e9a608797baeb074495790c6d6250dab, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.00022611022, y: -0.059533454, z: 0.01789388}
+    size: {x: 0.16299723, y: 0.1535612, z: 0.25744236}
+  - mesh: {fileID: -8165804460226210165, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 0fc24f3ea00057344b9ba946e28a26cd, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.02045951, y: -0.15605173, z: -0.014980175}
+    size: {x: 0.21107332, y: 0.30421358, z: 0.13969894}
+  - mesh: {fileID: 8459687179978488546, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 0fc24f3ea00057344b9ba946e28a26cd, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.021981671, y: -0.14999686, z: -0.017629668}
+    size: {x: 0.22508499, y: 0.2924228, z: 0.19941974}
+  - mesh: {fileID: -2161166810024999209, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 0fc24f3ea00057344b9ba946e28a26cd, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0034009516, y: -0.14797324, z: 0.0024924278}
+    size: {x: 0.21104646, y: 0.2896664, z: 0.29356694}
+  - mesh: {fileID: -8928095666873849072, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 8253c4a01f4a32b47bf189fef24bd864, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.00019325316, y: -0.15228741, z: -0.0051292703}
+    size: {x: 0.24514228, y: 0.29548046, z: 0.17857741}
+  - mesh: {fileID: 8895357914228259067, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 2a776d339e3cdcb48900217ada117466, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0018886626, y: -0.16605513, z: -0.026501477}
+    size: {x: 0.26115203, y: 0.33006397, z: 0.22037014}
+  - mesh: {fileID: 304299035943351024, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 78c80a7461840ed4a871734d32974ef8, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.0061812997, y: -0.10784469, z: 0.00069467723}
+    size: {x: 0.269565, y: 0.21322128, z: 0.22585782}
+  - mesh: {fileID: 2203678423156957887, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: f1b329195a5632347b8b66054b717b9c, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0034689307, y: -0.10784469, z: -0.008843228}
+    size: {x: 0.28552407, y: 0.21322128, z: 0.2148532}
+  - mesh: {fileID: -3711565814993008841, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 2a776d339e3cdcb48900217ada117466, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.007809207, y: -0.14123052, z: 0.0021540374}
+    size: {x: 0.2904229, y: 0.28041476, z: 0.23560259}
+  - mesh: {fileID: -2758635724650194891, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 2a776d339e3cdcb48900217ada117466, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0025630891, y: -0.16154642, z: -0.018995412}
+    size: {x: 0.20454168, y: 0.3240154, z: 0.16166924}
+  - mesh: {fileID: -3678044459009901830, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 8253c4a01f4a32b47bf189fef24bd864, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.01176773, y: -0.16259196, z: -0.021967143}
+    size: {x: 0.29135817, y: 0.31560946, z: 0.20464039}
+  - mesh: {fileID: 9109033523547836772, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: e9a608797baeb074495790c6d6250dab, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.011383012, y: -0.1606811, z: -0.021521963}
+    size: {x: 0.28856525, y: 0.31119835, z: 0.20482905}
+  - mesh: {fileID: 6802340933517845986, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: e9a608797baeb074495790c6d6250dab, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.011421084, y: -0.14692962, z: -0.008420952}
+    size: {x: 0.2887618, y: 0.31119835, z: 0.20357515}
+  - mesh: {fileID: -904658198841211481, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: f1b329195a5632347b8b66054b717b9c, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.003174819, y: -0.15220407, z: -0.005994469}
+    size: {x: 0.2431638, y: 0.30236185, z: 0.23937225}
+  - mesh: {fileID: -6632783858071261684, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 2a776d339e3cdcb48900217ada117466, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0005273074, y: -0.14876339, z: -0.009681702}
+    size: {x: 0.23037103, y: 0.2954805, z: 0.2011117}
+  - mesh: {fileID: -376539278220972861, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 78c80a7461840ed4a871734d32974ef8, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0005273074, y: -0.14876339, z: -0.009681702}
+    size: {x: 0.23037103, y: 0.2954805, z: 0.2011117}
+  - mesh: {fileID: -4944106088170719758, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: f1b329195a5632347b8b66054b717b9c, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.000883162, y: -0.13228278, z: 0.0028231367}
+    size: {x: 0.28808933, y: 0.26177362, z: 0.12118727}
+  - mesh: {fileID: -6110240930714005274, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 78c80a7461840ed4a871734d32974ef8, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.00040215254, y: -0.1078447, z: -0.003077425}
+    size: {x: 0.27340245, y: 0.21322131, z: 0.23360068}
+  - mesh: {fileID: 6743860132815277339, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 78c80a7461840ed4a871734d32974ef8, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0, y: -0.16159593, z: -0.012475796}
+    size: {x: 0.23118685, y: 0.31784043, z: 0.14459814}
+  - mesh: {fileID: 270030035935215803, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 8253c4a01f4a32b47bf189fef24bd864, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.0024262369, y: -0.12201383, z: -0.016634524}
+    size: {x: 0.32143825, y: 0.24114084, z: 0.24958059}
+  - mesh: {fileID: -3935979679294723419, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: e9a608797baeb074495790c6d6250dab, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.0024529696, y: -0.123363055, z: -0.016788065}
+    size: {x: 0.3249821, y: 0.24379942, z: 0.2523322}
+  - mesh: {fileID: -3004436222442498445, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: e9a608797baeb074495790c6d6250dab, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.0024529696, y: -0.123363055, z: -0.016788065}
+    size: {x: 0.3249821, y: 0.24379942, z: 0.2523322}
+  - mesh: {fileID: -1355133584017838437, guid: c8f89c9929803e14bb753c61c4979e14, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 8253c4a01f4a32b47bf189fef24bd864, type: 2}
+    meshRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: -0.0050587356, y: -0.10321566, z: -0.0140490085}
+    size: {x: 0.32771885, y: 0.21580088, z: 0.2813995}
+  bin:
+    mesh: {fileID: 2725795406722075401, guid: dfeddb4c595b3bd47b59abb6463b11a4, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 6d5a483683b8b3549b48a3d801afee11, type: 2}
+    meshRotation: {x: -0.7071068, y: 0, z: 0, w: 0.70710677}
+    meshScale: {x: 1, y: 0.99999994, z: 0.99999994}
+    meshOffset: {x: -0, y: -0.46743363, z: 0.000000059604645}
+    size: {x: 2.7924807, y: 0.9345614, z: 1.2641027}
+  shelf:
+    mesh: {fileID: -6932735612966145924, guid: dfeddb4c595b3bd47b59abb6463b11a4, type: 3}
+    materials:
+    - {fileID: 2100000, guid: 6d5a483683b8b3549b48a3d801afee11, type: 2}
+    meshRotation: {x: -0.00000003774895, y: 0, z: 0, w: 1}
+    meshScale: {x: 1, y: 1, z: 1}
+    meshOffset: {x: 0.000031352043, y: -0.9463937, z: -0.012155205}
+    size: {x: 1.6004138, y: 1.8927875, z: 0.6301583}
+  portraits:
+  - {fileID: 8970808819017844247, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 1235087360201549863, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 4820017935087138576, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 6030122748601414687, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 9156490446342319631, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 1047950135113532126, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 9208845326761195549, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 7145484857699046963, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 1956601496873141987, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 8457410166538832463, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 3076353065915892581, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 5887016793991119196, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 2624673920492495939, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 6744710455582193740, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 341601771462011322, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 8680825319525182262, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 1431396985293113109, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 4195642072716620764, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 6697122455184884864, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 2156807383914419767, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 7269176154342680079, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 1999247753411730679, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 3362838008046879264, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 4613280257476323321, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  - {fileID: 3228354295303507227, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  paw: {fileID: 5003254842147261880, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  silhouette: {fileID: 2100000, guid: 1924e18f9932a694db092bf5ff766812, type: 2}
+  impostor: {fileID: 2100000, guid: feb1963da36d17f45b0814435707f681, type: 2}

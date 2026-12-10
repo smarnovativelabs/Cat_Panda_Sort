@@ -34,6 +34,9 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.cinemachine": "3.1.7",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.purchasing": "5.5.0"
   }
 }

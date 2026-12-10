@@ -1,0 +1,481 @@
+ACTION SIZE	TAMANHO DA AÇÃO
+ACTION SIZE  100%	TAMANHO DA AÇÃO 100%
+AD PRIVACY OPTIONS	OPÇÕES DE PRIVACIDADE DE ANÚNCIOS
+ADS REMOVED	ANÚNCIOS REMOVIDOS
+AHEAD	À FRENTE
+ALL	TODOS
+ALL FOUND	TODOS ENCONTRADOS
+ALL FOUND:	TODOS ENCONTRADOS:
+ALL ITEMS	TODOS OS ITENS
+ALL MILESTONES COMPLETE	TODOS OS MARCOS CONCLUÍDOS
+ALMOST DONE!	QUASE FEITO!
+APPLY	APLICAR
+Active:	Ativo:
+Ad Offer	Oferta de Anúncio
+Ad privacy options open on mobile devices.	As opções de privacidade de anúncios são abertas em dispositivos móveis.
+Add one permanent carry slot.	Adicione um slot de transporte permanente.
+Added 1	Adicionado 1
+Added to your supplies	Adicionado aos seus suprimentos
+Ads removed. Optional reward videos remain available.	Anúncios removidos. Vídeos de recompensa opcionais permanecem disponíveis.
+Aim at a rack	Mire em um rack
+Analytics	Análise
+Analytics: OFF	Análise: DESATIVADA
+Analytics: ON	Análise: ATIVADA
+Antibiotic	Antibiótico
+Attribution	Atribuição
+Attribution: OFF	Atribuição: DESLIGADO
+Attribution: ON	Atribuição: LIGADO
+Auto	AUTO
+Auto chooses a starting quality for your device.	Auto escolhe uma qualidade inicial para o seu dispositivo.
+BACK	Voltar
+BEST VALUE	MELHOR VALOR
+BIG CASH	MUITO DINHEIRO
+BIG PACK	Pacote Grande
+BUY 1	COMPRE 1
+Bandage Rolls	Rolos de bandagem
+Batteries Small	Baterias Pequenas
+Batteries large	Baterias grandes
+Berry Bun	Pão Berry
+Black Oxygen Cylinder	Cilindro de oxigênio preto
+Blood Bag	Bolsa de sangue
+Blood Sample Tube	Tubo de amostra de sangue
+Blue Antibiotic Box	Caixa Azul Antibiótico
+Blue Gloves Box	Caixa de Luvas Azuis
+Blue Medicine Bottle	Frasco de remédio azul
+Blue Starberry	Starberry Azul
+Blue Water Tablets	Comprimidos de água azul
+Blueberry Dino	Dino Mirtilo
+Bring matching loose items into your hands.	Coloque itens soltos correspondentes em suas mãos.
+Bubbles Fish	Peixe Bubbles
+CAPACITY	CAPACIDADE
+CAPACITY MAX	CAPACIDADE MÁXIMA
+CARRY CAPACITY	Capacidade de Carga
+CARRY SLOTS	CARREGAR SLOTS
+CASH	Dinheiro
+CHOOSE LANGUAGE	ESCOLHER IDIOMA
+COLLECTED	Coletado
+CONTINUE	CONTINUAR
+CONTINUE EXPLORING	CONTINUE EXPLORANDO
+Camo Thermal Blanket	Manta Térmica Camuflada
+Capacity	CAPACIDADE
+Capacity upgraded to	Capacidade atualizada para
+Caramel Truffle	Truffle Caramelo
+Cash	Dinheiro
+Cash Offer	Oferta em Dinheiro
+Cash balance	Saldo de caixa
+Cash, tools, capacity upgrades and	Dinheiro, ferramentas, atualizações de capacidade e
+Category complete!	Categoria completa!
+Changes save automatically. Close this panel to try your look speed.	As alterações são salvas automaticamente. Feche este painel para testar a velocidade do seu visual.
+Checking connection...	Verificando conexão...
+Checking connection…	Verificando conexão…
+Checking internet connection...	Verificando conexão com a Internet...
+Choose your language	Escolha seu idioma
+Cleo Kitten	Gatinha Cleo
+Collected Items	Itens coletados
+Collected Items 0 / 10	Itens coletados 0/10
+Compact Radio	Rádio Compacto
+Complete any item type	Complete qualquer tipo de item
+Completion milestone secured!	Marco de conclusão garantido!
+Connecting to store...	Conectando à loja...
+Contacting store...	Entrando em contato com a loja...
+Could not restore pending purchases.	Não foi possível restaurar compras pendentes.
+Could not save the new run.	Não foi possível salvar a nova execução.
+Crash reports	Relatórios de falhas
+Crash reports: OFF	Relatórios de falhas: DESLIGADO
+Crash reports: ON	Relatórios de falhas: ATIVADO
+Cream Ration Pack	Pacote de Ração Creme
+DONE	Concluir
+DROP	SOLTAR
+Disinfectant Spray	Spray desinfetante
+Displaying Ad In:	Exibindo anúncio em:
+Drag on the right side of the screen to look around.	Arraste no lado direito da tela para olhar ao redor.
+Drop	SOLTAR
+Dropped	Caiu
+E pick / F place / Q drop	Escolha E / posição F / queda Q
+EMPTY / NEW ITEM	VAZIO / NOVO ITEM
+EMPTY RACK	PRATELEIRA VAZIA
+Each rack holds one item type.	Cada rack contém um tipo de item.
+Emergency Tool kit Blue	Kit de ferramentas de emergência azul
+Emergency Tool kit Green	Kit de ferramentas de emergência verde
+Empty hands	Mãos vazias
+Empty rack — assign selected item	Rack vazio — atribuir item selecionado
+FIND STAIRS DOWN	ENCONTRE ESCADAS PARA BAIXO
+FIND STAIRS UP	ENCONTRE ESCADAS PARA CIMA
+FOLLOW THE GLOW	SIGA O BRILHO
+FULL	CHEIO
+Face Mask Box	Caixa de máscara facial
+Find an empty rack on this floor, or one holding the same item.	Encontre uma prateleira vazia neste chão ou uma que contenha o mesmo item.
+First	Primeiro
+First Aid Box	Caixa de primeiros socorros
+First category complete	Primeira categoria concluída
+Flashlight	Lanterna
+Floor complete	Andar completo
+Focus:	Foco:
+Focus: finish a rack	Foco: terminar um rack
+Food Rations	Rações Alimentares
+GOAL COMPLETE	META CONCLUÍDA
+GOT IT	ENTENDI
+GRAPHICS	GRÁFICOS
+GRAPHICS QUALITY	QUALIDADE GRÁFICA
+Gas Mask	Máscara de gás
+Get a slot with cash, a rewarded ad or the store	Ganhe um slot com dinheiro, um anúncio premiado ou na loja
+Get magnet uses with cash, a rewarded ad or the store	Obtenha usos magnéticos com dinheiro, um anúncio premiado ou na loja
+Get search uses with cash, a rewarded ad or the store	Obtenha usos de pesquisa com dinheiro, um anúncio premiado ou na loja
+Green First Aid Box	Caixa Verde de Primeiros Socorros
+Green Oxygen Cylinder	Cilindro de Oxigênio Verde
+Green Painkiller Box	Caixa de analgésico verde
+Green Ration Pack	Pacote de ração verde
+Green Starberry	Starberry Verde
+HANDS EMPTY	MÃOS VAZIAS
+HAPTICS	VIBRAÇÃO
+HAPTICS: OFF	HÁPTICO: DESLIGADO
+HAPTICS: ON	HÁPTICO: LIGADO
+HERE	AQUI
+HIGH	ALTA
+HOLDING	EM MÃOS
+HOW TO PLAY	COMO JOGAR
+Hand Sanitizer Bottles	Frascos de desinfetante para as mãos
+Hands	Inventário
+Hands full — magnet not charged	Estoque cheio – nenhum uso de ímã foi consumido
+Hands full — place or throw an item	Mãos ocupadas – coloque ou jogue um item
+Hands full! Place or drop an item.	Mãos cheias! Coloque ou solte um item.
+Hands start with 10 slots. DROP drops one selected item per tap.	As mãos começam com 10 slots. SOLTAR descarta um item selecionado por toque.
+Hide Guide	Ocultar guia
+High	ALTA
+Highlight the selected item type anywhere in the lab.	Realce o tipo de item selecionado em qualquer lugar do laboratório.
+ITEM PROGRESS	PROGRESSO DO ITEM
+ITEMS	ITENS
+ITEMS SORTED	ITENS CLASSIFICADOS
+IV Bag	Saco IV
+Increase your permanent carry capacity.	Aumente sua capacidade de carga permanente.
+Internet is required to play.	É necessária Internet para jogar.
+Items return to the floor.	Os itens retornam ao chão.
+JOYSTICK SIZE	TAMANHO DO JOYSTICK
+JOYSTICK SIZE  100%	TAMANHO DO JOYSTICK 100%
+KEEP EXPLORING	CONTINUE EXPLORANDO
+LAB COMPLETE!	LABORATÓRIO COMPLETO!
+LAB ORGANIZED!	LABORATÓRIO ORGANIZADO!
+LAB SORTING	ORGANIZAÇÃO DO LABORATÓRIO
+LANGUAGE	Idioma
+LAST	ÚLTIMO
+LEFT	ESQUERDA
+LET'S SORT	VAMOS CLASSIFICAR
+LOOK SENSITIVITY	SENSIBILIDADE DA CÂMERA
+LOW	BAIXA
+LOW: 30 FPS target, no realtime shadows	BAIXO: alvo de 30 FPS, sem sombras em tempo real
+LOWER FLOOR	ANDAR INFERIOR
+Lab 50% sorted	Laboratório 50% classificado
+Lab fully sorted	Laboratório totalmente classificado
+Language	Idioma
+Left to sort:	Resta classificar:
+Lilac Truffle	Truffle Lilás
+Lime Pip	Pip Lima
+Loading lab…	Carregando laboratório…
+Look sensitivity	SENSIBILIDADE DA CÂMERA
+Looking at a nearby item...	Olhando para um item próximo...
+Low	BAIXA
+MAGNET	ÍMÃ
+MAGNET +	ÍMÃ +
+MAGNET COUNT	Quantidade de Ímãs
+MAGNET USES	USOS DO ÍMÃ
+MAGNET collects matching items. Hands full? Place or drop an item.	ÍMÃ coleta itens correspondentes. Mãos ocupadas? Coloque ou solte um item.
+MATCHING RACK	RACK DE CORRESPONDÊNCIA
+MAX CAPACITY	CAPACIDADE MÁXIMA
+MEDIUM	MÉDIA
+MEDIUM / HIGH: 60 FPS target	MÉDIO/ALTO: meta de 60 FPS
+MOVE & LOOK	MOVER E OLHAR
+MOVE SPEED	Velocidade de Movimento
+MOVE SPEED  1.00x	VELOCIDADE DE MOVIMENTO 1,00x
+MUSIC	MÚSICA
+Magnet	Ímã
+Magnet collected	Ímã coletado
+Maple Tabby	Rajado Maple
+Maximum capacity reached — no charge	Capacidade máxima atingida – sem custos
+Medical Test Kit	Kit de teste médico
+Medicine Bottle	Frasco de remédio
+Medium	MÉDIA
+Micro Scope	Microscópio
+Micro Scope Big	Microscópio grande
+Microscope	Microscópio
+Miso Tabby	Rajado Miso
+Mochi Panda	Panda Mochi
+NEXT	Próximo
+NO CONNECTION	SEM CONEXÃO
+NO MATCH	NENHUM IGUAL
+NO THANKS	NÃO, OBRIGADO
+Nice shot!	Belo tiro!
+Nice! This rack now holds that item type.	Legal! Este rack agora contém esse tipo de item.
+No available item in reach	Nenhum item disponível ao alcance
+No available matches	Nenhum correspondente
+No forced ads	Sem anúncios forçados
+No loose	Nenhum item no chão
+No privacy form is required for this session.	Nenhum formulário de privacidade é necessário para esta sessão.
+No purchases to restore.	Nenhuma compra para restaurar.
+No room to drop	Sem espaço
+No video available or capacity is full.	Nenhum vídeo disponível ou a capacidade está cheia.
+Not enough cash	Dinheiro Insuficiente
+Not enough cash or capacity is full	Não há dinheiro suficiente ou a capacidade está cheia
+Nothing collected — no charge	Nada coletado – sem custo
+Now sort every item to finish the lab.	Agora classifique cada item para finalizar o laboratório.
+OPEN STORE	LOJA ABERTA
+Off	Desligado
+Offline — sorting is still available.	Off-line — a classificação ainda está disponível.
+On	Ligado
+Opening store...	Inauguração da loja...
+Oxygen Cylinder	Cilindro de oxigênio
+PACK	PACOTE
+PAUSE	PAUSAR
+PAUSED	PAUSADO
+PICK	PEGAR
+PICK & DROP	ESCOLHA E DEIXE
+PLACE	Colocar
+PLAY AGAIN	JOGUE DE NOVO
+PLAY AGAIN?	JOGAR DE NOVO?
+PREVIOUS	ANTERIOR
+PRIVACY CHOICES	ESCOLHAS DE PRIVACIDADE
+PRIVACY POLICY	Política de Privacidade
+PURCHASE	Comprar
+Painkiller	Analgésico
+Peaches	Peaches
+Pick a toy first	Pegue um brinquedo
+Pick an item first	Escolha um item primeiro
+Pick an item, then assign an empty rack.	Escolha um item e atribua um rack vazio.
+Pick up an item first.	Pegue um item primeiro.
+Pick up another item first.	Pegue outro item primeiro.
+Picked	Escolhido
+Pippin Penguin	Pinguim Pippin
+Place here	Colocar aqui
+Placed	Colocado
+Please try again.	Por favor, tente novamente.
+Please wait or tap RETRY.	Aguarde ou toque em RETENTAR.
+Preparing video...	Preparando vídeo...
+Prices are provided by your store.	Os preços são fornecidos pela sua loja.
+Privacy connection timed out. Retrying.	A conexão de privacidade expirou. Tentando novamente.
+Privacy service unavailable.	Serviço de privacidade indisponível.
+Progress saved	Progresso salvo
+Protein Bar	Barra de Proteínas
+Purchase awaiting approval.	Compra aguardando aprovação.
+Purchase cancelled or unsuccessful.	Compra cancelada ou sem sucesso.
+Purchase confirmation pending.	Confirmação de compra pendente.
+Purchase delivered.	Compra entregue.
+Purchase delivery pending.	Entrega da compra pendente.
+Purchase pending. Your reward will be delivered after confirmation.	Compra pendente. Sua recompensa será entregue após confirmação.
+Purchase verification pending. Please retry later.	Verificação de compra pendente. Tente novamente mais tarde.
+Purchases restored. Ads removed.	Compras restauradas. Anúncios removidos.
+Purple Antibiotic Box	Caixa de Antibiótico Roxo
+Purple Mask Box	Caixa de máscara roxa
+Purple Vitamin Bottle	Garrafa de vitamina roxa
+R search / M magnet / U upgrade	Pesquisa R / ímã M / atualização U
+RACK	ESTANTE
+RATE LAB SORTING	CLASSIFICAÇÃO DE LABORATÓRIO DE TAXAS
+RATS	RATOS
+REMOVE ADS	Remover Anúncios
+REPLAY TUTORIAL	TUTORIAL DE REPLAY
+RESET SETTINGS	REDEFINIR CONFIGURAÇÕES
+RESTORE PURCHASES	Restaurar Compras
+RESUME	CONTINUAR
+RETRY	TENTAR DE NOVO
+RETRY CONNECTION	TENTATIVA DE CONEXÃO
+RIGHT	DIREITO
+Rack	Estante
+Rack Guide	Guia de estante
+Rack complete!	Rack completo!
+Rack full	Rack cheio
+Racks and run progress reset.	Racks e redefinição do progresso da execução.
+Racks organized: matching items moved together	Racks organizados: itens correspondentes movidos juntos
+Radio	Rádio
+Received	Recebido
+Recommended:	Recomendado:
+Reconnect, then tap RETRY.	Reconecte e toque em RETENTAR.
+Recovered	Recuperado
+Red First Aid Box	Caixa Vermelha de Primeiros Socorros
+Red Medicine Bottle	Frasco de remédio vermelho
+Red Protein Bar	Barra de Proteína Vermelha
+Red Thermal Blanket	Manta Térmica Vermelha
+Remaining	Restantes
+Remaining includes floor items and items in your hand.	O restante inclui itens de chão e itens em sua mão.
+Remove Ads disables automatic ads. Reward videos remain optional.	Remover anúncios desativa anúncios automáticos. Os vídeos de recompensa permanecem opcionais.
+Restore cancelled or unsuccessful. Please try again.	Restauração cancelada ou malsucedida. Por favor, tente novamente.
+Restore failed. Please try later.	Falha na restauração. Por favor, tente mais tarde.
+Restore requested.	Restauração solicitada.
+Restore unavailable.	Restauração indisponível.
+Restore verification pending.	Verificação de restauração pendente.
+Restoring purchases...	Restaurando compras...
+Retry	Tentar novamente
+Reward added!	Recompensa Adicionada!
+Reward saving. Please wait.	Economia de recompensa. Por favor, aguarde.
+Rosie Bunny	Coelha Rosie
+SAME FLOOR	MESMO ANDAR
+SAVE	Salvar
+SEARCH	PESQUISA
+SEARCH +	PESQUISAR +
+SEARCH COUNT	Quantidade de Buscas
+SEARCH USES	USOS DE PESQUISA
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	BUSCAR encontra iguais. Mãos vazias? Mire numa estante com brinquedos.
+SELECT AN ITEM	SELECIONE UM ITEM
+SELECT ITEM	SELECIONE O ITEM
+SELECTED	SELECIONADO
+SETTINGS	CONFIGURAÇÕES
+SHORT GOAL	META DE BÔNUS
+SHORT GOALS COMPLETE	OBJETIVOS CURTOS COMPLETOS
+SKIP	Pular
+SLOT	ESPAÇO
+SLOT LEFT	ESPAÇO LIVRE
+SLOTS LEFT	ESPAÇOS LIVRES
+SORT YOUR RACKS	CLASSIFIQUE SUAS RACKS
+SORTED	ORGANIZADOS
+SOUND	Som
+SOUND: OFF	SOM: DESLIGADO
+SOUND: ON	SOM: LIGADO
+START NEW RUN	COMECE UMA NOVA EXECUÇÃO
+STEP	ETAPA
+STORE	LOJA
+STORE & PRIVACY	LOJA E PRIVACIDADE
+Saffron Cub	Filhote Saffron
+Save delayed — retrying. Keep the game open.	Salvar atrasado – tentando novamente. Mantenha o jogo aberto.
+Saving purchase. Delivery will retry.	Salvando compra. A entrega tentará novamente.
+Scarlet Ruby	Ruby Escarlate
+Search	Pesquisar
+Search already active — no charge	Pesquisa já ativa – sem custos
+Search:	Pesquisar:
+Seconds	Segundos
+Select a carried item first	Selecione um item transportado primeiro
+Select a carried item to guide SEARCH and MAGNET.	Selecione um item transportado para guiar a PESQUISA e o ÍMÃ.
+Select an item	Selecione um item
+Select item	Selecione o item
+Selected	Selecionado
+Set down	Estabelecer
+Share your experience on the store.	Compartilhe sua experiência na loja.
+Sky Truffle	Truffle Celeste
+Slot	ESPAÇO
+Slot tokens	Fichas de caça-níqueis
+Slots	Espaços
+Sort new items	Classifique novos itens
+Sort new items to earn a reward	Organize novos itens para ganhar uma recompensa
+Sorted	ORGANIZADOS
+Sorting goal complete!	Meta de classificação concluída!
+Spool Bandage	Rolo de atadura
+Sprinkle Taffy	Taffy Confeito
+Start a fresh sorting run?	Iniciar uma nova execução de classificação?
+Store	Loja
+Store unavailable or already owned.	Loja indisponível ou já possuída.
+Store unavailable.	Loja indisponível.
+Store unavailable. Please try later.	Loja indisponível. Por favor, tente mais tarde.
+Sunny Star	Estrela Sunny
+Surgical Gloves Box	Caixa de Luvas Cirúrgicas
+TASK	OBJETIVO
+THROW	JOGAR
+TO FIND	PARA ENCONTRAR
+TOOLS & REWARDS	FERRAMENTAS E RECOMPENSAS
+TOSS into	LANÇAR em
+TOSS!	LANÇAMENTO!
+TURN AROUND	VOLTAR
+TURN LEFT	VIRE À ESQUERDA
+TURN RIGHT	VIRE À DIREITA
+Tab cycle held item	Item retido do ciclo de guias
+Tall Vitamin Tube	Tubo alto de vitamina
+Tap DROP to throw one item gently forward.	Toque em SOLTAR para lançar um item suavemente para frente.
+Tap PICK to grab the item you are aiming at.	Toque em ESCOLHER para pegar o item que você está mirando.
+Tap PICK to grab this item.	Toque em ESCOLHER para pegar este item.
+Tap PLACE. The first item on a rack decides what that rack holds.	Toque em LUGAR. O primeiro item em um rack decide o que esse rack contém.
+Teal Mask Box	Caixa de máscara azul-petróleo
+Teal Ruby	Ruby Turquesa
+Test Tube	Tubo de ensaio
+Thanks for playing!	Obrigado por jogar!
+Thermal Blanket	Manta Térmica
+Thermometer	Termômetro
+This rack holds	Este rack contém
+Tom Cat	Gato Tom
+Too big for this rack	Grande demais para este rack
+Tutorial complete!	Tutorial completo!
+UPPER FLOOR	ANDAR SUPERIOR
+USE 1	USO 1
+USE CASH	USAR DINHEIRO
+USE FOR	USAR PARA
+Ube Octopus	Polvo Ube
+Unable to load the lab.	Não foi possível carregar o laboratório.
+Unavailable	INDISPONÍVEL
+Unicorn Kitten	Gatinho Unicórnio
+Use + beside Collected Items to add carry slots.	Use + ao lado de Itens Coletados para adicionar slots de transporte.
+Use cash for search, magnet and extra carry slots.	Use dinheiro para busca, ímã e slots extras de transporte.
+Use the joystick to walk around the lab.	Use o joystick para andar pelo laboratório.
+Uses owned:	Usos possuídos:
+Video and store offers are currently unavailable.	As ofertas de vídeos e lojas estão indisponíveis no momento.
+Video cancelled. No reward used.	Vídeo cancelado. Nenhuma recompensa usada.
+Video closed. Reward requires completion.	Vídeo encerrado. A recompensa requer conclusão.
+Video could not play. No reward used.	Não foi possível reproduzir o vídeo. Nenhuma recompensa usada.
+Video unavailable.	Vídeo indisponível.
+Violet Ruby	Ruby Violeta
+Vitamin Bottle	Garrafa de vitamina
+WASD move / drag right to look	WASD mova / arraste para a direita para olhar
+WATCH AD	ASSISTIR ANÚNCIO
+WATCH AD +50 CASH	ASSISTA ANÚNCIO +50 DINHEIRO
+WELCOME BACK!	BEM-VINDO DE VOLTA!
+WELCOME TO LAB SORTING	BEM-VINDO À CLASSIFICAÇÃO DE LABORATÓRIO
+Wait for pickup to finish — no charge	Aguarde a conclusão da coleta – sem custos
+Wakie Takie	Rádio comunicador
+Walk to the marked rack	Vá até o rack marcado
+Walkie Talkie	Rádio comunicador
+Watching reward video...	Assistindo ao vídeo da recompensa...
+Water Purification	Purificação de Água
+Well done!	Bom trabalho!
+White Bandage Roll	Rolo de bandagem branca
+White Gloves Box	Caixa de Luvas Brancas
+White Water Tablets	Comprimidos de água branca
+Wide Radio	Rádio Ampla
+Wrong item	Item errado
+Wrong rack	Estante errada
+Yellow Medicine Bottle	Frasco de remédio amarelo
+Yellow Painkiller Box	Caixa de analgésico amarelo
+Yellow Protein Bar	Barra de Proteína Amarela
+You've sorted every item in this lab!	Você classificou todos os itens deste laboratório!
+Your completed lab is unchanged.	Seu laboratório concluído permanece inalterado.
+Your feedback helps us improve Lab Sorting.	Seu feedback nos ajuda a melhorar a classificação de laboratório.
+Your item will drop forward when there is room.	Seu item será lançado quando houver espaço.
+Your progress is saved. Reconnect to continue.	Seu progresso foi salvo. Reconecte para continuar.
+available — no charge	disponível - sem custo
+cash	Dinheiro
+categories organized	categorias organizadas
+completion history stay saved.	o histórico de conclusão permanece salvo.
+default	padrão
+drag with mouse or touchpad	arraste com mouse ou touchpad
+empty rack	prateleira vazia
+fast	rápido
+found	encontrado
+held	em mãos
+items	itens
+left to sort	deixou para classificar
+loose	no chão
+lost item	item perdido
+lost item(s) to the safe area	item(s) perdido(s) para a área segura
+lost items	itens perdidos
+low cash	pouco dinheiro
+m), then aim the + anywhere on it.	m), então aponte o + para qualquer lugar dele.
+milestones unlocked	marcos desbloqueados
+new items to next reward	novos itens para a próxima recompensa
+of	de
+rack	ESTANTE
+racks completed	racks concluídos
+remaining	Restantes
+remaining — no charge	restante – sem custo
+slots	Espaços
+slow	lento
+sorted	ORGANIZADOS
+to the safe area	para a área segura
+uses	usa
+video	vídeo
+Online	Online
+Offline	Offline
+Local network	Rede local
+Reduced motion	Reduzir movimento
+First 10 toys	Primeiros 10 brinquedos
+Use the left joystick to move. Drag the right side to look around.	Use o joystick esquerdo para andar. Arraste o dedo no lado direito para olhar ao redor.
+Privacy options	ESCOLHAS DE PRIVACIDADE
+Ad privacy	OPÇÕES DE PRIVACIDADE DE ANÚNCIOS
+Diagnostics	Relatórios de falhas
+Watch video	ASSISTIR ANÚNCIO
+Place a toy	Coloque um brinquedo
+Rack limit reached	Limite de estantes
+Fill its rack first	Encha a estante atual
+Use a matching rack	Use a estante certa
+Aim at a stocked rack	Mire numa estante com brinquedos

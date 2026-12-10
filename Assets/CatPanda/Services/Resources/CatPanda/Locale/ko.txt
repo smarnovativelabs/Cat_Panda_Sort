@@ -1,0 +1,483 @@
+ACTION SIZE	활동 규모
+ACTION SIZE  100%	액션 크기 100%
+AD PRIVACY OPTIONS	광고 개인정보 보호 옵션
+ADS REMOVED	광고가 제거됨
+AHEAD	앞으로
+ALL	전체
+ALL FOUND	모두 발견됨
+ALL FOUND:	모두 발견됨:
+ALL ITEMS	모든 아이템
+ALL MILESTONES COMPLETE	모든 마일스톤 완료
+ALMOST DONE!	거의 완료되었습니다!
+APPLY	적용
+AUTO	자동
+Active:	활성:
+Ad Offer	광고 보상
+Ad privacy options open on mobile devices.	광고 개인 정보 보호 옵션은 모바일 장치에서 열립니다.
+Add one permanent carry slot.	영구 운반 슬롯 1개를 추가합니다.
+Added 1	1개 추가됨
+Added to your supplies	소모품에 추가됨
+Ads removed. Optional reward videos remain available.	광고가 제거되었습니다. 선택적 보상 비디오는 계속 사용할 수 있습니다.
+Aim at a rack	랙을 목표로
+Analytics	분석
+Analytics: OFF	분석: 꺼짐
+Analytics: ON	분석: 켜짐
+Antibiotic	항생제
+Attribution	기여
+Attribution: OFF	저작자표시: 꺼짐
+Attribution: ON	저작자 표시: ON
+Auto	자동
+Auto chooses a starting quality for your device.	자동은 장치의 시작 품질을 선택합니다.
+BACK	뒤로
+BEST VALUE	최고의 가치
+BIG CASH	큰 현금
+BIG PACK	대형 팩
+BUY 1	1개 구매
+Bandage Rolls	붕대 롤
+Batteries Small	배터리 소형
+Batteries large	대형 배터리
+Berry Bun	베리빵
+Black Oxygen Cylinder	검정색 산소 실린더
+Blood Bag	혈액 팩
+Blood Sample Tube	혈액 샘플 튜브
+Blue Antibiotic Box	파란색 항생제 상자
+Blue Gloves Box	파란색 장갑 상자
+Blue Medicine Bottle	파란 약병
+Blue Starberry	파랑 스타베리
+Blue Water Tablets	블루 워터 정제
+Blueberry Dino	블루베리 공룡
+Bring matching loose items into your hands.	일치하는 느슨한 항목을 손에 가져옵니다.
+Bubbles Fish	물고기 버블스
+CAPACITY	소지 한도
+CAPACITY MAX	최대 용량
+CARRY CAPACITY	소지 한도
+CARRY SLOTS	캐리 슬롯
+CASH	현금
+CHOOSE LANGUAGE	언어 선택
+COLLECTED	수집 완료
+CONTINUE	계속
+CONTINUE EXPLORING	계속 탐색
+Camo Thermal Blanket	카모 열 담요
+Capacity	소지 한도
+Capacity upgraded to	용량이 다음으로 업그레이드되었습니다.
+Caramel Truffle	캐러멜 트러플
+Cash	현금
+Cash Offer	현금으로 구매
+Cash balance	현금 잔고
+Cash, tools, capacity upgrades and	현금, 도구, 용량 업그레이드 및
+Category complete!	카테고리 완료!
+Changes save automatically. Close this panel to try your look speed.	변경 사항은 자동으로 저장됩니다. 보기 속도를 시험해 보려면 이 패널을 닫으세요.
+Checking connection...	연결 확인 중...
+Checking connection…	연결 확인 중…
+Checking internet connection...	인터넷 연결을 확인하는 중...
+Choose your language	언어를 선택하세요
+Cleo Kitten	아기고양이 클레오
+Collected Items	수집항목
+Collected Items 0 / 10	수집항목 0 / 10
+Compact Radio	컴팩트 라디오
+Complete any item type	모든 항목 유형을 완료하세요.
+Completion milestone secured!	완료 마일스톤 확보!
+Connecting to store...	매장에 연결 중...
+Contacting store...	매장에 문의하는 중...
+Could not restore pending purchases.	대기 중인 구매를 복원할 수 없습니다.
+Could not save the new run.	새 실행을 저장할 수 없습니다.
+Crash reports	충돌 보고서
+Crash reports: OFF	충돌 보고서: 꺼짐
+Crash reports: ON	충돌 보고서: 켜짐
+Cream Ration Pack	크림 식량 팩
+DONE	완료
+DROP	내려놓기
+Disinfectant Spray	소독 스프레이
+Displaying Ad In:	광고 표시:
+Drag on the right side of the screen to look around.	화면 오른쪽을 드래그하여 둘러보세요.
+Drop	내려놓기
+Dropped	떨어졌다
+E pick / F place / Q drop	E픽 / F플레이스 / Q드롭
+EMPTY / NEW ITEM	비어 있음/새 항목
+EMPTY RACK	빈 랙
+Each rack holds one item type.	각 랙에는 하나의 항목 유형이 들어 있습니다.
+Emergency Tool kit Blue	비상 도구 키트 블루
+Emergency Tool kit Green	비상 도구 키트 그린
+Empty hands	빈손
+Empty rack — assign selected item	빈 랙 - 선택한 항목 할당
+FIND STAIRS DOWN	아래로 계단 찾기
+FIND STAIRS UP	계단을 찾아보세요
+FOLLOW THE GLOW	빛을 따라가세요
+FULL	가득 참
+Face Mask Box	페이스 마스크 박스
+Find an empty rack on this floor, or one holding the same item.	이 층에서 빈 선반을 찾거나 같은 물건이 들어 있는 선반을 찾으세요.
+First	첫 번째
+First Aid Box	응급처치 상자
+First category complete	첫 번째 카테고리 완료
+Flashlight	손전등
+Floor complete	층 완료
+Focus:	초점:
+Focus: finish a rack	초점: 랙 마무리
+Food Rations	식량 배급
+GOAL COMPLETE	목표 완료
+GOT IT	알았어
+GRAPHICS	그래픽
+GRAPHICS QUALITY	그래픽 품질
+Gas Mask	방독면
+Get a slot with cash, a rewarded ad or the store	현금, 보상형 광고 또는 매장으로 슬롯을 확보하세요
+Get magnet uses with cash, a rewarded ad or the store	현금, 보상형 광고 또는 매장으로 자석을 사용하세요.
+Get search uses with cash, a rewarded ad or the store	현금, 보상형 광고 또는 매장을 통해 검색을 활용하세요.
+Green First Aid Box	녹색 응급처치 상자
+Green Oxygen Cylinder	녹색 산소 실린더
+Green Painkiller Box	녹색 진통제 상자
+Green Ration Pack	초록색 식량 팩
+Green Starberry	초록 스타베리
+HANDS EMPTY	손이 비어 있음
+HAPTICS	진동
+HAPTICS: OFF	햅틱: 꺼짐
+HAPTICS: ON	햅틱: 켜짐
+HERE	여기
+HIGH	높음
+HOLDING	소지 중
+HOW TO PLAY	플레이 방법
+Hand Sanitizer Bottles	손 소독제 병
+Hands	소지품
+Hands full — magnet not charged	인벤토리가 가득 찼습니다. 자석 사용이 소모되지 않았습니다.
+Hands full — place or throw an item	Hands full - 물건을 놓거나 던지기
+Hands full! Place or drop an item.	손 가득! 항목을 놓거나 놓습니다.
+Hands start with 10 slots. DROP drops one selected item per tap.	핸드는 10개의 슬롯으로 시작합니다. 내려놓기은 탭당 하나의 선택된 항목을 삭제합니다.
+Hide Guide	안내 숨기기
+High	높음
+Highlight the selected item type anywhere in the lab.	실험실 어디에서나 선택한 항목 유형을 강조표시합니다.
+ITEM PROGRESS	아이템 진행
+ITEMS	품목
+ITEMS SORTED	정렬된 항목
+IV Bag	수액 팩
+Increase your permanent carry capacity.	영구 운반 용량을 늘리십시오.
+Internet is required to play.	플레이하려면 인터넷이 필요합니다.
+Items return to the floor.	아이템이 바닥으로 돌아갑니다.
+JOYSTICK SIZE	조이스틱 크기
+JOYSTICK SIZE  100%	조이스틱 크기 100%
+KEEP EXPLORING	계속 탐색하세요
+LAB COMPLETE!	실험실 완료!
+LAB ORGANIZED!	실험실이 조직되었습니다!
+LAB SORTING	실험실 정리
+LANGUAGE	언어
+LAST	마지막
+LEFT	왼쪽
+LET'S SORT	정렬하자
+LOOK SENSITIVITY	카메라 감도
+LOW	낮음
+LOW: 30 FPS target, no realtime shadows	낮음: 30FPS 목표, 실시간 그림자 없음
+LOWER FLOOR	낮은 층
+Lab 50% sorted	연구실 50% 정렬됨
+Lab fully sorted	실험실이 완전히 정렬되었습니다.
+Language	언어
+Left to sort:	왼쪽 정렬:
+Lilac Truffle	라일락 트러플
+Lime Pip	라임 핍
+Loading lab…	실습 로드 중…
+Look sensitivity	카메라 감도
+Looking at a nearby item...	근처 물건을 보니...
+Low	낮음
+MAGNET	자석
+MAGNET +	자석+
+MAGNET COUNT	자석 사용 횟수
+MAGNET USES	자석의 용도
+MAGNET collects matching items. Hands full? Place or drop an item.	자석은 일치하는 항목을 수집합니다. 손이 가득 찼나요? 항목을 놓거나 놓습니다.
+MATCHING RACK	매칭 랙
+MAX CAPACITY	최대 용량
+MEDIUM	중간
+MEDIUM / HIGH: 60 FPS target	중간 / 높음: 60FPS 목표
+MOVE & LOOK	이동 및 살펴보기
+MOVE SPEED	이동 속도
+MOVE SPEED  1.00x	이동 속도 1.00x
+MUSIC	음악
+Magnet	자석
+Magnet collected	자석 수집
+Maple Tabby	줄무늬 메이플
+Maximum capacity reached — no charge	최대 용량 도달 — 무료
+Medical Test Kit	의료 검사 키트
+Medicine Bottle	약병
+Medium	중간
+Micro Scope	현미경
+Micro Scope Big	대형 현미경
+Microscope	현미경
+Miso Tabby	줄무늬 미소
+Mochi Panda	판다 모치
+NEXT	다음
+NO CONNECTION	연결되지 않음
+NO MATCH	일치하는 아이템 없음
+NO THANKS	괜찮아요
+Nice shot!	좋은 슛!
+Nice! This rack now holds that item type.	멋진! 이제 이 랙에 해당 항목 유형이 보관됩니다.
+No available item in reach	사용 가능한 항목이 없습니다.
+No available matches	일치하는 장난감 없음
+No forced ads	강제광고 없음
+No loose	바닥에 물건 없음
+No privacy form is required for this session.	이 세션에는 개인 정보 보호 양식이 필요하지 않습니다.
+No purchases to restore.	복원할 구매가 없습니다.
+No room to drop	놓을 공간 없음
+No video available or capacity is full.	사용 가능한 비디오가 없거나 용량이 가득 찼습니다.
+Not enough cash	현금 부족
+Not enough cash or capacity is full	현금이 부족하거나 용량이 꽉 찼습니다.
+Nothing collected — no charge	수집된 항목 없음 - 요금 없음
+Now sort every item to finish the lab.	이제 모든 항목을 정렬하여 실습을 마무리하세요.
+OPEN STORE	오픈 스토어
+Off	끄기
+Offline — sorting is still available.	오프라인 — 정렬은 계속 가능합니다.
+On	켜기
+Opening store...	매장 오픈...
+Oxygen Cylinder	산소통
+PACK	팩
+PAUSE	일시 정지
+PAUSED	일시 정지
+PICK	줍기
+PICK & DROP	픽 앤 드롭
+PLACE	놓기
+PLAY AGAIN	다시 플레이
+PLAY AGAIN?	다시 플레이하시겠습니까?
+PREVIOUS	이전
+PRIVACY CHOICES	개인정보 보호 선택
+PRIVACY POLICY	개인정보 처리방침
+PURCHASE	구매
+Painkiller	진통제
+Peaches	피치스
+Pick a toy first	먼저 장난감을 집으세요
+Pick an item first	먼저 항목을 선택하세요.
+Pick an item, then assign an empty rack.	항목을 선택한 다음 빈 랙을 할당합니다.
+Pick up an item first.	먼저 물건을 집으세요.
+Pick up another item first.	먼저 다른 항목을 선택하세요.
+Picked	선택됨
+Pippin Penguin	펭귄 피핀
+Place here	여기에 놓기
+Placed	배치됨
+Please try again.	다시 시도해 주세요.
+Please wait or tap RETRY.	기다리거나 '재시도'를 탭하세요.
+Preparing video...	영상 준비 중...
+Prices are provided by your store.	가격은 매장에서 제공됩니다.
+Privacy connection timed out. Retrying.	개인 정보 보호 연결 시간이 초과되었습니다. 재시도 중입니다.
+Privacy service unavailable.	개인정보 보호 서비스를 이용할 수 없습니다.
+Progress saved	진행 상황이 저장되었습니다.
+Protein Bar	프로틴바
+Purchase awaiting approval.	승인 대기 중인 구매입니다.
+Purchase cancelled or unsuccessful.	구매가 취소되었거나 실패했습니다.
+Purchase confirmation pending.	구매 확인 대기 중입니다.
+Purchase delivered.	구매한 상품이 배송되었습니다.
+Purchase delivery pending.	구매 배송 대기 중입니다.
+Purchase pending. Your reward will be delivered after confirmation.	구매 대기 중입니다. 확인 후 보상이 배송됩니다.
+Purchase verification pending. Please retry later.	구매 확인 대기 중입니다. 나중에 다시 시도해 주세요.
+Purchases restored. Ads removed.	구매가 복원되었습니다. 광고가 제거되었습니다.
+Purple Antibiotic Box	보라색 항생제 상자
+Purple Mask Box	보라색 마스크 상자
+Purple Vitamin Bottle	보라색 비타민 병
+R search / M magnet / U upgrade	R 검색 / M 자석 / U 업그레이드
+RACK	선반
+RATE LAB SORTING	평가 실험실 정렬
+RATS	쥐
+REMOVE ADS	광고 제거
+REPLAY TUTORIAL	리플레이 튜토리얼
+RESET SETTINGS	재설정 설정
+RESTORE PURCHASES	구매 복원
+RESUME	계속하기
+RETRY	재시도
+RETRY CONNECTION	연결 재시도
+RIGHT	오른쪽
+Rack	선반
+Rack Guide	선반 안내
+Rack complete!	랙 완성!
+Rack full	랙이 꽉 찼습니다.
+Racks and run progress reset.	랙 및 실행 진행 상황이 재설정되었습니다.
+Racks organized: matching items moved together	정리된 랙: 일치하는 항목을 함께 이동
+Radio	라디오
+Received	접수됨
+Recommended:	권장사항:
+Reconnect, then tap RETRY.	다시 연결한 다음 '재시도'를 탭하세요.
+Recovered	회수됨
+Red First Aid Box	빨간색 응급처치 상자
+Red Medicine Bottle	빨간 약병
+Red Protein Bar	레드 프로틴바
+Red Thermal Blanket	빨간색 열 담요
+Remaining	남은 수
+Remaining includes floor items and items in your hand.	나머지에는 바닥 아이템과 손에 들고 있는 아이템이 포함됩니다.
+Remove Ads disables automatic ads. Reward videos remain optional.	광고 제거는 자동 광고를 비활성화합니다. 보상 비디오는 선택 사항으로 남아 있습니다.
+Restore cancelled or unsuccessful. Please try again.	복원이 취소되었거나 실패했습니다. 다시 시도해 주세요.
+Restore failed. Please try later.	복원에 실패했습니다. 나중에 시도해 보세요.
+Restore requested.	복원을 요청했습니다.
+Restore unavailable.	복원할 수 없습니다.
+Restore verification pending.	복원 확인이 보류 중입니다.
+Restoring purchases...	구매 복원 중...
+Retry	재시도
+Reward added!	보상이 추가되었습니다!
+Reward saving. Please wait.	보상 절약. 기다리세요.
+Rosie Bunny	토끼 로지
+SAME FLOOR	같은 층
+SAVE	저장
+SEARCH	검색
+SEARCH +	검색 +
+SEARCH COUNT	검색 횟수
+SEARCH USES	검색 용도
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	찾기로 같은 장난감을 찾아요. 빈손이면 장난감이 있는 선반을 겨눠요.
+SEARCH outlines matching loose items for at least 30 seconds.	검색는 최소 30초 동안 일치하는 느슨한 항목의 개요를 제공합니다.
+SELECT AN ITEM	항목을 선택하세요
+SELECT ITEM	항목 선택
+SELECTED	선택됨
+SETTINGS	설정
+SHORT GOAL	보너스 목표
+SHORT GOALS COMPLETE	단기 목표 완료
+SKIP	건너뛰기
+SLOT	슬롯
+SLOT LEFT	빈 슬롯
+SLOTS LEFT	빈 슬롯
+SORT YOUR RACKS	랙 정렬
+SORTED	정리 완료
+SOUND	소리
+SOUND: OFF	소리: 꺼짐
+SOUND: ON	소리: 켜짐
+START NEW RUN	새로운 실행을 시작하세요
+STEP	단계
+STORE	상점
+STORE & PRIVACY	매장 및 개인정보 보호
+Saffron Cub	아기 사프란
+Save delayed — retrying. Keep the game open.	저장이 지연되었습니다. 다시 시도하는 중입니다. 게임을 계속 열어두세요.
+Saving purchase. Delivery will retry.	구매를 저장 중입니다. 배송이 다시 시도됩니다.
+Scarlet Ruby	진홍 루비
+Search	검색
+Search already active — no charge	검색이 이미 활성화되어 있습니다 - 무료
+Search:	검색:
+Seconds	초
+Select a carried item first	소지품을 먼저 선택하세요
+Select a carried item to guide SEARCH and MAGNET.	검색와 자석을 안내할 소지품을 선택하세요.
+Select an item	항목을 선택하세요
+Select item	항목 선택
+Selected	선택됨
+Set down	내려놓으세요
+Share your experience on the store.	매장에서의 경험을 공유해 보세요.
+Sky Truffle	하늘 트러플
+Slot	슬롯
+Slot tokens	슬롯 토큰
+Slots	슬롯
+Sort new items	새 항목 정렬
+Sort new items to earn a reward	새 아이템을 정리해 보상을 받으세요
+Sorted	정리 완료
+Sorting goal complete!	정렬 목표 완료!
+Spool Bandage	붕대 롤
+Sprinkle Taffy	스프링클 태피
+Start a fresh sorting run?	새로운 분류 작업을 시작하시겠습니까?
+Store	상점
+Store unavailable or already owned.	매장을 사용할 수 없거나 이미 소유하고 있습니다.
+Store unavailable.	매장을 이용할 수 없습니다.
+Store unavailable. Please try later.	매장을 이용할 수 없습니다. 나중에 시도해 보세요.
+Sunny Star	별 써니
+Surgical Gloves Box	수술용 장갑 상자
+TASK	목표
+THROW	던지기
+TO FIND	찾으려면
+TOOLS & REWARDS	도구 및 보상
+TOSS into	에 던져
+TOSS!	토스!
+TURN AROUND	돌아서
+TURN LEFT	좌회전
+TURN RIGHT	우회전
+Tab cycle held item	탭 사이클 보유 항목
+Tall Vitamin Tube	키가 큰 비타민 튜브
+Tap DROP to throw one item gently forward.	내려놓기(드롭)을 탭하면 항목 하나를 앞으로 부드럽게 던질 수 있습니다.
+Tap PICK to grab the item you are aiming at.	줍기을 탭하면 목표로 하는 아이템을 잡을 수 있습니다.
+Tap PICK to grab this item.	이 항목을 가져오려면 줍기(선택)을 탭하세요.
+Tap PLACE. The first item on a rack decides what that rack holds.	장소를 탭하세요. 랙의 첫 번째 항목에 따라 해당 랙에 보관되는 항목이 결정됩니다.
+Teal Mask Box	청록색 마스크 상자
+Teal Ruby	청록 루비
+Test Tube	시험관
+Thanks for playing!	플레이해주셔서 감사합니다!
+Thermal Blanket	열 담요
+Thermometer	온도계
+This rack holds	이 랙은
+Tom Cat	고양이 톰
+Too big for this rack	이 랙에 비해 너무 큽니다.
+Tutorial complete!	튜토리얼이 완료되었습니다!
+UPPER FLOOR	위층
+USE 1	사용 1
+USE CASH	게임 머니 사용
+USE FOR	용도
+Ube Octopus	문어 우베
+Unable to load the lab.	실습을 로드할 수 없습니다.
+Unavailable	이용 불가
+Unicorn Kitten	유니콘 고양이
+Use + beside Collected Items to add carry slots.	수집된 항목 옆에 +를 사용하여 운반 슬롯을 추가하세요.
+Use cash for search, magnet and extra carry slots.	검색, 자석 및 추가 운반 슬롯에 현금을 사용하십시오.
+Use the joystick to walk around the lab.	조이스틱을 사용하여 실험실을 둘러보세요.
+Use the left joystick to move. Drag the right side to look around.	이동하려면 왼쪽 조이스틱을 사용하세요. 오른쪽을 드래그하여 둘러보세요.
+Uses owned:	소유 용도:
+Video and store offers are currently unavailable.	현재 비디오 및 스토어 혜택을 이용할 수 없습니다.
+Video cancelled. No reward used.	동영상이 취소되었습니다. 보상이 사용되지 않습니다.
+Video closed. Reward requires completion.	영상이 닫혔습니다. 보상을 완료해야 합니다.
+Video could not play. No reward used.	동영상을 재생할 수 없습니다. 보상이 사용되지 않습니다.
+Video unavailable.	영상을 볼 수 없습니다.
+Violet Ruby	보라 루비
+Vitamin Bottle	비타민병
+WASD move / drag right to look	WASD 이동/오른쪽으로 드래그하여 보기
+WATCH AD	광고 보기
+WATCH AD +50 CASH	광고 시청 +50 캐시
+WELCOME BACK!	돌아온 것을 환영합니다!
+WELCOME TO LAB SORTING	실험실 분류에 오신 것을 환영합니다
+Wait for pickup to finish — no charge	픽업이 완료될 때까지 기다리세요 - 무료
+Wakie Takie	무전기
+Walk to the marked rack	표시된 랙으로 이동
+Walkie Talkie	무전기
+Watching reward video...	보상 영상 보는 중...
+Water Purification	정수
+Well done!	잘하셨어요!
+White Bandage Roll	흰색 붕대 롤
+White Gloves Box	흰색 장갑 상자
+White Water Tablets	화이트 워터 정제
+Wide Radio	와이드 라디오
+Wrong item	잘못된 항목
+Wrong rack	다른 선반
+Yellow Medicine Bottle	노란 약병
+Yellow Painkiller Box	노란색 진통제 상자
+Yellow Protein Bar	노란색 단백질 바
+You've sorted every item in this lab!	이 실습의 모든 항목을 정렬했습니다.
+Your completed lab is unchanged.	완료된 실습은 변경되지 않습니다.
+Your feedback helps us improve Lab Sorting.	귀하의 의견은 실험실 분류를 개선하는 데 도움이 됩니다.
+Your item will drop forward when there is room.	공간이 있으면 항목이 앞으로 떨어집니다.
+Your progress is saved. Reconnect to continue.	진행 상황이 저장되었습니다. 계속하려면 다시 연결하세요.
+available — no charge	사용 가능 — 무료
+cash	현금
+categories organized	분류된 카테고리
+completion history stay saved.	완료 내역이 계속 저장됩니다.
+default	기본값
+drag with mouse or touchpad	마우스나 터치패드로 드래그
+empty rack	빈 랙
+fast	빨리
+found	발견
+held	소지 중
+items	아이템
+left to sort	정렬을 위해 왼쪽
+loose	바닥에
+lost item	잃어버린 물건
+lost item(s) to the safe area	분실물을 안전한 곳으로
+lost items	분실물
+low cash	낮은 현금
+m), then aim the + anywhere on it.	m) 그런 다음 +를 아무데나 조준하세요.
+milestones unlocked	마일스톤 잠금 해제
+new items to next reward	다음 보상을 위한 새로운 아이템
+of	의
+rack	선반
+racks completed	랙 완료
+remaining	남은 수
+remaining — no charge	남음 - 무료
+slots	슬롯
+slow	천천히
+sorted	정리 완료
+to the safe area	안전한 지역으로
+uses	용도
+video	비디오
+Online	온라인
+Offline	오프라인
+Local network	로컬 네트워크
+Reduced motion	동작 줄이기
+First 10 toys	첫 장난감 10개
+Privacy options	개인정보 보호 선택
+Ad privacy	광고 개인정보 보호 옵션
+Diagnostics	충돌 보고서
+Watch video	광고 보기
+Place a toy	장난감을 놓아요
+Rack limit reached	선반 한도에 도달했어요
+Fill its rack first	쓰던 선반부터 채워요
+Use a matching rack	맞는 선반을 골라요
+Aim at a stocked rack	장난감이 있는 선반을 겨눠요

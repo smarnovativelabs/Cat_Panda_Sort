@@ -1,0 +1,482 @@
+ACTION SIZE	EYLEM BOYUTU
+ACTION SIZE  100%	EYLEM BOYUTU %100
+AD PRIVACY OPTIONS	REKLAM GİZLİLİK SEÇENEKLERİ
+ADS REMOVED	REKLAMLAR KALDIRILDI
+AHEAD	İLERİ
+ALL	TÜMÜ
+ALL FOUND	HEPSİ BULUNDU
+ALL FOUND:	HEPSİ BULUNDU:
+ALL ITEMS	TÜM EŞYALAR
+ALL MILESTONES COMPLETE	TÜM DÖNÜM NOKTALARI TAMAMLANDI
+ALMOST DONE!	NEREDEYSE BİTTİ!
+APPLY	UYGULA
+AUTO	OTOMATİK
+Active:	Aktif:
+Ad Offer	Reklam Teklifi
+Ad privacy options open on mobile devices.	Mobil cihazlarda reklam gizliliği seçenekleri açılır.
+Add one permanent carry slot.	Bir kalıcı taşıma yuvası ekleyin.
+Added 1	1 eklendi
+Added to your supplies	Malzemelerinize eklendi
+Ads removed. Optional reward videos remain available.	Reklamlar kaldırıldı. İsteğe bağlı ödül videoları mevcut olmaya devam edecek.
+Aim at a rack	Bir rafa nişan alın
+Analytics	Analitik
+Analytics: OFF	Analiz: KAPALI
+Analytics: ON	Analiz: AÇIK
+Antibiotic	antibiyotik
+Attribution	İlişkilendirme
+Attribution: OFF	İlişkilendirme: KAPALI
+Attribution: ON	İlişkilendirme: AÇIK
+Auto	OTOMATİK
+Auto chooses a starting quality for your device.	Otomatik, cihazınız için bir başlangıç kalitesi seçer.
+BACK	Geri
+BEST VALUE	EN İYİ DEĞER
+BIG CASH	BÜYÜK NAKİT
+BIG PACK	Büyük Paket
+BUY 1	1 SATIN AL
+Bandage Rolls	Bandaj Ruloları
+Batteries Small	Piller Küçük
+Batteries large	Piller büyük
+Berry Bun	Berry Çöreği
+Black Oxygen Cylinder	Siyah Oksijen Tüpü
+Blood Bag	Kan torbası
+Blood Sample Tube	Kan Numune Tüpü
+Blue Antibiotic Box	Mavi Antibiyotik Kutusu
+Blue Gloves Box	Mavi Eldiven Kutusu
+Blue Medicine Bottle	Mavi İlaç Şişesi
+Blue Starberry	Mavi Starberry
+Blue Water Tablets	Mavi Su Tabletleri
+Blueberry Dino	Yabanmersini Dino
+Bring matching loose items into your hands.	Eşleşen gevşek eşyaları elinize alın.
+Bubbles Fish	Balık Bubbles
+CAPACITY	KAPASİTE
+CAPACITY MAX	MAX KAPASİTE
+CARRY CAPACITY	Taşıma Kapasitesi
+CARRY SLOTS	TAŞIMA YUVASI
+CASH	Nakit
+CHOOSE LANGUAGE	DİL SEÇ
+COLLECTED	Toplandı
+CONTINUE	DEVAM ETMEK
+CONTINUE EXPLORING	KEŞFETMEYE DEVAM EDİN
+Camo Thermal Blanket	Kamuflaj Termal Battaniye
+Capacity	KAPASİTE
+Capacity upgraded to	Kapasite yükseltildi
+Caramel Truffle	Karamel Truffle
+Cash	Nakit
+Cash Offer	Nakit Teklifi
+Cash balance	Nakit bakiyesi
+Cash, tools, capacity upgrades and	Nakit, araçlar, kapasite yükseltmeleri ve
+Category complete!	Kategori tamamlandı!
+Changes save automatically. Close this panel to try your look speed.	Değişiklikler otomatik olarak kaydedilir. Görünüm hızınızı denemek için bu paneli kapatın.
+Checking connection...	Bağlantı kontrol ediliyor...
+Checking connection…	Bağlantı kontrol ediliyor…
+Checking internet connection...	İnternet bağlantısı kontrol ediliyor...
+Choose your language	Dilinizi seçin
+Cleo Kitten	Yavru Cleo
+Collected Items	Toplanan Öğeler
+Collected Items 0 / 10	Toplanan Öğeler 0 / 10
+Compact Radio	Kompakt Radyo
+Complete any item type	Herhangi bir öğe türünü tamamlayın
+Completion milestone secured!	Tamamlama kilometre taşı güvence altına alındı!
+Connecting to store...	Mağazaya bağlanılıyor...
+Contacting store...	Mağazayla iletişime geçiliyor...
+Could not restore pending purchases.	Bekleyen satın alma işlemleri geri yüklenemedi.
+Could not save the new run.	Yeni çalıştırma kaydedilemedi.
+Crash reports	Kilitlenme raporları
+Crash reports: OFF	Kilitlenme raporları: KAPALI
+Crash reports: ON	Kilitlenme raporları: AÇIK
+Cream Ration Pack	Krema Rasyon Paketi
+DONE	Tamam
+DROP	BIRAK
+Disinfectant Spray	Dezenfektan Spreyi
+Displaying Ad In:	Reklamın Görüntülendiği Yer:
+Drag on the right side of the screen to look around.	Etrafa bakmak için ekranın sağ tarafını sürükleyin.
+Drop	BIRAK
+Dropped	Düştü
+E pick / F place / Q drop	E çekme / F yeri / Q bırakma
+EMPTY / NEW ITEM	BOŞ / YENİ ÜRÜN
+EMPTY RACK	BOŞ RAF
+Each rack holds one item type.	Her rafta bir öğe türü bulunur.
+Emergency Tool kit Blue	Acil Durum Alet çantası Mavi
+Emergency Tool kit Green	Acil Durum Alet seti Yeşil
+Empty hands	Eller boş
+Empty rack — assign selected item	Rafı boşalt — seçilen öğeyi atayın
+FIND STAIRS DOWN	AŞAĞIDAKİ MERDİVENLERİ BUL
+FIND STAIRS UP	MERDİVENLERİ BUL
+FOLLOW THE GLOW	IŞIĞI TAKİP EDİN
+FULL	DOLU
+Face Mask Box	Yüz Maskesi Kutusu
+Find an empty rack on this floor, or one holding the same item.	Bu katta boş bir raf veya aynı eşyayı tutan bir raf bulun.
+First	İlk
+First Aid Box	İlk Yardım Kutusu
+First category complete	İlk kategori tamamlandı
+Flashlight	El Feneri
+Floor complete	Kat tamamlandı
+Focus:	Odaklanma:
+Focus: finish a rack	Odaklanma: bir rafı bitirin
+Food Rations	Yiyecek Rasyonları
+GOAL COMPLETE	HEDEF TAMAMLANDI
+GOT IT	ANLADIM
+GRAPHICS	GRAFİKLER
+GRAPHICS QUALITY	GRAFİK KALİTESİ
+Gas Mask	Gaz Maskesi
+Get a slot with cash, a rewarded ad or the store	Nakit parayla, ödüllü reklamla veya mağazayla slot kazanın
+Get magnet uses with cash, a rewarded ad or the store	Nakit parayla, ödüllü bir reklamla veya mağazayla mıknatıs kullanımlarından yararlanın
+Get search uses with cash, a rewarded ad or the store	Nakit parayla, ödüllü bir reklamla veya mağazayla arama kullanımları elde edin
+Green First Aid Box	Yeşil İlk Yardım Kutusu
+Green Oxygen Cylinder	Yeşil Oksijen Tüpü
+Green Painkiller Box	Yeşil Ağrı Kesici Kutusu
+Green Ration Pack	Yeşil kumanya paketi
+Green Starberry	Yeşil Starberry
+HANDS EMPTY	ELLER BOŞ
+HAPTICS	TİTREŞİM
+HAPTICS: OFF	HAPTİKLER: KAPALI
+HAPTICS: ON	HAPTİKLER: AÇIK
+HERE	BURAYA
+HIGH	YÜKSEK
+HOLDING	ELDE
+HOW TO PLAY	NASIL OYNANIR
+Hand Sanitizer Bottles	El Dezenfektanı Şişeleri
+Hands	Envanter
+Hands full — magnet not charged	Envanter dolu — mıknatıs kullanımı tüketilmedi
+Hands full — place or throw an item	Eller dolu – bir öğeyi yerleştirin veya atın
+Hands full! Place or drop an item.	Eller dolu! Bir öğeyi yerleştirin veya bırakın.
+Hands start with 10 slots. DROP drops one selected item per tap.	Eller 10 yuvayla başlar. BIRAK, her dokunuşta seçilen bir öğeyi düşürür.
+Hide Guide	Rehberi gizle
+High	YÜKSEK
+Highlight the selected item type anywhere in the lab.	Seçilen öğe türünü laboratuvarın herhangi bir yerinde vurgulayın.
+ITEM PROGRESS	ÖĞE İLERLEMESİ
+ITEMS	ÜRÜNLER
+ITEMS SORTED	SIRALANAN ÖĞELER
+IV Bag	Serum Torbası
+Increase your permanent carry capacity.	Kalıcı taşıma kapasitenizi artırın.
+Internet is required to play.	Oynamak için internet gereklidir.
+Items return to the floor.	Öğeler yere geri döner.
+JOYSTICK SIZE	KUMANDA ÇUBUĞU BOYUTU
+JOYSTICK SIZE  100%	JOYSTICK BOYUTU %100
+KEEP EXPLORING	KEŞFETMEYE DEVAM EDİN
+LAB COMPLETE!	LABORATUVAR TAMAMLANDI!
+LAB ORGANIZED!	LABORATUVAR DÜZENLENDİ!
+LAB SORTING	LABORATUVARDA DÜZENLEME
+LANGUAGE	Dil
+LAST	SON
+LEFT	SOL
+LET'S SORT	Hadi sıralayalım
+LOOK SENSITIVITY	KAMERA HASSASİYETİ
+LOW	DÜŞÜK
+LOW: 30 FPS target, no realtime shadows	DÜŞÜK: 30 FPS hedefi, gerçek zamanlı gölge yok
+LOWER FLOOR	ALT KAT
+Lab 50% sorted	Laboratuvar %50 sıralandı
+Lab fully sorted	Laboratuvar tamamen sıralandı
+Language	Dil
+Left to sort:	Sıralamak kaldı:
+Lilac Truffle	Leylak Truffle
+Lime Pip	Limon Pip
+Loading lab…	Laboratuvar yükleniyor…
+Look sensitivity	KAMERA HASSASİYETİ
+Looking at a nearby item...	Yakındaki bir öğeye bakılıyor...
+Low	DÜŞÜK
+MAGNET	MIKNATIS
+MAGNET +	MIKNATIS +
+MAGNET COUNT	Mıknatıs Sayısı
+MAGNET USES	MIKNATIN KULLANIM ALANLARI
+MAGNET collects matching items. Hands full? Place or drop an item.	MIKNATIS eşleşen öğeleri toplar. Ellerin dolu mu? Bir öğeyi yerleştirin veya bırakın.
+MATCHING RACK	EŞLEŞEN RAF
+MAX CAPACITY	MAKS. KAPASİTE
+MEDIUM	ORTA
+MEDIUM / HIGH: 60 FPS target	ORTA / YÜKSEK: 60 FPS hedefi
+MOVE & LOOK	HAREKET ET VE BAK
+MOVE SPEED	Hareket Hızı
+MOVE SPEED  1.00x	HAREKET HIZI 1,00x
+MUSIC	MÜZİK
+Magnet	Mıknatıs
+Magnet collected	Mıknatıs toplandı
+Maple Tabby	Tekir Maple
+Maximum capacity reached — no charge	Maksimum kapasiteye ulaşıldı — ücretsiz
+Medical Test Kit	Tıbbi Test Kiti
+Medicine Bottle	İlaç Şişesi
+Medium	ORTA
+Micro Scope	Mikroskop
+Micro Scope Big	Büyük mikroskop
+Microscope	Mikroskop
+Miso Tabby	Tekir Miso
+Mochi Panda	Panda Mochi
+NEXT	İleri
+NO CONNECTION	BAĞLANTI YOK
+NO MATCH	EŞLEŞEN YOK
+NO THANKS	HAYIR, TEŞEKKÜRLER
+Nice shot!	Güzel atış!
+Nice! This rack now holds that item type.	Güzel! Bu raf artık o öğe türünü barındırıyor.
+No available item in reach	Ulaşılabilecek öğe yok
+No available matches	Eşleşme yok
+No forced ads	Zorunlu reklam yok
+No loose	Yerde eşya yok
+No privacy form is required for this session.	Bu oturum için gizlilik formuna gerek yoktur.
+No purchases to restore.	Geri yüklenecek satın alma yok.
+No room to drop	Bırakacak yer yok
+No video available or capacity is full.	Video yok veya kapasite dolu.
+Not enough cash	Yeterli Nakit Yok
+Not enough cash or capacity is full	Yeterli nakit yok veya kapasite dolu
+Nothing collected — no charge	Hiçbir şey toplanmadı - ücretsiz
+Now sort every item to finish the lab.	Şimdi laboratuvarı bitirmek için her öğeyi sıralayın.
+OPEN STORE	MAĞAZA AÇ
+Off	Kapalı
+Offline — sorting is still available.	Çevrimdışı — sıralama hâlâ kullanılabilir.
+On	Açık
+Opening store...	Mağaza açılışı...
+Oxygen Cylinder	Oksijen Tüpü
+PACK	PAKET
+PAUSE	DURAKLAT
+PAUSED	DURAKLATILDI
+PICK	AL
+PICK & DROP	SEÇ & BIRAK
+PLACE	Yerleştir
+PLAY AGAIN	YENİDEN OYNA
+PLAY AGAIN?	YENİDEN OYNAMAK MI?
+PREVIOUS	ÖNCEKİ
+PRIVACY CHOICES	GİZLİLİK SEÇİMLERİ
+PRIVACY POLICY	Gizlilik Politikası
+PURCHASE	Satın Al
+Painkiller	Ağrı kesici
+Peaches	Peaches
+Pick a toy first	Önce oyuncak al
+Pick an item first	Önce bir öğe seçin
+Pick an item, then assign an empty rack.	Bir öğe seçin ve ardından boş bir raf atayın.
+Pick up an item first.	Önce bir eşya al.
+Pick up another item first.	Önce başka bir eşya al.
+Picked	seçilmiş
+Pippin Penguin	Penguen Pippin
+Place here	Buraya koy
+Placed	Yerleştirildi
+Please try again.	Lütfen tekrar deneyin.
+Please wait or tap RETRY.	Lütfen bekleyin veya YENİDEN DENE'ye dokunun.
+Preparing video...	Video hazırlanıyor...
+Prices are provided by your store.	Fiyatlar mağazanız tarafından sağlanmaktadır.
+Privacy connection timed out. Retrying.	Gizlilik bağlantısı zaman aşımına uğradı. Yeniden deneniyor.
+Privacy service unavailable.	Gizlilik hizmeti kullanılamıyor.
+Progress saved	İlerleme kaydedildi
+Protein Bar	Protein Barı
+Purchase awaiting approval.	Onay bekleyen satın alma.
+Purchase cancelled or unsuccessful.	Satın alma işlemi iptal edildi veya başarısız oldu.
+Purchase confirmation pending.	Satın alma onayı bekleniyor.
+Purchase delivered.	Satın alma teslim edildi.
+Purchase delivery pending.	Satın alma teslimatı bekleniyor.
+Purchase pending. Your reward will be delivered after confirmation.	Satın alma bekleniyor. Onaylandıktan sonra ödülünüz teslim edilecektir.
+Purchase verification pending. Please retry later.	Satın alma doğrulaması bekleniyor. Lütfen daha sonra tekrar deneyin.
+Purchases restored. Ads removed.	Satın alma işlemleri geri yüklendi. Reklamlar kaldırıldı.
+Purple Antibiotic Box	Mor Antibiyotik Kutusu
+Purple Mask Box	Mor Maske Kutusu
+Purple Vitamin Bottle	Mor Vitamin Şişesi
+R search / M magnet / U upgrade	R arama / M mıknatıs / U yükseltme
+RACK	RAF
+RATE LAB SORTING	LABORATUVAR SIRALAMASINI ORANI
+RATS	Fareler
+REMOVE ADS	Reklamları Kaldır
+REPLAY TUTORIAL	ÖĞRETMENİ TEKRAR OYNAT
+RESET SETTINGS	AYARLARI SIFIRLAYIN
+RESTORE PURCHASES	Satın Alımları Geri Yükle
+RESUME	DEVAM ET
+RETRY	YENİDEN DENE
+RETRY CONNECTION	BAĞLANTIYI YENİDEN DENEYİN
+RIGHT	SAĞ
+Rack	Raf
+Rack Guide	Raf rehberi
+Rack complete!	Raf tamamlandı!
+Rack full	Raf dolu
+Racks and run progress reset.	Raflar ve çalıştırma ilerlemesi sıfırlanır.
+Racks organized: matching items moved together	Raflar düzenlendi: eşleşen öğeler birlikte taşındı
+Radio	Radyo
+Received	Alındı
+Recommended:	Önerilen:
+Reconnect, then tap RETRY.	Yeniden bağlanın ve ardından YENİDEN DENE'ye dokunun.
+Recovered	Kurtarıldı
+Red First Aid Box	Kırmızı İlk Yardım Kutusu
+Red Medicine Bottle	Kırmızı İlaç Şişesi
+Red Protein Bar	Kırmızı Protein Barı
+Red Thermal Blanket	Kırmızı Termal Battaniye
+Remaining	Kalan
+Remaining includes floor items and items in your hand.	Geriye kat eşyaları ve elinizdeki eşyalar dahildir.
+Remove Ads disables automatic ads. Reward videos remain optional.	Reklamları Kaldır, otomatik reklamları devre dışı bırakır. Ödül videoları isteğe bağlı olmaya devam ediyor.
+Restore cancelled or unsuccessful. Please try again.	Geri yükleme iptal edildi veya başarısız oldu. Lütfen tekrar deneyin.
+Restore failed. Please try later.	Geri yükleme başarısız oldu. Lütfen daha sonra deneyin.
+Restore requested.	Geri yükleme istendi.
+Restore unavailable.	Geri yükleme kullanılamıyor.
+Restore verification pending.	Doğrulamayı geri yükleme bekleniyor.
+Restoring purchases...	Satın alma işlemleri geri yükleniyor...
+Retry	Yeniden dene
+Reward added!	Ödül Eklendi!
+Reward saving. Please wait.	Ödül tasarrufu. Lütfen bekleyin.
+Rosie Bunny	Tavşan Rosie
+SAME FLOOR	AYNI KAT
+SAVE	Kaydet
+SEARCH	ARA
+SEARCH +	ARA +
+SEARCH COUNT	Arama Sayısı
+SEARCH USES	ARAMA KULLANIMLARI
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	ARAMA eşleşenleri bulur. Ellerin boşsa oyuncaklı bir rafa nişan al.
+SEARCH outlines matching loose items for at least 30 seconds.	ARAMA, dağınık öğeleri en az 30 saniye boyunca eşleştirmenin ana hatlarını çizer.
+SELECT AN ITEM	BİR ÜRÜN SEÇİN
+SELECT ITEM	ÖĞE SEÇİN
+SELECTED	SEÇİLİ
+SETTINGS	AYARLAR
+SHORT GOAL	BONUS HEDEFİ
+SHORT GOALS COMPLETE	KISA HEDEFLER TAMAMLANDI
+SKIP	ATLA
+SLOT	YUVA
+SLOT LEFT	BOŞ YUVA
+SLOTS LEFT	BOŞ YUVA
+SORT YOUR RACKS	RAFLARINIZI AYIRIN
+SORTED	YERLEŞTİRİLEN
+SOUND	Ses
+SOUND: OFF	SES: KAPALI
+SOUND: ON	SES: AÇIK
+START NEW RUN	YENİ ÇALIŞMA BAŞLAT
+STEP	ADIM
+STORE	MAĞAZA
+STORE & PRIVACY	MAĞAZA VE GİZLİLİK
+Saffron Cub	Yavru Saffron
+Save delayed — retrying. Keep the game open.	Kaydetme gecikti — yeniden deneniyor. Oyunu açık tutun.
+Saving purchase. Delivery will retry.	Satın alma işlemi kaydediliyor. Teslimat yeniden denenecek.
+Scarlet Ruby	Kızıl Ruby
+Search	Ara
+Search already active — no charge	Arama zaten etkin; ücretsiz
+Search:	Arama:
+Seconds	Saniye
+Select a carried item first	Önce taşınan bir eşyayı seçin
+Select a carried item to guide SEARCH and MAGNET.	ARAMA ve MIKNATIS'a rehberlik etmek için taşınan bir öğeyi seçin.
+Select an item	Bir öğe seçin
+Select item	Öğeyi seç
+Selected	Seçildi
+Set down	Yerleştir
+Share your experience on the store.	Deneyiminizi mağazada paylaşın.
+Sky Truffle	Gök Truffle
+Slot	YUVA
+Slot tokens	Slot jetonları
+Slots	Yuvalar
+Sort new items	Yeni öğeleri sırala
+Sort new items to earn a reward	Ödül kazanmak için yeni eşyaları yerleştir
+Sorted	YERLEŞTİRİLEN
+Sorting goal complete!	Hedef sıralama tamamlandı!
+Spool Bandage	Sargı bezi rulosu
+Sprinkle Taffy	Şekerli Taffy
+Start a fresh sorting run?	Yeni bir ayıklama işlemi başlatılsın mı?
+Store	Mağaza
+Store unavailable or already owned.	Mağaza kullanılamıyor veya zaten sahip olunmuş durumda.
+Store unavailable.	Mağaza kullanılamıyor.
+Store unavailable. Please try later.	Mağaza kullanılamıyor. Lütfen daha sonra deneyin.
+Sunny Star	Yıldız Sunny
+Surgical Gloves Box	Cerrahi Eldiven Kutusu
+TASK	GÖREV
+THROW	AT
+TO FIND	BULMAK İÇİN
+TOOLS & REWARDS	ARAÇLAR VE ÖDÜLLER
+TOSS into	içine at
+TOSS!	AT!
+TURN AROUND	GERİ DÖN
+TURN LEFT	SOLA DÖN
+TURN RIGHT	SAĞA DÖN
+Tab cycle held item	Sekme döngüsünde tutulan öğe
+Tall Vitamin Tube	Uzun Vitamin Tüpü
+Tap DROP to throw one item gently forward.	Bir öğeyi yavaşça ileri atmak için BIRAK'a dokunun.
+Tap PICK to grab the item you are aiming at.	Hedeflediğiniz öğeyi almak için SEÇ'e dokunun.
+Tap PICK to grab this item.	Bu öğeyi almak için SEÇ'e dokunun.
+Tap PLACE. The first item on a rack decides what that rack holds.	YER'e dokunun. Bir raftaki ilk öğe, o rafın ne tutacağını belirler.
+Teal Mask Box	Deniz Mavisi Maske Kutusu
+Teal Ruby	Turkuaz Ruby
+Test Tube	Test tüpü
+Thanks for playing!	Oynadığınız için teşekkürler!
+Thermal Blanket	Termal Battaniye
+Thermometer	Termometre
+This rack holds	Bu raf tutar
+Tom Cat	Kedi Tom
+Too big for this rack	Bu raf için çok büyük
+Tutorial complete!	Öğretici tamamlandı!
+UPPER FLOOR	ÜST KAT
+USE 1	KULLANIM 1
+USE CASH	NAKİT KULLAN
+USE FOR	KULLANIM ŞEKLİ
+Ube Octopus	Ahtapot Ube
+Unable to load the lab.	Laboratuvar yüklenemiyor.
+Unavailable	KULLANILAMIYOR
+Unicorn Kitten	Tekboynuzlu Kedi
+Use + beside Collected Items to add carry slots.	Taşıma yuvaları eklemek için Toplanan Öğelerin yanındaki + işaretini kullanın.
+Use cash for search, magnet and extra carry slots.	Arama, mıknatıs ve ekstra taşıma yuvaları için nakit kullanın.
+Use the joystick to walk around the lab.	Laboratuvarda dolaşmak için joystick'i kullanın.
+Use the left joystick to move. Drag the right side to look around.	Hareket etmek için sol joystick'i kullanın. Etrafa bakmak için sağ tarafı sürükleyin.
+Uses owned:	Sahip olunan kullanımlar:
+Video and store offers are currently unavailable.	Video ve mağaza teklifleri şu anda kullanılamıyor.
+Video cancelled. No reward used.	Video iptal edildi. Ödül kullanılmadı.
+Video closed. Reward requires completion.	Video kapatıldı. Ödül tamamlanmayı gerektirir.
+Video could not play. No reward used.	Video oynatılamadı. Ödül kullanılmadı.
+Video unavailable.	Video kullanılamıyor.
+Violet Ruby	Mor Ruby
+Vitamin Bottle	Vitamin Şişesi
+WASD move / drag right to look	WASD bakmak için sağa taşıyın / sürükleyin
+WATCH AD	REKLAM İZLE
+WATCH AD +50 CASH	REKLAM İZLE +50 NAKİT
+WELCOME BACK!	YENİDEN HOŞGELDİNİZ!
+WELCOME TO LAB SORTING	LABORATUVAR SIRALAMA'YA HOŞGELDİNİZ
+Wait for pickup to finish — no charge	Teslim alma işleminin bitmesini bekleyin; ücretsiz
+Wakie Takie	Telsiz
+Walk to the marked rack	İşaretli rafa doğru yürüyün
+Walkie Talkie	Telsiz
+Watching reward video...	Ödül videosunu izliyorum...
+Water Purification	Su Arıtma
+Well done!	Tebrikler!
+White Bandage Roll	Beyaz Bandaj Rulosu
+White Gloves Box	Beyaz Eldiven Kutusu
+White Water Tablets	Beyaz Su Tabletleri
+Wide Radio	Geniş Radyo
+Wrong item	Yanlış öğe
+Wrong rack	Yanlış raf
+Yellow Medicine Bottle	Sarı İlaç Şişesi
+Yellow Painkiller Box	Sarı Ağrı Kesici Kutusu
+Yellow Protein Bar	Sarı Protein Barı
+You've sorted every item in this lab!	Bu laboratuvardaki her öğeyi sıraladınız!
+Your completed lab is unchanged.	Tamamlanan laboratuvarınız değişmedi.
+Your feedback helps us improve Lab Sorting.	Geri bildiriminiz Laboratuvar Sıralamayı geliştirmemize yardımcı olur.
+Your item will drop forward when there is room.	Yer kaldığında öğeniz öne düşecektir.
+Your progress is saved. Reconnect to continue.	İlerlemeniz kaydedildi. Devam etmek için yeniden bağlanın.
+available — no charge	mevcut - ücretsiz
+cash	Nakit
+categories organized	kategoriler düzenlendi
+completion history stay saved.	tamamlama geçmişi kayıtlı kalır.
+default	varsayılan
+drag with mouse or touchpad	fare veya dokunmatik yüzeyle sürükleyin
+empty rack	boş raf
+fast	hızlı
+found	bulundu
+held	elde
+items	öğeler
+left to sort	sıralamak için kaldı
+loose	yerde
+lost item	kayıp eşya
+lost item(s) to the safe area	Kayıp eşyayı/eşyaları güvenli alana
+lost items	kayıp eşyalar
+low cash	düşük nakit
+m), then aim the + anywhere on it.	m), ardından + işaretini üzerinde herhangi bir yere yönlendirin.
+milestones unlocked	kilometre taşlarının kilidi açıldı
+new items to next reward	bir sonraki ödüle yeni öğeler
+of	arasında
+rack	RAF
+racks completed	raflar tamamlandı
+remaining	Kalan
+remaining — no charge	kalan - ücretsiz
+slots	Yuvalar
+slow	yavaş
+sorted	YERLEŞTİRİLEN
+to the safe area	güvenli bölgeye
+uses	kullanır
+Online	Çevrimiçi
+Offline	Çevrimdışı
+Local network	Yerel ağ
+Reduced motion	Hareketi azalt
+First 10 toys	İlk 10 oyuncak
+Privacy options	GİZLİLİK SEÇİMLERİ
+Ad privacy	REKLAM GİZLİLİK SEÇENEKLERİ
+Diagnostics	Kilitlenme raporları
+Watch video	REKLAM İZLE
+Place a toy	Oyuncak koy
+Rack limit reached	Raf sınırına ulaşıldı
+Fill its rack first	Önce rafını doldur
+Use a matching rack	Uygun rafı kullan
+Aim at a stocked rack	Oyuncaklı bir rafa nişan al

@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Project/Scenes/Environment.unity
-    guid: 8f9005adaaba13043919bfe88a284b70
+    path: Assets/CatPanda/Scenes/Bootstrap.unity
+    guid: fc744eb8626870449b0d89b716e8537f
+  - enabled: 1
+    path: Assets/Scenes/Panda_Sort.unity
+    guid: 2b414b78fbc410f409a564222a7d6ad3
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

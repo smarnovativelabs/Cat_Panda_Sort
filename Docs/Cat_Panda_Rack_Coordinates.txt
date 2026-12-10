@@ -1,0 +1,93 @@
+CAT PANDA SORT  |  FLOOR 1 AS BUILT
+54 fixtures, 25 toy types, 6,600 physical display points. Source: Resources/CatPanda/Floor1.bytes.
+Coordinates are the footprint centre on the floor, in Unity world metres. Yaw 0 faces +Z.
+Panda_Rack_1 bin: 2.793 m wide x 1.265 m deep x ~0.94 m tall. Panda_Rack_2 tall shelf: 1.601 x 0.631 x ~1.89 m.
+Wall bins: 29. Tall shelves on walls: 17. Island bins: 8 in four pairs.
+Each rack starts with a paw. The first valid placement claims a compatible fixture for that variant.
+
+Rack  Area          Original fixture   Centre X   Centre Z   Front
+   1  South         Wall bin          -4.200      1.533   +Z
+   2  South         Wall bin          -1.250      1.533   +Z
+   3  South         Wall bin           1.700      1.533   +Z
+   4  South         Wall bin           4.650      1.533   +Z
+   5  South         Wall bin           7.600      1.533   +Z
+   6  South         Tall shelf         9.940      1.536   +Z
+   7  South         Tall shelf        11.660      1.536   +Z
+   8  South         Tall shelf       -11.670      1.536   +Z
+   9  East          Wall bin          13.217      4.080   -X
+  10  East          Tall shelf        13.535     11.880   -X
+  11  East          Tall shelf        13.535     13.547   -X
+  12  East          Tall shelf        13.535     15.215   -X
+  13  East          Wall bin          13.217     17.478   -X
+  14  East          Wall bin          13.217     20.337   -X
+  15  East          Wall bin          13.217     23.195   -X
+  16  East          Tall shelf        13.535     25.458   -X
+  17  East          Tall shelf        13.535     27.125   -X
+  18  East          Wall bin          13.217     29.389   -X
+  19  East          Wall bin          13.217     32.248   -X
+  20  East          Wall bin          13.217     35.106   -X
+  21  North         Tall shelf       -24.500     37.185   -Z
+  22  North         Tall shelf       -22.844     37.185   -Z
+  23  North         Wall bin         -20.591     36.868   -Z
+  24  North         Wall bin         -17.743     36.868   -Z
+  25  North         Wall bin         -14.896     36.868   -Z
+  26  North         Wall bin         -10.583     36.868   -Z
+  27  North         Wall bin          -7.681     36.868   -Z
+  28  North         Wall bin          -4.778     36.868   -Z
+  29  North         Tall shelf        -2.470     37.185   -Z
+  30  North         Tall shelf        -0.760     37.185   -Z
+  31  North         Tall shelf         0.951     37.185   -Z
+  32  North         Wall bin           3.259     36.868   -Z
+  33  North         Wall bin           6.161     36.868   -Z
+  34  North         Wall bin           9.064     36.868   -Z
+  35  Lower west    Wall bin         -13.368      3.300   +X
+  36  Lower west    Wall bin         -13.368      6.250   +X
+  37  Lower west    Wall bin         -13.368      9.200   +X
+  38  Lower west    Wall bin         -13.368     12.150   +X
+  39  Lower west    Wall bin         -13.368     15.100   +X
+  40  Lower west    Tall shelf       -13.684     17.500   +X
+  41  Inner return  Wall bin         -23.903     19.913   +Z
+  42  Inner return  Wall bin         -20.941     19.913   +Z
+  43  Inner return  Wall bin         -17.978     19.913   +Z
+  44  Inner return  Tall shelf       -15.611     19.596   +Z
+  45  Upper west    Tall shelf       -25.639     21.930   +X
+  46  Upper west    Tall shelf       -25.639     35.060   +X
+  47  Island 1      Island bin        -7.366     13.000   +Z
+  48  Island 1      Island bin        -4.433     13.000   +Z
+  49  Island 2      Island bin         4.134     14.900   +Z
+  50  Island 2      Island bin         7.067     14.900   +Z
+  51  Island 3      Island bin        -8.366     28.400   +Z
+  52  Island 3      Island bin        -5.433     28.400   +Z
+  53  Island 4      Island bin         2.533     31.900   +Z
+  54  Island 4      Island bin         5.466     31.900   +Z
+
+ALLOCATION  |  Quotas are rack count x display points per rack.
+Toy                Wall bin    Island bin  Tall shelf    Copies
+Berry Bun          -           1 x 81      -              81
+Blueberry Dino     1 x 80      -           -              80
+Bubbles Fish       -           -           3 x 52        156
+Cleo Kitten        3 x 268     -           3 x 52        960
+Unicorn Kitten     3 x 160     -           -             480
+Maple Tabby        -           1 x 81      -              81
+Miso Tabby         5 x 168     -           -             840
+Mochi Panda        1 x 90      -           -              90
+Peaches            -           -           2 x 32         64
+Lime Pip           -           -           2 x 32         64
+Pippin Penguin     -           1 x 81      -              81
+Rosie Bunny        4 x 208     -           -             832
+Scarlet Ruby       1 x 120     -           -             120
+Teal Ruby          1 x 120     -           -             120
+Violet Ruby        1 x 120     -           -             120
+Saffron Cub        1 x 108     -           -             108
+Blue Starberry     -           -           1 x 40         40
+Green Starberry    -           1 x 108     -             108
+Sunny Star         3 x 220     1 x 141     3 x 56        969
+Sprinkle Taffy     -           -           3 x 36        108
+Tom Cat            4 x 216     -           -             864
+Lilac Truffle      -           1 x 54      -              54
+Caramel Truffle    -           1 x 54      -              54
+Sky Truffle        -           1 x 54      -              54
+Ube Octopus        1 x 72      -           -              72
+
+End totals         5,190       654         756         6,600
+Loose toys use 1.5x authored size. Displayed toys use 1.0x authored size.

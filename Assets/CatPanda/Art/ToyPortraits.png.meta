@@ -1,0 +1,803 @@
+fileFormatVersion: 2
+guid: 403852f096e55f51972c036707928e4c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8970808819017844247
+    second: Berry Bun
+  - first:
+      213: 1235087360201549863
+    second: Blueberry Dino
+  - first:
+      213: 4820017935087138576
+    second: Bubbles Fish
+  - first:
+      213: 6030122748601414687
+    second: Cleo Kitten
+  - first:
+      213: 9156490446342319631
+    second: Unicorn Kitten
+  - first:
+      213: 1047950135113532126
+    second: Maple Tabby
+  - first:
+      213: 9208845326761195549
+    second: Miso Tabby
+  - first:
+      213: 7145484857699046963
+    second: Mochi Panda
+  - first:
+      213: 1956601496873141987
+    second: Peaches
+  - first:
+      213: 8457410166538832463
+    second: Lime Pip
+  - first:
+      213: 3076353065915892581
+    second: Pippin Penguin
+  - first:
+      213: 5887016793991119196
+    second: Rosie Bunny
+  - first:
+      213: 2624673920492495939
+    second: Scarlet Ruby
+  - first:
+      213: 6744710455582193740
+    second: Teal Ruby
+  - first:
+      213: 341601771462011322
+    second: Violet Ruby
+  - first:
+      213: 8680825319525182262
+    second: Saffron Cub
+  - first:
+      213: 1431396985293113109
+    second: Blue Starberry
+  - first:
+      213: 4195642072716620764
+    second: Green Starberry
+  - first:
+      213: 6697122455184884864
+    second: Sunny Star
+  - first:
+      213: 2156807383914419767
+    second: Sprinkle Taffy
+  - first:
+      213: 7269176154342680079
+    second: Tom Cat
+  - first:
+      213: 1999247753411730679
+    second: Lilac Truffle
+  - first:
+      213: 3362838008046879264
+    second: Caramel Truffle
+  - first:
+      213: 4613280257476323321
+    second: Sky Truffle
+  - first:
+      213: 3228354295303507227
+    second: Ube Octopus
+  - first:
+      213: 5003254842147261880
+    second: Paw
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Berry Bun
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e65327ea3d567a87b89c512ac1ee31
+      internalID: 8970808819017844247
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blueberry Dino
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d4598a0d4b05d1ba472ef87b6223f13
+      internalID: 1235087360201549863
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubbles Fish
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a398ea2cbdd15c848e731e92c8da207b
+      internalID: 4820017935087138576
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleo Kitten
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb18da509db0581aadd796424ac7d8c3
+      internalID: 6030122748601414687
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Unicorn Kitten
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 098c3b724cfc5f449996eb28bb5a8f47
+      internalID: 9156490446342319631
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Maple Tabby
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 1696
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a7cc7ebcb5578a80c879955fe71a12
+      internalID: 1047950135113532126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Miso Tabby
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 512b55f1a6585513a5b8c91e5ddfa922
+      internalID: 9208845326761195549
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mochi Panda
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef7f1898f2b543fb9114ce059afc8d4
+      internalID: 7145484857699046963
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Peaches
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a48fc7bc3752958ef0304d339725ff
+      internalID: 1956601496873141987
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lime Pip
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0145c9a00b595885bb2ba2aa8d9cc729
+      internalID: 8457410166538832463
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pippin Penguin
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a53c9a5c1bc058fbb5e77521aaa92015
+      internalID: 3076353065915892581
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rosie Bunny
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 1360
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5fc2e5ba2e356e3b7fd3291d9dcc738
+      internalID: 5887016793991119196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scarlet Ruby
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c6ef608e6545bb7a0755bf0edc5c3dd
+      internalID: 2624673920492495939
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Teal Ruby
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29321995420857b4a37dc343270c756c
+      internalID: 6744710455582193740
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Violet Ruby
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ad6e56a3dd95742834bbeb165916d68
+      internalID: 341601771462011322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Saffron Cub
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa081674b96051c88a5df8ef0dff4100
+      internalID: 8680825319525182262
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue Starberry
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64cfb92fdb0f5788bc2134824826bde9
+      internalID: 1431396985293113109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Starberry
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 1024
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede5ac1e1b445c628357eb8e796d8219
+      internalID: 4195642072716620764
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sunny Star
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4612f810df5c5c469709d6198debbdca
+      internalID: 6697122455184884864
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprinkle Taffy
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2fdf86e2195ee88f1d7f88435c3083
+      internalID: 2156807383914419767
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tom Cat
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e50964d873fb5b7c8bd3939477ccf058
+      internalID: 7269176154342680079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lilac Truffle
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed5a42540fa53a5a2520f7fed5e6b92
+      internalID: 1999247753411730679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caramel Truffle
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dd86809a144533b89c2449dabd0075d
+      internalID: 3362838008046879264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sky Truffle
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 688
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d68ccd372dfb57d5baea637c907e5ca7
+      internalID: 4613280257476323321
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ube Octopus
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 352
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e44d2d7de7534cad86464529f0d6ff
+      internalID: 3228354295303507227
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paw
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 352
+        width: 336
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3939df57b1c5018a56081b56ff845f1
+      internalID: 5003254842147261880
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7ced6d983e6356428c6ea24e318dd697
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Berry Bun: 8970808819017844247
+      Blueberry Dino: 1235087360201549863
+      Bubbles Fish: 4820017935087138576
+      Cleo Kitten: 6030122748601414687
+      Unicorn Kitten: 9156490446342319631
+      Maple Tabby: 1047950135113532126
+      Miso Tabby: 9208845326761195549
+      Mochi Panda: 7145484857699046963
+      Peaches: 1956601496873141987
+      Lime Pip: 8457410166538832463
+      Pippin Penguin: 3076353065915892581
+      Rosie Bunny: 5887016793991119196
+      Scarlet Ruby: 2624673920492495939
+      Teal Ruby: 6744710455582193740
+      Violet Ruby: 341601771462011322
+      Saffron Cub: 8680825319525182262
+      Blue Starberry: 1431396985293113109
+      Green Starberry: 4195642072716620764
+      Sunny Star: 6697122455184884864
+      Sprinkle Taffy: 2156807383914419767
+      Tom Cat: 7269176154342680079
+      Lilac Truffle: 1999247753411730679
+      Caramel Truffle: 3362838008046879264
+      Sky Truffle: 4613280257476323321
+      Ube Octopus: 3228354295303507227
+      Paw: 5003254842147261880
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

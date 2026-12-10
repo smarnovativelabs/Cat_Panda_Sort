@@ -1,0 +1,470 @@
+ACTION SIZE	ACTIE GROOTTE
+ACTION SIZE  100%	ACTIEGROOTTE 100%
+AD PRIVACY OPTIONS	PRIVACYOPTIES VOOR ADVERTENTIES
+ADS REMOVED	ADVERTENTIES VERWIJDERD
+AHEAD	VOOR
+ALL	ALLE
+ALL FOUND	ALLES GEVONDEN
+ALL FOUND:	ALLES GEVONDEN:
+ALL ITEMS	ALLE VOORWERPEN
+ALL MILESTONES COMPLETE	ALLE MIJLPALEN VOLTOOID
+ALMOST DONE!	BIJNA KLAAR!
+APPLY	TOEPASSEN
+Active:	Actief:
+Ad Offer	Advertentieaanbod
+Ad privacy options open on mobile devices.	Opties voor advertentieprivacy zijn geopend op mobiele apparaten.
+Add one permanent carry slot.	Voeg één permanent draagslot toe.
+Added 1	1 toegevoegd
+Added to your supplies	Toegevoegd aan uw benodigdheden
+Ads removed. Optional reward videos remain available.	Advertenties verwijderd. Optionele beloningsvideo's blijven beschikbaar.
+Aim at a rack	Richt op een rek
+Analytics	Analyses
+Analytics: OFF	Analyse: UIT
+Analytics: ON	Analyse: AAN
+Antibiotic	Antibioticum
+Attribution	Toeschrijving
+Attribution: OFF	Toeschrijving: UIT
+Attribution: ON	Toeschrijving: AAN
+Auto	AUTO
+Auto chooses a starting quality for your device.	Auto kiest een startkwaliteit voor uw apparaat.
+BACK	Rug
+BEST VALUE	BESTE WAARDE
+BIG CASH	GROOT GELD
+BIG PACK	Groot Pakket
+BUY 1	KOOP 1
+Bandage Rolls	Verbandrollen
+Batteries Small	Batterijen Klein
+Batteries large	Batterijen groot
+Berry Bun	Berrybroodje
+Black Oxygen Cylinder	Zwarte zuurstofcilinder
+Blood Bag	Bloedzak
+Blood Sample Tube	Bloedmonsterbuisje
+Blue Antibiotic Box	Blauwe antibioticadoos
+Blue Gloves Box	Blauwe handschoenendoos
+Blue Medicine Bottle	Blauwe medicijnfles
+Blue Starberry	Blauwe Starberry
+Blue Water Tablets	Blauwe watertabletten
+Blueberry Dino	Bosbessendino
+Bring matching loose items into your hands.	Breng bijpassende losse items in handen.
+Bubbles Fish	Vis Bubbles
+CAPACITY	CAPACITEIT
+CAPACITY MAX	CAPACITEIT MAX
+CARRY CAPACITY	Draagcapaciteit
+CARRY SLOTS	DRAAG SLOTS
+CASH	Contant geld
+CHOOSE LANGUAGE	TAAL KIEZEN
+COLLECTED	Verzameld
+CONTINUE	DOORGAAN
+CONTINUE EXPLORING	VERDER ONTDEKKEN
+Camo Thermal Blanket	Camo thermische deken
+Capacity	CAPACITEIT
+Capacity upgraded to	Capaciteit geüpgraded naar
+Caramel Truffle	Karamel-Truffle
+Cash	Contant geld
+Cash Offer	Geldaanbod
+Cash balance	Contant saldo
+Cash, tools, capacity upgrades and	Geld, gereedschap, capaciteitsupgrades en
+Category complete!	Categorie compleet!
+Checking connection...	Verbinding controleren...
+Checking connection…	Verbinding controleren…
+Checking internet connection...	Internetverbinding controleren...
+Choose your language	Kies uw taal
+Cleo Kitten	Poesje Cleo
+Collected Items	Verzamelde voorwerpen
+Collected Items 0 / 10	Verzamelde voorwerpen 0 / 10
+Compact Radio	Compacte radio
+Complete any item type	Voltooi elk itemtype
+Completion milestone secured!	Voltooiingsmijlpaal veiliggesteld!
+Connecting to store...	Verbinding maken met winkel...
+Contacting store...	Contact opnemen met winkel...
+Could not restore pending purchases.	Kan openstaande aankopen niet herstellen.
+Could not save the new run.	Kan de nieuwe run niet opslaan.
+Crash reports	Crashrapporten
+Crash reports: OFF	Crashrapporten: UIT
+Crash reports: ON	Crashrapporten: AAN
+Cream Ration Pack	Crèmerantsoenpakket
+DONE	Klaar
+DROP	LAAT LOS
+Disinfectant Spray	Desinfecterende spray
+Displaying Ad In:	Advertentie weergeven in:
+Drag on the right side of the screen to look around.	Sleep aan de rechterkant van het scherm om rond te kijken.
+Drop	LAAT LOS
+Dropped	Gelaten
+E pick / F place / Q drop	E-pick / F-plaats / Q-drop
+EMPTY / NEW ITEM	LEEG / NIEUW ARTIKEL
+EMPTY RACK	LEEG REK
+Each rack holds one item type.	Elk rek bevat één itemtype.
+Emergency Tool kit Blue	Noodgereedschapsset Blauw
+Emergency Tool kit Green	Noodgereedschapsset Groen
+Empty hands	Lege handen
+Empty rack — assign selected item	Leeg rek — wijs het geselecteerde item toe
+FIND STAIRS DOWN	VIND TRAP NAAR BENEDEN
+FIND STAIRS UP	VIND TRAP OMHOOG
+FOLLOW THE GLOW	VOLG DE GLOED
+FULL	VOL
+Face Mask Box	Gezichtsmasker doos
+Find an empty rack on this floor, or one holding the same item.	Zoek een leeg rek op deze verdieping, of een rek met hetzelfde item.
+First	Ten eerste
+First Aid Box	EHBO doos
+First category complete	Eerste categorie compleet
+Flashlight	Zaklamp
+Floor complete	Verdieping klaar
+Focus:	Nadruk:
+Focus: finish a rack	Focus: maak een rek af
+Food Rations	Voedselrantsoenen
+GOAL COMPLETE	DOEL VOLTOOID
+GOT IT	KRIJG HET
+GRAPHICS	BEELD
+GRAPHICS QUALITY	GRAFISCHE KWALITEIT
+Gas Mask	Gasmasker
+Green First Aid Box	Groene EHBO-doos
+Green Oxygen Cylinder	Groene zuurstofcilinder
+Green Painkiller Box	Groene pijnstillerdoos
+Green Ration Pack	Groen rantsoenpakket
+Green Starberry	Groene Starberry
+HANDS EMPTY	HANDEN LEEG
+HAPTICS	TRILLING
+HAPTICS: OFF	HAPTICS: UIT
+HAPTICS: ON	HAPTIEK: AAN
+HERE	HIER
+HIGH	HOOG
+HOLDING	IN DE HAND
+HOW TO PLAY	HOE TE SPELEN
+Hand Sanitizer Bottles	Flessen handdesinfecterend middel
+Hands	Inventaris
+Hands full — magnet not charged	Voorraad vol: er is geen magneetgebruik verbruikt
+Hands full — place or throw an item	Handen vol: plaats of gooi een voorwerp
+Hands full! Place or drop an item.	Handen vol! Plaats of laat een item vallen.
+Hands start with 10 slots. DROP drops one selected item per tap.	Handen beginnen met 10 slots. LAAT LOS laat één geselecteerd item per tik vallen.
+Hide Guide	Hulp verbergen
+High	HOOG
+Highlight the selected item type anywhere in the lab.	Markeer het geselecteerde itemtype ergens in het lab.
+ITEM PROGRESS	ITEM VOORUITGANG
+ITEMS SORTED	ITEMS GESORTEERD
+IV Bag	IV-zak
+Increase your permanent carry capacity.	Vergroot uw permanente draagcapaciteit.
+Internet is required to play.	Om te spelen is internet nodig.
+Items return to the floor.	Items keren terug naar de vloer.
+JOYSTICK SIZE	JOYSTICK-FORMAAT
+JOYSTICK SIZE  100%	JOYSTICK-FORMAAT 100%
+KEEP EXPLORING	BLIJF ONTDEKKEN
+LAB COMPLETE!	LABORATORIUM VOLLEDIG!
+LAB ORGANIZED!	LAB GEORGANISEERD!
+LAB SORTING	LABORATORIUM SORTEREN
+LANGUAGE	Taal
+LAST	LAATSTE
+LEFT	LINKS
+LET'S SORT	Laten we sorteren
+LOOK SENSITIVITY	CAMERAGEVOELIGHEID
+LOW	LAAG
+LOW: 30 FPS target, no realtime shadows	LAAG: 30 FPS-doel, geen realtime schaduwen
+LOWER FLOOR	LAGERE VERDIEPING
+Lab 50% sorted	Lab 50% gesorteerd
+Lab fully sorted	Lab volledig gesorteerd
+Language	Taal
+Left to sort:	Nog te sorteren:
+Lilac Truffle	Lila Truffle
+Lime Pip	Limoen-Pip
+Loading lab…	Lab laden…
+Look sensitivity	CAMERAGEVOELIGHEID
+Looking at a nearby item...	Kijkend naar een item in de buurt...
+Low	LAAG
+MAGNET	MAGNEET
+MAGNET +	MAGNEET +
+MAGNET COUNT	Aantal Magneten
+MAGNET USES	MAGNEET GEBRUIK
+MATCHING RACK	BIJPASSENDE REK
+MAX CAPACITY	MAXIMALE CAPACITEIT
+MEDIUM	GEMIDDELD
+MEDIUM / HIGH: 60 FPS target	MEDIUM / HOOG: 60 FPS-doel
+MOVE & LOOK	BEWEGEN & KIJKEN
+MOVE SPEED	Bewegingssnelheid
+MOVE SPEED  1.00x	BEWEGINGSSNELHEID 1,00x
+MUSIC	MUZIEK
+Magnet	Magneet
+Magnet collected	Magneet verzameld
+Maple Tabby	Tijgerkat Maple
+Maximum capacity reached — no charge	Maximale capaciteit bereikt — geen kosten
+Medical Test Kit	Medische testkit
+Medicine Bottle	Medicijnfles
+Medium	GEMIDDELD
+Micro Scope	Microscoop
+Micro Scope Big	Grote microscoop
+Microscope	Microscoop
+Miso Tabby	Tijgerkat Miso
+Mochi Panda	Panda Mochi
+NEXT	Volgende
+NO CONNECTION	GEEN VERBINDING
+NO MATCH	GEEN PASSEND VOORWERP
+NO THANKS	NEE BEDANKT
+Nice shot!	Mooi schot!
+Nice! This rack now holds that item type.	Leuk! Dit rek bevat nu dat itemtype.
+No available item in reach	Geen beschikbaar item binnen bereik
+No available matches	Geen passende speeltjes
+No forced ads	Geen gedwongen advertenties
+No loose	Geen voorwerpen op de vloer
+No privacy form is required for this session.	Voor deze sessie is geen privacyformulier vereist.
+No purchases to restore.	Geen aankopen om te herstellen.
+No room to drop	Geen ruimte
+No video available or capacity is full.	Er is geen video beschikbaar of de capaciteit is vol.
+Not enough cash	NIET genoeg geld
+Not enough cash or capacity is full	Er is niet genoeg geld of de capaciteit is vol
+Nothing collected — no charge	Er wordt niets verzameld – geen kosten
+Now sort every item to finish the lab.	Sorteer nu elk item om het lab te voltooien.
+OPEN STORE	OPEN WINKEL
+Off	Uit
+Offline — sorting is still available.	Offline: sorteren is nog steeds mogelijk.
+On	Aan
+Opening store...	Winkel openen...
+Oxygen Cylinder	Zuurstoffles
+PACK	PAK
+PAUSE	Pauze
+PAUSED	GEPAUZEERD
+PICK	PAK OP
+PICK & DROP	KIES & DROP
+PLACE	Plaatsen
+PLAY AGAIN	SPEEL OPNIEUW
+PLAY AGAIN?	OPNIEUW SPELEN?
+PREVIOUS	VORIGE
+PRIVACY CHOICES	PRIVACY KEUZES
+PRIVACY POLICY	Privacybeleid
+PURCHASE	Kopen
+Painkiller	Pijnstiller
+Peaches	Peaches
+Pick a toy first	Pak eerst een speeltje
+Pick an item first	Kies eerst een item
+Pick an item, then assign an empty rack.	Kies een item en wijs vervolgens een leeg rek toe.
+Pick up an item first.	Haal eerst een artikel op.
+Pick up another item first.	Haal eerst een ander artikel op.
+Picked	Geplukt
+Pippin Penguin	Pinguïn Pippin
+Place here	Hier plaatsen
+Placed	Geplaatst
+Please try again.	Probeer het opnieuw.
+Please wait or tap RETRY.	Een ogenblik geduld of tik op OPNIEUW PROBEREN.
+Preparing video...	Video voorbereiden...
+Prices are provided by your store.	Prijzen worden verstrekt door uw winkel.
+Privacy service unavailable.	Privacyservice niet beschikbaar.
+Progress saved	Vooruitgang opgeslagen
+Protein Bar	Eiwitreep
+Purchase awaiting approval.	Aankoop in afwachting van goedkeuring.
+Purchase cancelled or unsuccessful.	Aankoop geannuleerd of mislukt.
+Purchase confirmation pending.	Aankoopbevestiging in behandeling.
+Purchase delivered.	Aankoop afgeleverd.
+Purchase delivery pending.	Levering van aankoop in afwachting.
+Purchase pending. Your reward will be delivered after confirmation.	Aankoop in behandeling. Uw beloning wordt na bevestiging geleverd.
+Purchase verification pending. Please retry later.	Aankoopverificatie in behandeling. Probeer het later opnieuw.
+Purchases restored. Ads removed.	Aankopen hersteld. Advertenties verwijderd.
+Purple Antibiotic Box	Paarse antibioticadoos
+Purple Mask Box	Paarse maskerdoos
+Purple Vitamin Bottle	Paarse vitaminefles
+R search / M magnet / U upgrade	R zoeken / M magneet / U upgrade
+RACK	STELLING
+RATE LAB SORTING	TARIEF LAB SORTEREN
+RATS	RATTEN
+REMOVE ADS	Verwijder Advertenties
+REPLAY TUTORIAL	HERHAAL-TUTORIAL
+RESET SETTINGS	RESET INSTELLINGEN
+RESTORE PURCHASES	Herstel Aankopen
+RESUME	HERVATTEN
+RETRY	OPNIEUW PROBEREN
+RETRY CONNECTION	PROBEER VERBINDING OPNIEUW
+RIGHT	JUIST
+Rack	Rek
+Rack Guide	Rekhulp
+Rack complete!	Rek compleet!
+Rack full	Rek vol
+Racks and run progress reset.	Rekken en voortgang resetten.
+Racks organized: matching items moved together	Rekken georganiseerd: bijpassende items samen verplaatst
+Received	Ontvangen
+Recommended:	Aanbevolen:
+Reconnect, then tap RETRY.	Maak opnieuw verbinding en tik op OPNIEUW PROBEREN.
+Recovered	Hersteld
+Red First Aid Box	Rode EHBO-doos
+Red Medicine Bottle	Rode medicijnfles
+Red Protein Bar	Rode Eiwitreep
+Red Thermal Blanket	Rode thermische deken
+Remaining	Resterend
+Remaining includes floor items and items in your hand.	Het resterende omvat vloeritems en items in je hand.
+Restore cancelled or unsuccessful. Please try again.	Herstel geannuleerd of mislukt. Probeer het opnieuw.
+Restore failed. Please try later.	Herstellen mislukt. Probeer het later.
+Restore requested.	Herstel aangevraagd.
+Restore unavailable.	Herstellen niet beschikbaar.
+Restore verification pending.	Herstelverificatie in behandeling.
+Restoring purchases...	Aankopen herstellen...
+Retry	Opnieuw
+Reward added!	Beloning toegevoegd!
+Reward saving. Please wait.	Beloning sparen. Wacht alstublieft.
+Rosie Bunny	Konijn Rosie
+SAME FLOOR	DEZELFDE VERDIEPING
+SAVE	Opslaan
+SEARCH	ZOEKEN
+SEARCH +	ZOEKEN +
+SEARCH COUNT	Aantal Zoekopdrachten
+SEARCH USES	ZOEK GEBRUIK
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	ZOEK vindt dezelfde knuffels. Handen leeg? Richt op een rek met knuffels.
+SELECT AN ITEM	SELECTEER EEN ITEM
+SELECT ITEM	SELECTEER ARTIKEL
+SELECTED	GESELECTEERD
+SETTINGS	INSTELLINGEN
+SHORT GOAL	BONUSDOEL
+SHORT GOALS COMPLETE	KORTE DOELEN VOLTOOID
+SKIP	OVERSLAAN
+SLOT	VAK
+SLOT LEFT	VRIJ VAK
+SLOTS LEFT	VRIJE VAKKEN
+SORT YOUR RACKS	SORTEER UW REKKEN
+SORTED	GESORTEERD
+SOUND	Geluid
+SOUND: OFF	GELUID: UIT
+SOUND: ON	GELUID: AAN
+START NEW RUN	BEGIN NIEUWE RUN
+STEP	STAP
+STORE	WINKEL
+STORE & PRIVACY	WINKEL & PRIVACY
+Saffron Cub	Welpenjong Saffron
+Save delayed — retrying. Keep the game open.	Opslaan uitgesteld — opnieuw proberen. Houd het spel open.
+Saving purchase. Delivery will retry.	Aankoop opslaan. De bezorging wordt opnieuw geprobeerd.
+Scarlet Ruby	Scharlaken Ruby
+Search	Zoeken
+Search already active — no charge	Zoekopdracht al actief: kosteloos
+Search:	Zoeken:
+Seconds	Seconden
+Select a carried item first	Selecteer eerst een gedragen item
+Select a carried item to guide SEARCH and MAGNET.	Selecteer een gedragen item om ZOEKEN en MAGNEET te begeleiden.
+Select an item	Selecteer een artikel
+Select item	Selecteer artikel
+Selected	Geselecteerd
+Set down	Ga zitten
+Share your experience on the store.	Deel uw ervaring in de winkel.
+Sky Truffle	Hemelsblauwe Truffle
+Slot	VAK
+Slot tokens	Slottokens
+Slots	Vakken
+Sort new items	Sorteer nieuwe artikelen
+Sort new items to earn a reward	Sorteer nieuwe voorwerpen om een beloning te verdienen
+Sorted	GESORTEERD
+Sorting goal complete!	Sorteerdoel voltooid!
+Spool Bandage	Verbandrol
+Sprinkle Taffy	Spikkel-Taffy
+Start a fresh sorting run?	Een nieuwe sorteerrun starten?
+Store	Winkel
+Store unavailable or already owned.	Winkel niet beschikbaar of al in bezit.
+Store unavailable.	Winkel niet beschikbaar.
+Store unavailable. Please try later.	Winkel niet beschikbaar. Probeer het later.
+Sunny Star	Ster Sunny
+Surgical Gloves Box	Chirurgische handschoenendoos
+TASK	DOEL
+THROW	GOOI
+TO FIND	TE VINDEN
+TOOLS & REWARDS	GEREEDSCHAPPEN & BELONINGEN
+TOSS into	TOSS erin
+TURN AROUND	DRAAI OM
+TURN LEFT	DRAAI LINKS
+TURN RIGHT	DRAAI RECHTS
+Tab cycle held item	Tabcyclus vastgehouden item
+Tall Vitamin Tube	Hoge vitaminebuis
+Tap DROP to throw one item gently forward.	Tik op LAAT LOS om één item voorzichtig naar voren te gooien.
+Tap PICK to grab the item you are aiming at.	Tik op KIES om het item te pakken waar je op mikt.
+Tap PICK to grab this item.	Tik op KIES om dit item te pakken.
+Teal Mask Box	Blauwgroen maskerdoos
+Teal Ruby	Turkooizen Ruby
+Test Tube	Reageerbuis
+Thanks for playing!	Bedankt voor het spelen!
+Thermal Blanket	Thermische deken
+This rack holds	Dit rek houdt
+Tom Cat	Kater Tom
+Too big for this rack	Te groot voor dit rek
+Tutorial complete!	Handleiding voltooid!
+UPPER FLOOR	BOVENVERDIEPING
+USE 1	GEBRUIK 1
+USE CASH	GEBRUIK GELD
+USE FOR	GEBRUIK VOOR
+Ube Octopus	Octopus Ube
+Unable to load the lab.	Kan het lab niet laden.
+Unavailable	NIET BESCHIKBAAR
+Unicorn Kitten	Eenhoornkatje
+Use + beside Collected Items to add carry slots.	Gebruik + naast Verzamelde voorwerpen om draagvakken toe te voegen.
+Use cash for search, magnet and extra carry slots.	Gebruik contant geld voor zoek-, magneet- en extra draagvakken.
+Use the joystick to walk around the lab.	Gebruik de joystick om door het laboratorium te lopen.
+Uses owned:	Gebruikt in eigendom:
+Video and store offers are currently unavailable.	Video- en winkelaanbiedingen zijn momenteel niet beschikbaar.
+Video cancelled. No reward used.	Video geannuleerd. Geen beloning gebruikt.
+Video closed. Reward requires completion.	Video gesloten. Beloning vereist voltooiing.
+Video could not play. No reward used.	Video kon niet worden afgespeeld. Geen beloning gebruikt.
+Video unavailable.	Video niet beschikbaar.
+Violet Ruby	Paarse Ruby
+Vitamin Bottle	Vitamine fles
+WASD move / drag right to look	WASD beweeg / sleep naar rechts om te kijken
+WATCH AD	BEEK AD
+WATCH AD +50 CASH	KIJK ADVERTENTIE +50 CONTANT GELD
+WELCOME BACK!	WELKOM TERUG!
+WELCOME TO LAB SORTING	WELKOM BIJ LAB SORTEREN
+Wait for pickup to finish — no charge	Wacht tot het ophalen is voltooid. Er zijn geen kosten aan verbonden
+Wakie Takie	Portofoon
+Walk to the marked rack	Loop naar het gemarkeerde rek
+Walkie Talkie	Portofoon
+Watching reward video...	Beloningsvideo bekijken...
+Water Purification	Waterzuivering
+Well done!	Goed gedaan!
+White Bandage Roll	Witte verbandrol
+White Gloves Box	Witte handschoenendoos
+White Water Tablets	Witte watertabletten
+Wide Radio	Brede radio
+Wrong item	Verkeerd artikel
+Wrong rack	Verkeerd rek
+Yellow Medicine Bottle	Gele medicijnfles
+Yellow Painkiller Box	Gele pijnstillerdoos
+Yellow Protein Bar	Gele Eiwitreep
+You've sorted every item in this lab!	Je hebt elk item in dit lab gesorteerd!
+Your completed lab is unchanged.	Je ingevulde lab blijft ongewijzigd.
+Your feedback helps us improve Lab Sorting.	Uw feedback helpt ons Lab Sorting te verbeteren.
+Your item will drop forward when there is room.	Je item zakt naar voren als er ruimte is.
+available — no charge	beschikbaar - gratis
+cash	Contant geld
+categories organized	categorieën georganiseerd
+completion history stay saved.	voltooiingsgeschiedenis blijft opgeslagen.
+default	standaard
+drag with mouse or touchpad	sleep met muis of touchpad
+empty rack	leeg rek
+fast	snel
+found	gevonden
+held	in de hand
+items	artikelen
+left to sort	links om te sorteren
+loose	op de vloer
+lost item	verloren voorwerp
+lost item(s) to the safe area	verloren voorwerp(en) naar het veilige gebied
+lost items	verloren voorwerpen
+low cash	weinig contant geld
+m), then aim the + anywhere on it.	m), richt dan de + ergens op.
+milestones unlocked	mijlpalen ontgrendeld
+new items to next reward	nieuwe items voor de volgende beloning
+of	van
+rack	STELLING
+racks completed	rekken voltooid
+remaining	Resterend
+remaining — no charge	resterend - geen kosten
+slots	Vakken
+slow	langzaam
+sorted	GESORTEERD
+to the safe area	naar het veilige gebied
+uses	gebruikt
+video	filmpje
+Online	Online
+Offline	Offline
+Local network	Lokaal netwerk
+Reduced motion	Minder beweging
+First 10 toys	Eerste 10 speeltjes
+Use the left joystick to move. Drag the right side to look around.	Beweeg met de linkerjoystick. Sleep rechts op het scherm om rond te kijken.
+Tap PLACE. The first item on a rack decides what that rack holds.	Tik op PLAATS. Het eerste speeltje bepaalt wat er op dit rek past.
+MAGNET collects matching items. Hands full? Place or drop an item.	De MAGNEET verzamelt dezelfde speeltjes. Handen vol? Zet een speeltje op een rek of laat het vallen.
+Privacy options	PRIVACY KEUZES
+Ad privacy	PRIVACYOPTIES VOOR ADVERTENTIES
+Diagnostics	Crashrapporten
+Watch video	BEEK AD
+Place a toy	Leg een knuffel neer
+Rack limit reached	Reklimiet bereikt
+Fill its rack first	Vul eerst zijn rek
+Use a matching rack	Kies het juiste rek
+Aim at a stocked rack	Richt op een rek met knuffels

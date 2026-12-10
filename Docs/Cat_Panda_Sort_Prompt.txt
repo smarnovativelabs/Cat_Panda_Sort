@@ -1,0 +1,231 @@
+Cat_Panda_Sort | Master prompt
+
+Mere saath Roman Urdu mein baat karo. Yeh Cat_Panda_Sort ka approved master brief hai. Is file se shuru karo aur tamam saat sections saath parho. Implementation 9 December 2026 ko authorize ho chuki hai. Project ki Docs/Cat_Panda_Sort_Progress.md aur actual scene se last verified kaam resume karo. Agar main ek feature mangoon to woh feature aur uski linked requirements end-to-end complete karo. Ek phase se doosre par jane ke liye alag prompt ki zaroorat nahin hai.
+
+Local record aur nayi chat
+
+Master aur progress ki current jagah C:\Users\Administrator\Desktop\TalhaProjects\Cat_Panda_Sort\Docs hai. Isi folder ka Cat_Panda_Sort_Progress.md sab se nayi progress deta hai. Agar sirf master file mili ho, is mein tamam approved layout, counts, scope aur pehla checkpoint maujood hain. Nayi chat mein latest user instruction, master, progress file (jab available ho) aur actual project state mila kar last verified point se resume karo. Kisi purani chat ki memory zaroori nahin honi chahiye.
+
+10 December 2026 ka checkpoint. First floor aur updated rack groups implement ho chuke hain. Latest quota table, mesh clearance evidence, map aur Unity captures project ke Docs folder mein hain. Cat_Panda_Sort_Progress.md ke current handoff se baqi services aur mobile verification ka kaam dekho.
+
+Har meaningful implementation milestone ya session ke akhir par progress file locally update karo. Us mein completed kaam, changed scenes/files, reproducible test aur result, pending checks, blocker aur next action likho. IDs/config ke liye sirf settings/file ke naam likho. Agar master aur project mein farq mile to pehle inspect karo aur sirf verified status likho. Planning/audit ke dauran local notes project se bahar rakho.
+
+Har feature par lagu honay wala rule
+
+1) Pehle poore brief mein dekho ke requested feature ka zikr aur kahan hai. Relevant reference project mein uski asal entry se result tak flow trace karo. Button, player action ya automatic trigger se shuru kar ke scripts, prefab/scene bindings, callbacks, shared services aur save/config tak dekho. Caller aur callback receive karne wali side dono inspect karo. Target mein jo wiring pehle se maujood hai usay bhi check karo.
+2) Har feature ke liye likho ke khiladi kya karta ya dekhta hai, is ke liye kya saath chalna zaroori hai, aur kis test se maloom hoga ke kaam poora hua. Har relevant dependency isi feature ke scope mein hai chahe woh doosre section, folder ya SDK mein ho. Agar zaroori test ya dependency baqi hai to uska naam aur asar pending likho. Har shared system ki zaroorat actual feature flow dekh kar tay karo.
+3) Implementation ke baad normal gameplay entry se success aur relevant failure, cancel ya resume path chalao. Handoff mein feature, us se judi requirements aur actual test result saath dikhao. Agla phase shuru karte waqt dekho ke uski tabdeeli se pehle complete hua flow ab bhi chalta hai. Poore game ke handoff par saat sections ki requirement list se working build milao aur har baqi ya unverified cheez wazeh karo.
+
+Misalein jo is rule ki coverage samjhati hain
+
+• Toy place karna (sections 1, 2, 5, 6, 7). Sahi slot aur scale, pile aur rack ki ginti, pehli placement par portrait, completion feedback, booster ka agla destination, save/resume aur applicable gameplay milestones ek flow hain. Last legal slot aur wrong-rack attempt bhi check karo.
+• Loading aur Cinemachine intro (sections 1, 3, 4, 6). First visible pile, collision, input, camera handoff, skip, existing save aur first-playable timing ko saath verify karo. Intro skip karne ke baad pehla toy waqai pick aur place ho sake.
+• UI ya language (sections 2, 5, 6, 7). Jis panel, prompt ya rack label mein text badle, us par translation, font fallback, margins, touch target aur khulne/band hone ki animation check karo. Zaroorat par live language switch aur saved preference se dobara khol kar dekho.
+• Kisi service ya booster ko lana (sections 2, 5, 6, 7). Reference mein jis player action se woh chalta hai, uski availability, UI feedback, persistence, applicable telemetry aur recovery tak wiring follow karo. Misal ke taur par held toy badalne par guide reroute ho, aur rewarded feature mein callback, reward/save aur relevant analytics sahi martaba fire hon.
+
+Yahi rule baqi sab features aur reference mein milne wali doosri dependencies par bhi lagu hai.
+
+Projects
+
+Target    C:\Users\Administrator\Desktop\TalhaProjects\Cat_Panda_Sort
+Gameplay aur services reference    C:\Users\Administrator\Desktop\TalhaProjects\Lab_Sorting
+Booster reference    C:\Users\Administrator\Desktop\TalhaProjects\Super_Market_Simulator
+Future customer/counter reference    C:\Users\Administrator\Desktop\TalhaProjects\Bunker_Tidy_Up
+
+Reference projects read-only use karo. Target aur Lab dono Unity 6000.3.13f1 par hain. Cat_Panda_Sort ka Built-in Render Pipeline, existing materials, baked lighting aur designer ka scene preserve karo. Assets/Scenes/Panda_Sort.unity mein authored shop, racks aur toys hain. Build Bootstrap.unity se shuru hota hai aur Panda_Sort.unity shop ko load karta hai. Existing uncommitted work check kar lena.
+
+1. Floor 1 ka approved plan | 6,600 toys, 54 original-size racks, 4 islands
+
+Isi pehle floor par 25 toy variants ki saari 6,600 copies sort hongi. Future floors ki apni alag inventory hogi. Authored shop Assets/Scenes/Panda_Sort.unity, dono racks Panda_Racks.fbx mein, aur toys Panda_Toys.fbx mein milenge. Neeche di hui counts poore Floor 1 ke planned physical display points ki hain.
+
+Tester ke scale aur pile rules
+
+• Saari 6,600 loose copies isi pehle floor par rakho. Dher ghane aur halke hisson, mukhtalif angles aur bikhre kinaaron se parhe jayen. 75 toys apni side par aur 45 ek padosi toy se halka sa tik kar farsh par rest karte hain. Har leaning pair ka support seedha hai. Use pick karne par doosra toy apni khaali upright jagah par settle hota hai. Loose scale 1.5 aur placed scale 1.0 hai.
+• Successful rack placement par toy apne authored size ke 1.0 guna par aaye. Wall bin, island bin aur tall shelf par yehi rule hai. Invalid placement se ground scale permanently change na ho. Ground par wapas drop karne par 1.5 guna size restore ho. Mesh ke imported scale aur parent ke scale ko dekh kar world size verify karo.
+• Ground pile placement, collision, pick reach aur wave ka hisaab 1.5 par karo. Rack slot counts neeche 1.0 par calculate kiye gaye hain. Startup par player ko nazar aane aur pick hone wali piles pehle ready karo. Baqi zones ko baad mein load karte hue 6,600 unique copies aur un ke rest poses preserve karo.
+
+Walls ke saath 46 original-size fixtures
+
+29 wall bins aur 17 tall shelves lagaye gaye hain. Low bin taqriban 2.793 × 1.265 × 0.935 m aur shelf 1.601 × 0.631 × 1.893 m hai. Sab rack bodies floor par hain. Cat_Panda_Rack_Coordinates.txt mein har fixture ka centre, front aur ID diya gaya hai.
+North aur East dono lambi walls par tall shelves ka ek group 2 ka aur ek group 3 ka hai. South par bhi shelves ka ek pair hai. Doosri shelves chhoti wall sections mein hain. South, east aur west doors ke saamne kisi fixture ka body ya uska 1.80 m approach nahi aata. Loose toys door aur rack fronts par aa sakte hain.
+
+Wall section       Tall shelves     Horizontal bins
+North                   5                  9
+East                    5                  7
+South                   3                  5
+Lower west              1                  5
+Inner return            1                  3
+Upper west              2                  0
+
+Store ke beech 4 low display islands
+
+Har island ke do Panda_Rack_1 apni lambi X axis par end-to-end hon. Dono ke darmiyan 0.14 m gap ho. Neeche diye X/Z poore island ke footprint ke centre hain. Har bin ka alag centre nikaalne ke liye X mein ±1.4665 m lo, Z same rahega. Dono lambi sides par 1.80 m approach clear ho. Har bin ki apni paw sign, binding aur completion count hogi.
+  Island 1 | darmiyani hissa, west side | centre X -5.90, Z 13.00
+  Island 2 | darmiyani hissa, east side | centre X 5.60, Z 14.90
+  Island 3 | pichhla hissa, west side | centre X -6.90, Z 28.40
+  Island 4 | pichhla hissa, east side | centre X 4.00, Z 31.90
+
+Floor par 54 racks hain. 29 wall bins, 17 wall shelves aur 8 original-size horizontal island bins. Chaaron islands ki jagah aur har pair ka gap pehle jaisa hai.
+
+Toy names, rack allocation aur pile stock
+
+Har line mein format “racks x copies per rack” hai. Dash ka matlab is profile mein zero rack hai. Aakhri column utni hi unique copies ka initial pile stock hai. FBX selector technical pehchan hai. Selector ka suffix (.001 waghera) poore imported model name ke aakhir mein aata hai. Khiladi ko sirf display name dikhao. Localized labels ko stable variant ID se map karo.
+
+Display name       FBX selector        Wall bin     Island bin   Wall shelf   Copies
+Berry Bun          Berry               -            1 x 81       -               81
+Blueberry Dino     Blueberry_Dino      1 x 80       -            -               80
+Bubbles Fish       Bubbles             -            -            3 x 52         156
+Cleo Kitten        Cleo                3 x 268      -            3 x 52         960
+Unicorn Kitten     Lumi                3 x 160      -            -              480
+Maple Tabby        Maple               -            1 x 81       -               81
+Miso Tabby         Miso                5 x 168      -            -              840
+Mochi Panda        Mochi               1 x 90       -            -               90
+Peaches            Peaches             -            -            2 x 32          64
+Lime Pip           Pip                 -            -            2 x 32          64
+Pippin Penguin     Pippin              -            1 x 81       -               81
+Rosie Bunny        Rosie               4 x 208      -            -              832
+Scarlet Ruby       Ruby                1 x 120      -            -              120
+Teal Ruby          Ruby.001            1 x 120      -            -              120
+Violet Ruby        Ruby.003            1 x 120      -            -              120
+Saffron Cub        Saffron             1 x 108      -            -              108
+Blue Starberry     Starberry           -            -            1 x 40          40
+Green Starberry    Starberry.001       -            1 x 108      -              108
+Sunny Star         Sunny               3 x 220      1 x 141      3 x 56         969
+Sprinkle Taffy     Taffy               -            -            3 x 36         108
+Tom Cat            Tom                 4 x 216      -            -              864
+Lilac Truffle      Truffle             -            1 x 54       -               54
+Caramel Truffle    Truffle.001         -            1 x 54       -               54
+Sky Truffle        Truffle.002         -            1 x 54       -               54
+Ube Octopus        Ube                 1 x 72       -            -               72
+
+  29 wall bins = 5,190 copies     8 island bins = 654 copies     17 wall shelves = 756 copies
+  Ground stock at start = 6,600     Display points at finish = 6,600
+
+Face aur color pehchan
+
+Asset ke actual textured front par Ruby ke teen hoods scarlet, teal aur violet hain. Starberry ke suits blue aur green hain. Truffle ke teen pups lilac, caramel aur sky blue hain. Variant ka mesh, material aur UV mapping saath match karo. Front reference sheet Floor_1_Toy_Fronts.png mein saare 25 faces aur approved names hain. Agar sheet saath na mili ho to table ke FBX selectors se source model aur material kholo. Portrait ke liye har toy ka facing alag se aankhon aur muzzle, beak ya mouth se verify karo. Empty rack par paw, pehli accepted placement ke baad usi variant ka front portrait dikhe. Bin mein jagah ke hisaab se 90 degree ghuma hua toy bhi sign par apna front portrait hi dikhaye.
+
+Rack points aur player ki choice
+
+Panda_Rack_1 ke har compartment ko alag fit kiya gaya hai. Toy ka asal 1.0 scale, 0°/90° rotation, ground/deck support aur neighbours ke saath clearance check karo. Measured maximum filled heights wall bin 2.085 m, island bin 1.673 m aur tall shelf 1.596 m hain. Tall shelf par sirf woh decks count hote hain jahan us particular toy ke liye kafi headroom ho. Blue Starberry ke liye chaar decks par 10+10+10+10 points hain.
+
+Ek physical rack mein ek hi variant chalega, low bin ke teeno khaanon mein bhi. Table har model/profile ke rack budgets deti hai. Player pehli placement se us profile ka koi eligible empty rack choose kar sake. Us type ka partial rack pehle bhare. Full hone par next budgeted rack khule. Misal ke taur par Bubbles Fish ki 156 copies teen tall shelves par 52 per shelf fit hoti hain. Manual placement aur booster dono ek hi eligibility use karein. Restore aur kisi bhi legal fill order mein 6,600vi copy tak jagah bache.
+
+Ground piles aur walk-through ki planning
+
+1.5 scale par sab toys ke horizontal footprints ka single-layer sum taqriban 631 m² hai. Teeno doors, racks aur player ke saamne toys phailao. Darwazon ke saamne rack lagane ki pabandi sirf rack placement ke liye hai. Loose inventory ke liye walls, rack bodies, pillars aur player ki actual body ki jagah ka hisaab lo. Movement wave ke liye fixed geometry ke saath 0.055 m margin rakho. Current poses Resources/CatPanda/Floor1.bytes, rebaker Docs/RebakeFloorPiles.py aur results Docs/Cat_Panda_Sort_Progress.md mein hain.
+
+Pile centres aur kinaare narm, irregular hon. Puri shop mein rang aur toy types mix hon. Rack ke front aur door ke andar wale farsh par bhi toys milen. Gameplay ke pehle view mein neeche aur aage kai toys nazar aayen. Intro ke full-rack visuals ke baad actual stock in neeche phaili hui piles mein khule.
+
+Player spawn X -6.90, Z 30.35 hai. Camera yaw 3.7° aur pitch 25° par starter Mochi Panda X -6.72, Z 33.12 ki taraf dekhta hai. Player ki apni capsule ko clear rakho. Uske saamne aur dono taraf khilaune phailao. Pehla pick aur correct rack tak placement actual Play Mode mein check karo.
+
+2. Approved layout ka sorting loop
+
+Lab_Sorting ke SortRack, RackPlacementPreview, RackLocationPin, MatchingRackGuide aur save/restore flow se shuru karo. Ground par toys apne authored size ke 1.5× par natural, settled piles mein hon. Rack par actual toy 1.0× aur us slot ke approved pose mein aaye. Tall shelves par face aisle ki taraf aur low bin mein section 1 ke mutabiq per-compartment 0°/90° packing use karo. Sign par hamesha us toy ka front-facing portrait aaye. Parent scaling aur FBX pivots check karo. Walkways, spawn aur counter entrance clear rakho.
+
+Empty rack par original cute paw sign ho. Pehli successful placement rack ko us toy variant se bind kare. Phir sirf usi type ki copies accept hon. Ek type kai racks bhar sakti hai. Us type ka partial rack pehle bharo. Us ke full hone aur usi type ki copies baqi hone par player koi eligible khaali rack chun sake. Sign foran paw se us variant ke front portrait par badle. Rack ke upar Lab jaisa location pin aur direction arrow ho. Held item ke liye matching rack aur next slot samajh mein aaye. Ghalat rack par item haath mein rahe aur halki feedback mile. Rack complete honay par short animation ho.
+
+Shelf points actual usable width, depth, overhead clearance, item bounds, shelf pose aur spacing se banao. Har toy ki spawned copies us type ke usable points ke barabar hon. Agar racks ki capacity different hai to pehli placement sirf us empty rack par allow karo jahan binding ke baad har remaining type ke liye bhi poori jagah bache. Booster aur manual placement dono isi rule ko use karein. Same type ka valid home rack available ho to usay pehle fill karo. Save/reload mein item ID, floor, rack binding, slot, held item aur pile ki rest pose stable rahen. Aakhri toy tak koi duplicate, missing ya unplaceable item na ho.
+
+Interaction decisions | Lab ke controls, reference videos ki readability, hamare plush ki movement
+
+Lab ka aim, valid target, inventory, slot reservation, booster rules aur safe release gameplay ki bunyaad hain. Capybaras ke pile se ek toy ko pehchanne aur haath mein daayein dikhane ka andaaz aur Brick ke patle outline/pick hint ko visual reference lo. Neeche Cat Panda ki timings aur angles pehle playable prototype ke tuning targets hain. Lab ke measured code values alag likhe hain. Inhein video se measure ki hui values mat samajhna.
+
+Hover. Aim ke neeche sirf pickable toy par ek patla contrast outline aur uska approved naam dikhao. Lab ka target-switch grace qareebi toys par outline ka flicker kam karta hai. Lab ka 0.12 s transition rakho. Cat Panda ki default mein hover par toy apni pile pose aur size rakhe. Search aur aim ek toy par aayen to aimed outline ko priority do. Phone par light aur dark fur dono par outline test karo.
+
+Pick aur held pose. Lab ka short lift aur moving hand ko follow karne wala arc rakho. Lab ka normal pickup 0.34 s hai aur beech mein 48 degree tak yaw flourish karta hai. Hamara starting tune 0.28 s, taqriban 8 cm initial lift aur maximum 12 degree ka halka twist hai. Ek soft kapray ki awaaz pick confirm hone par bajay. Screen ke centre se toy hatne ke baad agla aim responsive rahe.
+
+LabPlayer ka camera-relative hand socket (X +0.48, Y -0.32, Z +0.85) metres starting anchor hai. Lab ka relative held rotation (-20, -20, -5) degrees hai. Cat Panda mein har variant ka face pehle camera ki taraf calibrate karo, phir us face pose se local pitch -5, yaw -12 aur roll -3 degrees se shuru karo. Aankhen chhupen to us toy ka override tune karo. Visible mesh centre ko lower-right mein normalized screen (0.73, 0.30) par aim karo, origin bottom-left hai. Projected toy height aam tor par screen ki 22% rakho, 20–24% starting range. Wide toy, notch, reticle, buttons aur rack sign ke liye safe bounds ko priority do. Raw FBX pivot ke bajaye visible mesh bounds fit karo. Loose effective scale 1.5×, hand mein sirf visible presentation ka screen-fit, rack par actual authored scale 1.0×, aur dobara loose hone par 1.5×. Save aur slot dimensions mein hand wala scale kabhi mat lagao. Lab ke CarryPresentation ki fitting aur wall clearance ko target ke Built-in renderer ke saath adapt karo. URP camera-stack dependency migrate karna is feature ki shart nahin hai.
+
+Place. Lab ka valid next-slot preview aur reserve/commit flow rakho. Us ka existing 0.38 s throw-to-slot Cat Panda mein taqriban 0.28 s karo. Bin mein chhota arc, shelf mein khulay front se entry aur aakhri chhota slide rakho taake toy upper shelf se na guzre. Toy slot pose par 1.0× ho. Arrival par soft contact, pehli copy par paw se portrait swap, aur aakhri copy par sign pulse aur alag short chime ho. Wrong/full rack par held toy aur slot count wahi rahein. Sign ek baar nudge kare. Rapid placement mein repeated animations input ko lock na karein.
+
+Search. Lab ka selected carried variant aur 30 s search rakho. Usi variant ki ground par baqi loose copies identify hon. Visible matches par gold rim, sab se qareeb match ki taraf ek marker aur HUD par timer do. Search button dabane par camera player ke control mein rahe. Matching copies pile mein apni jagah par rahen. Count aur nearest result ke liye type/spatial index use karo. Hundreds of copies ke liye individual lift/scale tweens ki jagah shared highlight state aur limited visible markers rakho. Expiry ya pickup par stale markers clear hon. No match ya already-active search par dobara charge na ho.
+
+Magnet. Lab ki actual ability rakho. Selected carried variant ki settled loose copies isi floor se inventory ke khaali slots tak aati hain, distance aur visibility collection eligibility ko limit nahin karte. Lab-style flight 0.70 s aur 0.055 s stagger rakho, origin toy ki world position aur endpoint player ka moving hand ho. Screen par chand pooled toy visuals se pull dikhana kaafi hai, asal collected IDs aur +N count poore batch ke hon. Ek soft suction sound aur batch ke liye ek haptic do. Full inventory ya no match par zero charge, successful batch par ek charge. Save, interruption aur off-screen collection mein har ID ek baar hi transfer ho. Rack Guide ek alag action hai jo held toy ko valid rack ka raasta dikhata hai.
+
+Drop. Lab ki safe release aur natural settling rakho. Cat Panda ka normal Drop haath se chhota underhand toss ho, landing ke liye player ke aage taqriban 0.5–0.9 m se tuning shuru karo. Blocked jagah par toy haath mein rahe. Release hote hi 1.5× loose footprint use karo, visual ko hand presentation se us size tak smoothly lao. Pehle meaningful contact par soft thud aur halki compression sirf mesh child par, phir toy farsh ki khaali jagah par settle ho. Sirf released toy ko temporary physics chahiye. Physics root par saath movement tween mat chalao.
+
+DOTween aur Feel ka kaam. Existing Lab DOTween motion ko tune karo. Pick arc aur held transition, place/slot settle, visible magnet flights aur UI/sign transitions DOTween sambhale. Feel ka MMF_Player successful gameplay events par cloth audio, landing thud, optional haptics aur rack-complete chime chalaye. Ek transform property ek waqt mein ek hi system likhe. Game state aur charge animation finish hone par depend na karein. Pool/reuse par tween, feedback aur visual pose reset hon. Roz ke pick/place par camera steady rakho. Recipes aur Lab UI examples ke liye master ke paas wali Feel-DOTween-Guide.md dekho. Project ki Docs/Feel-DOTween-Guide.md mein bhi plugin references hain. Layout, stock, held pose aur timings ke liye is master ke decisions follow karo.
+
+Play Mode acceptance. Mochi Panda, lambi ears wali Rosie Bunny aur wide Sunny Star ko narrow phone aur tablet par pick, carry, place aur drop karo. Chehra, crosshair aur action buttons saath readable hon. Search se magnet, full inventory, wrong rack, near-wall drop aur moving toy ke dauran save/resume check karo. Pile 1.5×, shelf 1.0× aur total 6,600 IDs verify karo.
+
+3. Piles, movement aur mobile performance
+
+Ek data record har physical copy ko track kare. Distant pile aur filled rack ke liye shared meshes/materials aur compatible GPU instancing ya spatially chunked rendering test karo. Player ki reach mein pickable items ke liye pooled interactive objects use karo. Har visible toy jab player qareeb aaye to pick ho sake aur pile aakhri toy tak khaali ho sake. Har copy par active Rigidbody, Update, Animator, tween ya Canvas chalane ki zaroorat khatam karo.
+
+Static environment. Scene aur prefabs mein har aisi mesh identify karo jis ka transform gameplay mein hamesha fixed rahe. Is mein 54 racks ke frames, shelves aur bin bodies, walls, floor, ceiling, pillars, door frames aur permanently fixed decorative fixtures aate hain. In par unke kaam ke mutabiq Unity static flags lagao. Static batching, occlusion aur baked lighting ke flags alag choose karo, khaas kar jahan repeated meshes GPU instancing se draw hoti hon. Mixed prefab mein flags sirf fixed children par lagao. Moving door leaf, animated sign/arrow, player, pooled toy aur intro mein girne wala visual dynamic rahe. Rack bharne par bhi static frame apni jagah rahe, feedback us ke sign ya visual effect par chale.
+
+Shadows. Dono rack models aur sab 25 toy variants ke har child renderer par Cast Shadows = Off aur Receive Shadows = Off set karo. Yehi settings loose piles, held toy, placed copies, LODs, pooled proxies, instanced draws aur intro preview mein bhi apply hon. Fixed ya decorative environment props jahan shadow ki visual zaroorat nahin hai un par bhi dono off karo. Walls/floor ki jo baked lighting shop ki readability ke liye chahiye usay preserve karo. Renderer settings realtime shadows ke liye hain. Agar koi unwanted shadow pehle se lightmap mein baked hai to affected asset/lightmap identify karo. Target ke active Built-in rendering path aur shader mein receive-off ka actual result check karo.
+
+Verification. Prefab defaults aur runtime spawn/reuse dono inspect karo. Frame Debugger mein ek filled rack, ek dense pile aur intro scatter dekh kar confirm karo ke unki meshes realtime shadow-caster pass mein submit na hon. Lit scene mein visually confirm karo ke toys aur racks doosre objects ki realtime shadow bhi receive na karein. Switch quality aur stream out/in kar ke dobara check karo. Static flag propagation se toy wave, pickup, signs aur rack guidance ka flow chalta rehna chahiye.
+
+Is particular stock mix mein source meshes ko har copy ke liye full-detail ek pass mein draw karne se 4,993,712 triangles bante hain. Yeh source-geometry estimate hai. Camera ke asal visible triangles aur draw calls device par measure karo. Toys ko zone aur mesh/material ke mutabiq batch karo, camera frustum se bahar ke groups skip karo aur screen par chhote/distant toys ke liye lower-detail mesh ya lightweight representation use karo. Atlas aur shared material reuse karo. Ek pick, placement ya wave ke liye sirf affected instances/chunks update karo. Capacity aur visible draw limits device profiling se tune karo. Pool ki reusable entries par collider, outline, tween aur purani ID reset hon.
+
+Har unique copy ki ek authoritative state rakho. Har waqt loose + carried (active held samet) + placed = 6,600 aur har occupied slot ki ek unique item ID ho. Moving visuals, intro copies aur pooled proxies ko stock mein dobara mat gino. Layout/seed ko version karo aur item moves, rack bindings aur slots ko recoverable save mein write karo. Streamed-out zone mein Magnet ne jo ID collect ki ho woh zone reload par ground par dobara na aaye. Purane supported save aur interrupted write ko handle karte hue last valid state restore karo. Save/reload, zone unload/reload aur mid-flight pause ke baad bhi per-variant totals match hon.
+
+Player ke chalne par sirf qareeb ke ground toys mein halki outward wave aaye. Visual offset saved rest pose se calculate karo aur smoothly zero par lao. Repeated walking par toys drift na karein. Uthaya hua toy usi frame wave se nikal jaye. Colliders, saved positions aur rack stock stable rahen.
+
+Lab ka first-view loading flow trace karo. Fixed pile rest poses, rack slot templates aur spatial groups editor-time bake karo ya versioned deterministic data mein pehle tayyar rakho. Awake/Start mein poori inventory instantiate, scan ya physics se settle karne ka frame spike avoid karo. Loading screen ke dauran spawn area, ground collision, input, first visible pile, nearest racks aur pickup pool ready karo. Player ko control tab do jab pehla toy pick aur place ho sake. Baqi zones camera direction aur distance ki priority se chhote frame-budgeted batches mein populate karo. Player foran palat jaye to uski nayi direction ko priority mile. Low quality par visible distance, wave range aur FX kam ho sakte hain. Har quality par sortable stock same rahe.
+
+Loading screen hatane se pehle chhota floor record parho jisme layout version, rack IDs/profiles, stock rules aur saved bindings, counts aur slot occupancy hon. Fresh game mein racks khaali hon. Spawn se dikhne wale aur foran interact hone wale rack ka sahi sign, count, collision aur agla valid slot pehle ready hon. Door ke racks ke detailed slot transforms, toy instances, signs aur visual chunks fade-in ke baad zaroorat par budgeted batches mein tayyar karo. Guide ko sahi destination aur Magnet ko off-screen stock ka sahi jawab is chhote record se mile. Stream hote waqt us waqt ki latest occupancy apply karo. Views ko scene ke Awake mein ek saath banana async load ka faida khatam kar dega.
+
+Mobile par cold start/first pick, intro scatter/skip, dense pile mein walk + wave, tez 180° turn, Search/Magnet aur full racks ke liye alag measurements lo. CPU/GPU frame time, p95, worst hitch, peak memory, GC allocations, visible triangles/batches aur peak active proxies/colliders report karo jahan profiler counters available hon. 30 FPS device profile ka frame budget 33.3 ms hai. Bottleneck milne par scene content, loading batch ya FX tune kar ke wahi scenario phir chalao. Device test milne tak result ko device par unverified likho.
+
+4. Cinemachine opening
+
+Faisla. Pehli visit par bootstrap mein do racks aur peeche wall ka chhota tukra dikhao. Tight frame ke andar donon ke toys aur signs itne baray hon ke phone par parhe ja sakein. Camera halki si movement kare aur poora shot isi kone mein rahe. Yeh chhota preview prefab independently load ho. Is mein poori shop scene, gameplay rack manager, 25 toy prefabs ya 6,600 slot objects ki serialized reference na aaye. Preview shuru hote hi loader asal Floor 1 aur us ka first-playable area async tayyar karna shuru kar de. Ek active Main Camera/Brain ho. Lab mein Cinemachine 3.1.7 hai, target compatibility verify karo.
+
+Preview sign aur stock. Pehle wall bin mein Mochi Panda ka front sprite, localized naam aur 90/90 count ho. Saath wale tall rack par Blue Starberry ka front sprite, localized naam aur 40/40 count ho. Yeh section 1 ki asli per-rack capacities hain. Instancing supported ho to 130 preview copies ke liye do shared mesh batches use karo aur girte waqt har copy ki position aur rotation animate karo. Instancing na ho to do combined meshes aur chand foreground toys se wohi shot dikhao. Quantity label sirf is preview ki remaining stock dikhaye. Asal rack binding, save aur 6,600 gameplay IDs apni jagah preserve hon.
+
+Earthquake camera shake aur fade. Suggested timing mein pehle taqriban 1.5 s donon rack signs parhne do. Pehli lehar chhoote to ek low-frequency Cinemachine Impulse aaye. Kuch toys rack se slip ho kar neeche giren, aur unki pehli landing par sab se mazboot dhakka mehsoos ho. Ek hi curve poore shake ko sambhale. Shot close hi rahe. Phir taqriban 0.25 s mein screen fade out ho kar black ho. Opaque frame ke neeche intro shake reset karo, player camera par cut karo aur preview release karo. Jab pehla pick/place ready ho, taqriban 0.30 s mein actual pile aur paw rack par fade in karo. Gameplay input aur HUD reveal ke saath enable karo. Brain camera aur impulse sambhale, DOTween ka ek unscaled full-screen CanvasGroup fade dono views ko cover kare. Reduced-motion preference par shake off ho aur transition phir bhi kaam kare.
+
+Readiness aur skip. Pehli visit ke Bootstrap shot mein 90 Mochi Panda aur 40 Blue Starberry dikhao. 1.45 second par earthquake shuru hota hai aur phir toys racks se girte hain. 0.25 second mein fade to black karo. Asal shop ki async read shot ke dauran chalao aur scene ko poora black hone par activate karo. Normal finish, Skip aur returning player ke liye ek hi loading flow rakho. Skip par shake aur baqi toy flights foran rok do. Agar screen 0.4 second tak black rahe aur shop abhi tayyar ho rahi ho to translated Loading label dikhao. Spawn, floor collision, pehli pile, accessible rack aur save restore tayyar hote hi label hata kar 0.30 second mein gameplay reveal karo aur phir movement aur pickup enable karo. Koi minimum wait na lagao. Slicing ka taqriban 2 ms target 6,600 toy render records aur qareebi rack visuals par hai. Distant rack visuals baad mein complete hote hain. Fresh game mein saare 6,600 IDs loose stock mein hain. Existing save par seedha restored gameplay khulta hai. Pause/resume se intro, shake ya stock transfer dobara na chale.
+
+Mobile par cold start se pehli intro image, fade ke dauran opaque wait, first input aur pehla pick/place alag time karo. Isi device par intro skip karke bhi measure karo. 30 FPS profile ka p95 frame-time budget 33.3 ms hai. Agar scatter ya background activation spike de to pooled falling visuals aur per-frame chunk work kam karo. Sirf do preview racks dikhane se opening ki actual speed device par verify karni hai.
+
+5. Toy portraits, UI aur animations
+
+Sab 25 approved variants ke editor-time orthographic front renders banao. Transparent background, consistent soft lighting, padding, pivot aur visual size rakho. Aankhen aur face direction har portrait par manually verify karo, khaas kar Ruby, Starberry aur Truffle ke rang. Portrait ko stable item ID se map karo. Sab toy UI sprites aur ek original cute paw ko pehle 2048 × 2048 Sprite Atlas page mein pack karo. Unity mein individual sprites select/slice ho sakein. Naye floors ke saath zaroorat par aur pages banao. Toys_Atlas_1 se Toys_Atlas_6 model textures hain. Floor_1_Toy_Fronts.png sirf naming/front QA ke liye hai. Actual rack UI transparent per-toy atlas sprites se chale.
+
+Designer ki asli 50 files Assets/CatPanda/DesignSource mein hain. Mockups ko visual reference rakho. Lab Sorting mein istemal hone wale panels aur controls par matching sprites lagao. Child text ka apna inset rakho. Docs/UI_Rounded_Corners_Reference.png mein panel ke dono upar wale corners aur button endcaps bhi dekhna. Screenshot mein blue bar ke rounded end ke gird jo gold border circle kiya hai, uski radius aur border thickness chhoti aur bari width par same dikhni chahiye. Panels aur pills par proper sprite borders aur Image Type Sliced use karo. Minimum width dono caps ke liye kaafi ho. Progress bar ke frame aur changing fill ko alag rakho. Paw, toy portraits aur cross par Preserve Aspect rakho. Text ko real inner margins, readable contrast, localization wrap/fallback fonts aur safe-area anchors do. Cross ka touch area visible glyph se bara ho. Narrow phone, wide phone, tablet aur lambi translation par inspect karo.
+
+Gameplay animations aur held pose ke liye section 2 ke decisions use karo. UI mein DOTween Pro se panel transitions aur sign/portrait feedback tune karo. Feel ke audio aur haptics ko player ki settings ke saath joro.
+
+Sort The Capybaras walkthrough mein 0:12 par crowded pile mein aimed toy ka outline aur naam dikhte hain aur held toy screen ke daayein rehta hai. Brick by Brick walkthrough mein 1:38 par selected brick par patla outline aur pickup hint hai. Hamare piles mein sirf aim ke neeche walay toy par yeh cue do, aur held plush ko frame ke daayein itna neeche rakho ke agla target aur rack sign dono parhe ja sakein.
+
+6. Ads, IAP, Tenjin, Firebase aur baqi services
+
+Lab ki actual player-facing features aur services ki parity list banao. SDK ke saath uske scenes/prefabs, callbacks, dependencies, config, localization, quality, connectivity, offline/retry UI, consent/ATT, save/settings aur platform-specific build setup bhi trace karo. LabTelemetry, TelemetryOutbox, LabLocalization, InternetConnectivity aur LabDeviceQuality dekho. Sirf relevant dependencies migrate karo. Android/iOS app IDs, ad units, store products, Tenjin aur Firebase config ki replacement list ek jagah do. Development ke liye test configuration rakho taake ham baad mein apni IDs laga sakein.
+
+Language, quality aur internet modules ko normal player flow mein chalao. LabLocalization ke 15 locale codes en, fr, tr, pt, es, ar, de, id, nl, it, pl, ru, ja, ko, uk hain. First-run language picker, saved choice, settings se live switch, Arabic RTL, suitable fonts aur fallback verify karo. Naye toy names, counts, booster/commerce states aur error/retry text ko localization keys do. LabDeviceQuality ki persisted Auto/Low/Medium/High choices ko Cat ke Built-in renderer mein equivalent settings se wire karo. InternetConnectivity ke network available aur reachable online states, reconnect/backoff aur pause/resume paths test karo. Offline startup par pehla toy sort ho sake. Network-dependent service apni availability aur recovery dikhaye.
+
+LabServiceRoot, LabStartup, LabServiceSettings, SupplyCommerce, CommerceEntitlements aur related scripts se feature inventory verify karo. MAX rewarded/interstitial placements, configured mediation, No Ads entitlement, cash/search/magnet/slot packs, rewarded supplies, cooldowns aur pending-reward recovery ko actual Lab behaviour se match karo. Tutorial/onboarding aur settings se replay, sound/haptics, diagnostics/Crashlytics aur in-app review ke relevant flows bhi inspect aur map karo. Lab-specific product names, analytics tags, preferences aur API config ko Cat Panda ke names/configuration par lao. Har relevant reference feature ke saamne source, target entry point, dependency aur test result likho. Missing wiring mile to is game ke use-case ke mutabiq poori karo.
+
+Lab ke configured ad formats aur placements preserve karo. Request, load/fail, show/impression, click, close, reward earned aur paid-revenue callbacks ka provider-wise map banao. Tenjin session/attribution, supported ad-impression revenue callback aur verified IAP transaction flow wire karo. Firebase mein gameplay ke liye tutorial_begin/complete, first_pick, first_place, rack_assigned, rack_complete, booster_used, floor_start/complete aur intro_skip jaise meaningful events map karo. Relevant parameters mein floor_id, toy_type, placement, quality tier ya elapsed time rakho. Har ek toy par analytics bhejne ki jagah bulk progress milestones use karo. Event matrix mein trigger, destination, parameters aur duplicate prevention likho. SDK ke automatic events check karo. Paid callback aur reward callback apna apna kaam karein. Purchase retry/restore par entitlement ya revenue double count na ho. Offline, no-fill ya missing test IDs mein sorting playable rahe.
+
+Lab mein SupplyCommerceServices ka MAX paid callback LabTelemetry.Revenue aur TelemetryOutbox se Firebase ad_impression aur Tenjin AppLovinImpressionFromJSON tak jata hai. Dono destinations ki delivery state alag hoti hai. Target mein ek test impression ki value, currency, format aur unit trace karo, automatic/manual duplicates check karo. Reward-earned callback ka save aur SupplyCommerceRewardRecovery alag test karo. Early close/no-fill par grant zero, valid reward ya verified purchase par entitlement ek baar. Consented test config se jo validate ho sake use actual result likho. Production IDs, store ya vendor dashboard ki baqi verification pending log mein rakho. Tenjin ke baqi relevant events aur Firebase ke Cat-specific progression events ke liye legacy-to-target mapping bhi complete karo.
+
+7. Rack guidance, future floors aur verification
+
+Super_Market_Simulator mein held-item guidance ki actual button/prefab se destination tak call chain trace karo. GameBoostersManager mein speed aur XP bhi hain. Hamara feature held toy se usi ke valid rack tak route, arrow aur arrival highlight hai. Agar supermarket ki wiring tightly coupled ho to Lab ka MatchingRackGuide adapt karo. Jab type pehli baar uthayen to eligible empty rack tak guide karo. Item badalne, drop, placement, destination full ya floor change par guide refresh/clear ho.
+
+Floor, rack layout, toy catalogue aur pile seed ko data se configure karo. Sorting complete honay par ek baar FloorSorted transition save ho. Future update mein isi se Bunker_Tidy_Up jaisa customer arrival, queue aur counter serving shuru hoga. Abhi counter ki jagah aur state transition reserve karo. Pehli delivery ka focus sorting hai.
+
+Implementation order (jab user implementation kahe). Pehle actual playable scene aur deterministic Floor 1 data/slots banao. Ek reachable pile, empty bin aur tall shelf se pick → place → save/reload chalakar slot pose aur scale verify karo. Phir poora 6,600-stock floor, streaming, search/magnet/rack guide aur profiling complete karo. First-playable readiness par intro, UI/Feel/DOTween, language, quality aur service flows integrate karo. Shared service bootstrap aur gameplay event hooks jis phase mein pehli baar chahiye, wahin wire karo. Aakhir mein har section aur har parity item ka evidence local progress mein update karo.
+
+Full-floor acceptance mein sare 6,600 unique initial rest poses aur 6,600 valid final slot transforms generate aur validate karo. Do ya zyada legal rack-choice orders chalao. Full sort mein koi missing ID, duplicate slot, quota shortage ya extra rack na ho. Mid-Magnet save/restart, streamed-out copy ki pickup/restore, last slot par simultaneous input aur complete floor dobara load karne ka test karo. Pile shapes, shelf/bin support, sign sightline aur doors ke raaste actual scene mein walk-through se check karo.
+
+Implementation ke baad normal build entry se empty save aur resumed save dono test karo. Ek full-floor simulation mein har type ki har copy place karo. Intro skip/resume, wrong-rack refusal, booster rerouting, icon swap, offline recovery, rewarded ad aur IAP test callbacks bhi verify karo. Android target device available ho to cold start se first playable time, peak memory, frame-time p95 aur worst hitch record karo. Dense pile mein chalna, 180-degree turn, intro scatter aur full racks test karo. 30 FPS target ke liye 33.3 ms frame budget se compare karo. Device available na ho to Editor measurements alag report karo. Handoff mein changed scenes/assets, working features, replace karne wali IDs aur actual test results do.
+
+Visual references mein shelf readability, motion timing aur player feedback ko dekho. Apne toy models, UI art aur animations use karo.
+https://store.steampowered.com/app/5278000/
+https://store.steampowered.com/app/5130480/Sort_The_Capybaras/
+https://www.youtube.com/watch?v=KyK-0cKhx94
+https://store.steampowered.com/app/5228920/Brick_by_Brick_Tidy_Up_the_Small_Town/
+https://www.youtube.com/watch?v=myYEx_kqVZ4
+
+Implementation references
+https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html
+https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager.LoadSceneAsync.html
+https://dotween.demigiant.com/documentation.php
+https://feel-docs.moremountains.com/core-concepts.html

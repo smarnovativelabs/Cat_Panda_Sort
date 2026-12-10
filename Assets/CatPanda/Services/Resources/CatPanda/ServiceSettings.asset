@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4cc89187558048a41e060e54b5dc363, type: 3}
+  m_Name: ServiceSettings
+  m_EditorClassIdentifier:
+  appTitle: Cat & Panda Toy TidyUp Game 3D
+  privacyPolicyUrl: https://perigames.com/privacy
+  androidPackageName: Com.peri.games.cat.panda.toy.life.tidy.up.game
+  admobInterstitialId: ca-app-pub-9058006185556068/3253338857
+  admobRewardedId: ca-app-pub-9058006185556068/7001012175
+  firebaseConfigurationAdded: 1
+  enableLiveServices: 1
+  editorTestServices: 1
+  maxSdkKey: TRg6tE6Jqd63wDA1Egi746kgkf6hBDmP1x3ddKVkxqed_NUoJtPlTFEBu1FT03HiToJf035dbl7ZG8wrgvuCWc
+  androidRewardedId: 59a10ca88813ad67
+  androidInterstitialId: 42311eb070574e2d
+  iosRewardedId:
+  iosInterstitialId:
+  googleMobileAdsAppId: ca-app-pub-9058006185556068~7192583869
+  iosGoogleMobileAdsAppId: ca-app-pub-3940256099942544~1458002511
+  removeAdsProductId: catpanda.remove_ads
+  smallCashProductId: catpanda.cash.small
+  largeCashProductId: catpanda.cash.large
+  searchPackProductId: catpanda.search
+  magnetPackProductId: catpanda.magnet
+  slotPackProductId: catpanda.slots
+  searchPackAmount: 25
+  magnetPackAmount: 10
+  slotPackAmount: 5
+  rewardedCashAmount: 50
+  rewardedSearchAmount: 3
+  rewardedMagnetAmount: 2
+  rewardedSlotAmount: 1
+  smallCashAmount: 1000
+  largeCashAmount: 5000
+  googlePlayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cee+4VnebiCenJlX+VmfJ5nMDkdG9BJyqKTVR3Buk9ONQfJxMw6IMwVMjIaz1GuZUUbm8XR2s3wyn6Fw/l6N7fU4Nw1o6NOKsLXcr1ouO3fUe57JEoKaLLarfPQegZKVbF4vs1dgo26ousVeAhoiAE050gNQQlp/KrYVllE75TFJjLsjodJ5gg6jXPL0DTKk1urxQlsAJah0eMDvrYoF4QLNDMG2FlDkKksbRNy6YxG56JCkAG98Q3jQaI0mI/JzGeltaMVdZzZ7lsmWSyV13OhkS96bNZ1/Dxb/GJyH/tRqT6uV5A7UXJKvQEG+Bt9ZUFR6l7sQmDaDEbUfNmqbQIDAQAB
+  tenjinApiKey: ADKFXV7P2QRSD75DUGCPP6YXN9QNYACS
+  iosTenjinApiKey:
+  iosTrackingUsageDescription: Your permission helps measure ad performance.
+  firstInterstitialSeconds: 85
+  interstitialCooldownSeconds: 115
+  interstitialWarningSeconds: 5

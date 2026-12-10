@@ -1,0 +1,475 @@
+ACTION SIZE	TAILLE DES ACTIONS
+ACTION SIZE  100%	TAILLE DE L'ACTION 100 %
+AD PRIVACY OPTIONS	OPTIONS DE CONFIDENTIALITÉ PUBLICITAIRE
+ADS REMOVED	PUBLICITÉS SUPPRIMÉES
+AHEAD	EN AVANT
+ALL	TOUTES
+ALL FOUND	TOUS TROUVÉS
+ALL FOUND:	TOUS TROUVÉS :
+ALL ITEMS	TOUS LES OBJETS
+ALL MILESTONES COMPLETE	TOUS LES ÉTAPES COMPLÈTES
+ALMOST DONE!	PRESQUE TERMINÉ !
+APPLY	APPLIQUER
+Active:	Actif :
+Ad Offer	Offre pub
+Ad privacy options open on mobile devices.	Les options de confidentialité des publicités s'ouvrent sur les appareils mobiles.
+Add one permanent carry slot.	Ajoutez un emplacement de transport permanent.
+Added 1	Ajouté 1
+Added to your supplies	Ajouté à vos fournitures
+Ads removed. Optional reward videos remain available.	Annonces supprimées. Des vidéos de récompense facultatives restent disponibles.
+Aim at a rack	Visez un rack
+Analytics	Analyse
+Analytics: OFF	Analyse : OFF
+Analytics: ON	Analyse : ON
+Antibiotic	Antibiotique
+Attribution: OFF	Attribution : OFF
+Attribution: ON	Attribution : ON
+Auto	AUTO
+Auto chooses a starting quality for your device.	Auto choisit une qualité de départ pour votre appareil.
+BACK	Retour
+BEST VALUE	MEILLEURE VALEUR
+BIG CASH	GROS D'ARGENT
+BIG PACK	Grand pack
+BUY 1	ACHETER 1
+Bandage Rolls	Rouleaux de bandages
+Batteries Small	Piles petites
+Batteries large	Piles grandes
+Berry Bun	Brioche Berry
+Black Oxygen Cylinder	Cylindre d'oxygène noir
+Blood Bag	Poche de sang
+Blood Sample Tube	Tube d'échantillon de sang
+Blue Antibiotic Box	Boîte d'antibiotiques bleue
+Blue Gloves Box	Boîte à gants bleue
+Blue Medicine Bottle	Flacon de médicament bleu
+Blue Starberry	Starberry bleu
+Blue Water Tablets	Comprimés d'eau bleue
+Blueberry Dino	Dino Myrtille
+Bring matching loose items into your hands.	Apportez entre vos mains des objets en vrac assortis.
+Bubbles Fish	Poisson Bubbles
+CAPACITY	CAPACITÉ
+CAPACITY MAX	CAPACITÉ MAXIMALE
+CARRY CAPACITY	Capacité de transport
+CARRY SLOTS	EMPLACEMENTS DE TRANSPORT
+CASH	Espèces
+CHOOSE LANGUAGE	CHOISIR LA LANGUE
+COLLECTED	Collecté
+CONTINUE	CONTINUER
+CONTINUE EXPLORING	CONTINUER À EXPLORER
+Camo Thermal Blanket	Couverture thermique camouflage
+Capacity	CAPACITÉ
+Capacity upgraded to	Capacité augmentée à
+Caramel Truffle	Truffle caramel
+Cash	Espèces
+Cash Offer	Offre en argent
+Cash balance	Solde de trésorerie
+Cash, tools, capacity upgrades and	Argent liquide, outils, mises à niveau de capacité et
+Category complete!	Catégorie terminée !
+Changes save automatically. Close this panel to try your look speed.	Les modifications sont enregistrées automatiquement. Fermez ce panneau pour essayer votre vitesse de regard.
+Checking connection...	Vérification de la connexion...
+Checking connection…	Vérification de la connexion…
+Checking internet connection...	Vérification de la connexion Internet...
+Choose your language	Choisissez votre langue
+Cleo Kitten	Chaton Cléo
+Collected Items	Objets collectés
+Collected Items 0 / 10	Objets collectés 0 / 10
+Compact Radio	Radio compacte
+Complete any item type	Complétez n’importe quel type d’élément
+Completion milestone secured!	Jalon d’achèvement sécurisé !
+Connecting to store...	Connexion au magasin...
+Contacting store...	Contacter le magasin...
+Could not restore pending purchases.	Impossible de restaurer les achats en attente.
+Could not save the new run.	Impossible d'enregistrer la nouvelle exécution.
+Crash reports	Rapports d'erreur
+Crash reports: OFF	Rapports de crash : OFF
+Crash reports: ON	Rapports d'erreur : activé
+Cream Ration Pack	Pack de ration de crème
+DONE	Terminé
+DROP	LÂCHER
+Disinfectant Spray	Spray désinfectant
+Displaying Ad In:	Affichage de l'annonce dans :
+Drag on the right side of the screen to look around.	Faites glisser sur le côté droit de l’écran pour regarder autour de vous.
+Drop	LÂCHER
+Dropped	Abandonné
+EMPTY / NEW ITEM	VIDE / NOUVEL ARTICLE
+EMPTY RACK	CASIER VIDE
+Each rack holds one item type.	Chaque rack contient un type d'article.
+Emergency Tool kit Blue	Trousse à outils d'urgence Bleu
+Emergency Tool kit Green	Trousse à outils d'urgence Vert
+Empty hands	Mains vides
+Empty rack — assign selected item	Rack vide – attribuer l'élément sélectionné
+FIND STAIRS DOWN	TROUVEZ LES ESCALIERS EN BAS
+FIND STAIRS UP	TROUVEZ LES ESCALIERS
+FOLLOW THE GLOW	SUIVEZ LA LUEUR
+FULL	PLEIN
+Face Mask Box	Boîte de masques faciaux
+Find an empty rack on this floor, or one holding the same item.	Trouvez un support vide à cet étage ou un support contenant le même article.
+First	D'abord
+First Aid Box	Boîte de premiers secours
+First category complete	Première catégorie terminée
+Flashlight	Lampe de poche
+Floor complete	Étage terminé
+Focus:	Concentrez-vous :
+Focus: finish a rack	Focus : finir un rack
+Food Rations	Rations alimentaires
+GOAL COMPLETE	OBJECTIF COMPLET
+GOT IT	OBTENU
+GRAPHICS	GRAPHISMES
+GRAPHICS QUALITY	QUALITÉ GRAPHIQUE
+Gas Mask	Masque à gaz
+Get a slot with cash, a rewarded ad or the store	Obtenez une place avec de l'argent, une annonce récompensée ou le magasin
+Get magnet uses with cash, a rewarded ad or the store	Obtenez des utilisations d'aimants avec de l'argent, une publicité récompensée ou le magasin
+Get search uses with cash, a rewarded ad or the store	Obtenez des utilisations de recherche avec de l'argent, une annonce récompensée ou le magasin
+Green First Aid Box	Boîte de premiers secours verte
+Green Oxygen Cylinder	Cylindre d'oxygène vert
+Green Painkiller Box	Boîte antidouleur verte
+Green Ration Pack	Ration verte
+Green Starberry	Starberry vert
+HANDS EMPTY	LES MAINS VIDES
+HAPTICS	VIBRATIONS
+HAPTICS: OFF	HAPTIQUE : OFF
+HAPTICS: ON	HAPTIQUE : ON
+HERE	ICI
+HIGH	ÉLEVÉ
+HOLDING	EN MAIN
+HOW TO PLAY	COMMENT JOUER
+Hand Sanitizer Bottles	Bouteilles de désinfectant pour les mains
+Hands	Inventaire
+Hands full — magnet not charged	Inventaire plein — aucune utilisation d'aimant n'a été consommée
+Hands full — place or throw an item	Les mains pleines – placez ou jetez un objet
+Hands full! Place or drop an item.	Les mains pleines ! Placez ou déposez un objet.
+Hands start with 10 slots. DROP drops one selected item per tap.	Les mains commencent avec 10 emplacements. LÂCHER supprime un élément sélectionné par pression.
+Hide Guide	Masquer le guide
+High	ÉLEVÉ
+Highlight the selected item type anywhere in the lab.	Mettez en surbrillance le type d’élément sélectionné n’importe où dans le laboratoire.
+ITEM PROGRESS	PROGRESSION DE L'ARTICLE
+ITEMS	ARTICLES
+ITEMS SORTED	ARTICLES TRIÉS
+IV Bag	Sac IV
+Increase your permanent carry capacity.	Augmentez votre capacité de charge permanente.
+Internet is required to play.	Internet est nécessaire pour jouer.
+Items return to the floor.	Les objets retournent au sol.
+JOYSTICK SIZE	TAILLE DU JOYSTICK
+JOYSTICK SIZE  100%	TAILLE DU JOYSTICK 100%
+KEEP EXPLORING	CONTINUER À EXPLORER
+LAB COMPLETE!	LABORATOIRE COMPLET !
+LAB ORGANIZED!	LABORATOIRE ORGANISÉ !
+LAB SORTING	TRI AU LABORATOIRE
+LANGUAGE	Langue
+LAST	DERNIER
+LEFT	GAUCHE
+LET'S SORT	TRIONS
+LOOK SENSITIVITY	SENSIBILITÉ CAMÉRA
+LOW	FAIBLE
+LOW: 30 FPS target, no realtime shadows	FAIBLE : objectif de 30 FPS, pas d'ombres en temps réel
+LOWER FLOOR	ÉTAGE INFÉRIEUR
+Lab 50% sorted	Laboratoire trié à 50 %
+Lab fully sorted	Laboratoire entièrement trié
+Language	Langue
+Left to sort:	Reste à trier :
+Lilac Truffle	Truffle lilas
+Lime Pip	Pip citron
+Loading lab…	Chargement du laboratoire…
+Look sensitivity	SENSIBILITÉ CAMÉRA
+Looking at a nearby item...	En regardant un objet à proximité...
+Low	FAIBLE
+MAGNET	AIMANT
+MAGNET +	AIMANT +
+MAGNET COUNT	Nombre d'aimants
+MAGNET USES	UTILISATIONS DE L'AIMANT
+MAGNET collects matching items. Hands full? Place or drop an item.	AIMANT collecte les éléments correspondants. Les mains pleines ? Placez ou déposez un objet.
+MATCHING RACK	SUPPORT ASSORTI
+MAX CAPACITY	CAPACITÉ MAXIMALE
+MEDIUM	MOYEN
+MEDIUM / HIGH: 60 FPS target	MOYEN / ÉLEVÉ : objectif 60 FPS
+MOVE & LOOK	BOUGER ET REGARDER
+MOVE SPEED	Vitesse de déplacement
+MOVE SPEED  1.00x	VITESSE DE DÉPLACEMENT 1,00x
+MUSIC	MUSIQUE
+Magnet	Aimant
+Magnet collected	Aimant récupéré
+Maple Tabby	Tigré Maple
+Maximum capacity reached — no charge	Capacité maximale atteinte — sans frais
+Medical Test Kit	Kit de test médical
+Medicine Bottle	Flacon de médicament
+Medium	MOYEN
+Micro Scope	Microscope
+Micro Scope Big	Grand microscope
+Miso Tabby	Tigré Miso
+Mochi Panda	Panda Mochi
+NEXT	Suivant
+NO CONNECTION	PAS DE CONNEXION
+NO MATCH	AUCUN OBJET
+NO THANKS	NON MERCI
+Nice shot!	Joli cliché !
+Nice! This rack now holds that item type.	Bon! Ce rack contient désormais ce type d'élément.
+No available item in reach	Aucun article disponible à portée de main
+No available matches	Aucun jouet correspondant
+No forced ads	Aucune publicité forcée
+No loose	Aucun objet sur le sol
+No privacy form is required for this session.	Aucun formulaire de confidentialité n’est requis pour cette session.
+No purchases to restore.	Aucun achat à restaurer.
+No room to drop	Pas assez de place
+No video available or capacity is full.	Aucune vidéo disponible ou la capacité est pleine.
+Not enough cash	PAS ASSEZ D'ARGENT
+Not enough cash or capacity is full	Pas assez de liquidités ou la capacité est pleine
+Nothing collected — no charge	Rien collecté – sans frais
+Now sort every item to finish the lab.	Triez maintenant chaque élément pour terminer le laboratoire.
+OPEN STORE	MAGASIN OUVERT
+Off	Désactivé
+Offline — sorting is still available.	Hors ligne : le tri est toujours disponible.
+On	Activé
+Opening store...	Ouverture du magasin...
+Oxygen Cylinder	Bouteille d'oxygène
+PACK	PACKAGE
+PAUSED	PAUSE
+PICK	RAMASSER
+PLACE	Placer
+PLAY AGAIN	JOUER À NOUVEAU
+PLAY AGAIN?	JOUER À NOUVEAU ?
+PREVIOUS	PRÉCÉDENT
+PRIVACY CHOICES	CHOIX DE CONFIDENTIALITÉ
+PRIVACY POLICY	Politique de Confidentialité
+PURCHASE	Acheter
+Painkiller	Analgésique
+Peaches	Peaches
+Pick a toy first	Ramassez un jouet
+Pick an item first	Choisissez d'abord un article
+Pick an item, then assign an empty rack.	Choisissez un article, puis attribuez-lui un support vide.
+Pick up an item first.	Ramassez d'abord un article.
+Pick up another item first.	Prenez d'abord un autre article.
+Picked	Choisi
+Pippin Penguin	Pingouin Pippin
+Place here	Poser ici
+Placed	Placé
+Please try again.	Veuillez réessayer.
+Please wait or tap RETRY.	Veuillez patienter ou appuyer sur RÉESSAYER.
+Preparing video...	Préparation de la vidéo...
+Prices are provided by your store.	Les prix sont fournis par votre magasin.
+Privacy connection timed out. Retrying.	La connexion de confidentialité a expiré. Réessayer.
+Privacy service unavailable.	Service de confidentialité indisponible.
+Progress saved	Progrès enregistré
+Protein Bar	Barre Protéinée
+Purchase awaiting approval.	Achat en attente d'approbation.
+Purchase cancelled or unsuccessful.	Achat annulé ou échoué.
+Purchase confirmation pending.	Confirmation d'achat en attente.
+Purchase delivered.	Achat livré.
+Purchase delivery pending.	Livraison de l'achat en attente.
+Purchase pending. Your reward will be delivered after confirmation.	Achat en attente. Votre récompense vous sera livrée après confirmation.
+Purchase verification pending. Please retry later.	Vérification d'achat en attente. Veuillez réessayer plus tard.
+Purchases restored. Ads removed.	Achats restaurés. Annonces supprimées.
+Purple Antibiotic Box	Boîte d'antibiotiques violette
+Purple Mask Box	Boîte à Masque Violette
+Purple Vitamin Bottle	Bouteille de vitamines violette
+R search / M magnet / U upgrade	Recherche R/aimant M/mise à niveau U
+RACK	ÉTAGÈRE
+RATE LAB SORTING	ÉVALUATION DU TRI EN LABORATOIRE
+REMOVE ADS	Supprimer les Publicités
+REPLAY TUTORIAL	TUTORIEL DE REJOUER
+RESET SETTINGS	RÉINITIALISER LES PARAMÈTRES
+RESTORE PURCHASES	Restaurer Achats
+RESUME	REPRENDRE
+RETRY	RÉESSAYER
+RETRY CONNECTION	RÉESSAYER LA CONNEXION
+RIGHT	À DROITE
+Rack	Rayon
+Rack Guide	Guide du rayon
+Rack complete!	Rack terminé !
+Rack full	Casier plein
+Racks and run progress reset.	Racks et réinitialisation de la progression de l'exécution.
+Racks organized: matching items moved together	Racks organisés : les éléments correspondants sont déplacés ensemble
+Received	Reçu
+Recommended:	Recommandé :
+Reconnect, then tap RETRY.	Reconnectez-vous, puis appuyez sur RÉESSAYER.
+Recovered	Rétabli
+Red First Aid Box	Boîte de premiers secours rouge
+Red Medicine Bottle	Flacon de médicament rouge
+Red Protein Bar	Barre Protéinée Rouge
+Red Thermal Blanket	Couverture Thermique Rouge
+Remaining	Restants
+Remaining includes floor items and items in your hand.	Le reste comprend les objets au sol et les objets dans votre main.
+Remove Ads disables automatic ads. Reward videos remain optional.	Supprimer les publicités désactive les publicités automatiques. Les vidéos de récompense restent facultatives.
+Restore cancelled or unsuccessful. Please try again.	Restauration annulée ou échouée. Veuillez réessayer.
+Restore failed. Please try later.	La restauration a échoué. Veuillez essayer plus tard.
+Restore requested.	Restauration demandée.
+Restore unavailable.	Restauration indisponible.
+Restore verification pending.	Restaurer la vérification en attente.
+Restoring purchases...	Restauration des achats...
+Retry	Réessayer
+Reward added!	Récompense ajoutée !
+Reward saving. Please wait.	Économie de récompense. S'il vous plaît, attendez.
+Rosie Bunny	Lapin Rosie
+SAME FLOOR	MÊME ÉTAGE
+SAVE	Sauvegarder
+SEARCH	RECHERCHE
+SEARCH +	RECHERCHE +
+SEARCH COUNT	Nombre de recherches
+SEARCH USES	RECHERCHE UTILISATIONS
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	La recherche repère les jouets identiques. Mains vides ? Vise un bac garni.
+SEARCH outlines matching loose items for at least 30 seconds.	RECHERCHE décrit la correspondance des objets en vrac pendant au moins 30 secondes.
+SELECT AN ITEM	SÉLECTIONNER UN ARTICLE
+SELECT ITEM	SÉLECTIONNER UN ARTICLE
+SELECTED	SÉLECTIONNÉ
+SETTINGS	Paramètres
+SHORT GOAL	OBJECTIF BONUS
+SHORT GOALS COMPLETE	OBJECTIFS COURTS TERMINÉS
+SKIP	SAUTER
+SLOT	EMPLACEMENT
+SLOT LEFT	EMPLACEMENT LIBRE
+SLOTS LEFT	EMPLACEMENTS LIBRES
+SORT YOUR RACKS	TRIEZ VOS RACKS
+SORTED	RANGÉS
+SOUND	Son
+SOUND: OFF	SON : OFF
+SOUND: ON	SON : ACTIVÉ
+START NEW RUN	COMMENCER UNE NOUVELLE COURSE
+STEP	ÉTAPE
+STORE	BOUTIQUE
+STORE & PRIVACY	MAGASIN ET CONFIDENTIALITÉ
+Saffron Cub	Petit Saffron
+Save delayed — retrying. Keep the game open.	Sauvegarde différée – réessayer. Gardez le jeu ouvert.
+Saving purchase. Delivery will retry.	Économie d'achat. La livraison va réessayer.
+Scarlet Ruby	Ruby écarlate
+Search	Rechercher
+Search already active — no charge	Recherche déjà active — sans frais
+Search:	Rechercher :
+Seconds	Secondes
+Select a carried item first	Sélectionnez d'abord un article transporté
+Select a carried item to guide SEARCH and MAGNET.	Sélectionnez un objet transporté pour guider la RECHERCHE et l'AIMANT.
+Select an item	Sélectionnez un élément
+Select item	Sélectionner un article
+Selected	Sélectionné
+Set down	Poser
+Share your experience on the store.	Partagez votre expérience sur la boutique.
+Sky Truffle	Truffle azur
+Slot	EMPLACEMENT
+Slot tokens	Jetons de machine à sous
+Slots	Emplacements
+Sort new items	Trier les nouveaux éléments
+Sort new items to earn a reward	Rangez de nouveaux objets pour gagner une récompense
+Sorted	RANGÉS
+Sorting goal complete!	Objectif de tri terminé !
+Spool Bandage	Rouleau de bandage
+Sprinkle Taffy	Taffy sucré
+Start a fresh sorting run?	Démarrer un nouveau tri ?
+Store	Boutique
+Store unavailable or already owned.	Magasin indisponible ou déjà possédé.
+Store unavailable.	Magasin indisponible.
+Store unavailable. Please try later.	Magasin indisponible. Veuillez essayer plus tard.
+Sunny Star	Étoile Sunny
+Surgical Gloves Box	Boîte à gants chirurgicaux
+TASK	OBJECTIF
+THROW	JETER
+TO FIND	POUR TROUVER
+TOOLS & REWARDS	OUTILS ET RÉCOMPENSES
+TOSS into	JETER dans
+TOSS!	JETER !
+TURN AROUND	TOURNEZ-VOUS
+TURN LEFT	TOURNEZ À GAUCHE
+TURN RIGHT	TOURNEZ À DROITE
+Tab cycle held item	Cycle de tabulation élément retenu
+Tall Vitamin Tube	Grand tube de vitamines
+Tap DROP to throw one item gently forward.	Appuyez sur LÂCHER pour lancer doucement un objet vers l'avant.
+Tap PICK to grab the item you are aiming at.	Appuyez sur RAMASSER pour saisir l'objet que vous visez.
+Tap PICK to grab this item.	Appuyez sur RAMASSER pour récupérer cet élément.
+Tap PLACE. The first item on a rack decides what that rack holds.	Appuyez sur LIEU. Le premier élément sur un rack décide de ce que contient ce rack.
+Teal Mask Box	Boîte à masques bleu sarcelle
+Teal Ruby	Ruby turquoise
+Test Tube	Tube à essai
+Thanks for playing!	Merci d'avoir joué !
+Thermal Blanket	Couverture thermique
+Thermometer	Thermomètre
+This rack holds	Ce support contient
+Tom Cat	Chat Tom
+Too big for this rack	Trop grand pour ce support
+Tutorial complete!	Tutoriel terminé !
+UPPER FLOOR	ÉTAGE SUPÉRIEUR
+USE 1	UTILISER 1
+USE CASH	PAYER
+USE FOR	UTILISER POUR
+Ube Octopus	Poulpe Ube
+Unable to load the lab.	Impossible de charger l'atelier.
+Unavailable	INDISPONIBLE
+Unicorn Kitten	Chaton licorne
+Use + beside Collected Items to add carry slots.	Utilisez + à côté des objets collectés pour ajouter des emplacements de transport.
+Use cash for search, magnet and extra carry slots.	Utilisez de l'argent liquide pour la recherche, l'aimant et les emplacements de transport supplémentaires.
+Use the joystick to walk around the lab.	Utilisez le joystick pour vous déplacer dans le laboratoire.
+Use the left joystick to move. Drag the right side to look around.	Utilisez le joystick gauche pour vous déplacer. Faites glisser le côté droit pour regarder autour de vous.
+Uses owned:	Utilisations possédées :
+Video and store offers are currently unavailable.	Les offres vidéo et magasin ne sont actuellement pas disponibles.
+Video cancelled. No reward used.	Vidéo annulée. Aucune récompense utilisée.
+Video closed. Reward requires completion.	Vidéo fermée. La récompense doit être complétée.
+Video could not play. No reward used.	La vidéo n'a pas pu être lue. Aucune récompense utilisée.
+Video unavailable.	Vidéo indisponible.
+Violet Ruby	Ruby violette
+Vitamin Bottle	Bouteille de vitamines
+WASD move / drag right to look	WASD déplacer/glisser vers la droite pour regarder
+WATCH AD	REGARDER UNE PUB
+WATCH AD +50 CASH	REGARDER L'ANNONCE +50 CASH
+WELCOME BACK!	BIENVENUE!
+WELCOME TO LAB SORTING	BIENVENUE AU LABORATOIRE DE TRI
+Wait for pickup to finish — no charge	Attendez la fin du ramassage – sans frais
+Wakie Takie	Talkie-walkie
+Walk to the marked rack	Marchez jusqu'au support marqué
+Walkie Talkie	Talkie-walkie
+Watching reward video...	Regarder la vidéo de récompense...
+Water Purification	Purification de l'eau
+Well done!	Bien joué!
+White Bandage Roll	Rouleau de bandage blanc
+White Gloves Box	Boîte à gants blancs
+White Water Tablets	Comprimés d'eau blanche
+Wide Radio	Radio large
+Wrong item	Mauvais article
+Wrong rack	Mauvais rayon
+Yellow Medicine Bottle	Flacon de médicament jaune
+Yellow Painkiller Box	Boîte antidouleur jaune
+Yellow Protein Bar	Barre protéinée jaune
+You've sorted every item in this lab!	Vous avez trié tous les éléments de cet atelier !
+Your completed lab is unchanged.	Votre atelier terminé reste inchangé.
+Your feedback helps us improve Lab Sorting.	Vos commentaires nous aident à améliorer le tri en laboratoire.
+Your item will drop forward when there is room.	Votre article tombera lorsqu’il y aura de la place.
+Your progress is saved. Reconnect to continue.	Votre progression est enregistrée. Reconnectez-vous pour continuer.
+available — no charge	disponible — sans frais
+cash	Espèces
+categories organized	catégories organisées
+completion history stay saved.	l'historique d'achèvement reste enregistré.
+default	par défaut
+drag with mouse or touchpad	faites glisser avec la souris ou le pavé tactile
+empty rack	casier vide
+fast	rapide
+found	trouvé
+held	en main
+items	articles
+left to sort	reste à trier
+loose	sur le sol
+lost item	objet perdu
+lost item(s) to the safe area	objet(s) perdu(s) dans la zone sûre
+lost items	objets perdus
+low cash	faible trésorerie
+m), then aim the + anywhere on it.	m), puis visez le + n'importe où dessus.
+milestones unlocked	jalons débloqués
+new items to next reward	nouveaux objets pour la prochaine récompense
+of	de
+rack	ÉTAGÈRE
+racks completed	supports terminés
+remaining	Restants
+remaining — no charge	restant — sans frais
+slots	Emplacements
+slow	lent
+sorted	RANGÉS
+to the safe area	vers la zone de sécurité
+uses	utilise
+video	vidéo
+Online	En ligne
+Offline	Hors ligne
+Local network	Réseau local
+Reduced motion	Réduire les animations
+First 10 toys	10 premiers jouets
+Privacy options	CHOIX DE CONFIDENTIALITÉ
+Ad privacy	OPTIONS DE CONFIDENTIALITÉ PUBLICITAIRE
+Diagnostics	Rapports d'erreur
+Watch video	REGARDER UNE PUB
+Place a toy	Pose un jouet
+Rack limit reached	Limite atteinte
+Fill its rack first	Remplis son bac
+Use a matching rack	Choisis le bon bac
+Aim at a stocked rack	Vise un bac garni

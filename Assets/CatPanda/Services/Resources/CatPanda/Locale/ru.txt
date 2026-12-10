@@ -1,0 +1,483 @@
+ACTION SIZE	РАЗМЕР ДЕЙСТВИЯ
+ACTION SIZE  100%	РАЗМЕР ДЕЙСТВИЯ 100%
+AD PRIVACY OPTIONS	ВАРИАНТЫ КОНФИДЕНЦИАЛЬНОСТИ РЕКЛАМЫ
+ADS REMOVED	ОБЪЯВЛЕНИЯ УДАЛЕНЫ
+AHEAD	ВПЕРЕД
+ALL	ВСЕ
+ALL FOUND	ВСЕ НАЙДЕНО
+ALL FOUND:	ВСЕ НАЙДЕНО:
+ALL ITEMS	ВСЕ ПРЕДМЕТЫ
+ALL MILESTONES COMPLETE	ВСЕ ЭТАПЫ ЗАВЕРШЕНЫ
+ALMOST DONE!	ПОЧТИ ГОТОВО!
+APPLY	ПРИМЕНИТЬ
+AUTO	АВТО
+Active:	Активный:
+Ad Offer	Предложение за рекламу
+Ad privacy options open on mobile devices.	Параметры конфиденциальности рекламы открываются на мобильных устройствах.
+Add one permanent carry slot.	Добавьте один постоянный слот для переноски.
+Added 1	Добавлено 1
+Added to your supplies	Добавлено в ваши поставки
+Ads removed. Optional reward videos remain available.	Реклама удалена. Дополнительные видеоролики с наградами остаются доступными.
+Aim at a rack	Цельтесь в стойку
+Analytics	Аналитика
+Analytics: OFF	Аналитика: ВЫКЛ.
+Analytics: ON	Аналитика: ВКЛ.
+Antibiotic	Антибиотик
+Attribution	Атрибуция
+Attribution: OFF	Атрибуция: ВЫКЛ.
+Attribution: ON	Атрибуция: ВКЛ.
+Auto	АВТО
+Auto chooses a starting quality for your device.	Авто выбирает начальное качество для вашего устройства.
+BACK	Назад
+BEST VALUE	ЛУЧШАЯ ЦЕНА
+BIG CASH	БОЛЬШИЕ НАЛИЧНЫЕ
+BIG PACK	Большой набор
+BUY 1	КУПИТЬ 1
+Bandage Rolls	Бандажные рулоны
+Batteries Small	Батарейки Маленькие
+Batteries large	Батарейки большие
+Berry Bun	Булочка Берри
+Black Oxygen Cylinder	Черный кислородный баллон
+Blood Bag	Пакет крови
+Blood Sample Tube	Пробирка для образца крови
+Blue Antibiotic Box	Синяя коробка с антибиотиком
+Blue Gloves Box	Коробка для синих перчаток
+Blue Medicine Bottle	Синяя бутылочка с лекарством
+Blue Starberry	Синий Старберри
+Blue Water Tablets	Таблетки с голубой водой
+Blueberry Dino	Черничный Дино
+Bring matching loose items into your hands.	Возьмите в руки подходящие свободные предметы.
+Bubbles Fish	Рыбка Бабблс
+CAPACITY	ВМЕСТИМОСТЬ
+CAPACITY MAX	МОЩНОСТЬ МАКС.
+CARRY CAPACITY	Вместимость
+CARRY SLOTS	СЛОТЫ ДЛЯ КЕРРИ
+CASH	Наличные
+CHOOSE LANGUAGE	ВЫБРАТЬ ЯЗЫК
+COLLECTED	Собрано
+CONTINUE	ПРОДОЛЖАТЬ
+CONTINUE EXPLORING	ПРОДОЛЖИТЬ ИЗУЧЕНИЕ
+Camo Thermal Blanket	Камуфляжное тепловое одеяло
+Capacity	ВМЕСТИМОСТЬ
+Capacity upgraded to	Емкость увеличена до
+Caramel Truffle	Карамельный Трафл
+Cash	Наличные
+Cash Offer	Предложение за деньги
+Cash balance	Остаток денежных средств
+Cash, tools, capacity upgrades and	Денежные средства, инструменты, модернизация мощностей и
+Category complete!	Категория завершена!
+Changes save automatically. Close this panel to try your look speed.	Изменения сохраняются автоматически. Закройте эту панель, чтобы проверить скорость просмотра.
+Checking connection...	Проверяем соединение...
+Checking connection…	Проверка соединения…
+Checking internet connection...	Проверка подключения к Интернету...
+Choose your language	Выберите свой язык
+Cleo Kitten	Котёнок Клео
+Collected Items	Собранные предметы
+Collected Items 0 / 10	Собранные предметы 0 / 10
+Compact Radio	Компактное радио
+Complete any item type	Заполните любой тип элемента
+Completion milestone secured!	Этап завершения обеспечен!
+Connecting to store...	Подключение к магазину...
+Contacting store...	Обращение в магазин...
+Could not restore pending purchases.	Не удалось восстановить ожидающие покупки.
+Could not save the new run.	Не удалось сохранить новый запуск.
+Crash reports	Отчеты о сбоях
+Crash reports: OFF	Отчеты о сбоях: ВЫКЛ.
+Crash reports: ON	Отчеты о сбоях: ВКЛ.
+Cream Ration Pack	Кремовый рацион
+DONE	Готово
+DROP	БРОСИТЬ
+Disinfectant Spray	Дезинфицирующий спрей
+Displaying Ad In:	Показ объявления в:
+Drag on the right side of the screen to look around.	Перетащите правую часть экрана, чтобы осмотреться.
+Drop	БРОСИТЬ
+Dropped	Выпал
+E pick / F place / Q drop	Выбор E / место F / падение Q
+EMPTY / NEW ITEM	ПУСТОЙ / НОВЫЙ ПУНКТ
+EMPTY RACK	ПУСТАЯ СТОЙКА
+Each rack holds one item type.	На каждой стойке хранится один тип предметов.
+Emergency Tool kit Blue	Набор инструментов для экстренной помощи Синий
+Emergency Tool kit Green	Набор инструментов для экстренной помощи Зеленый
+Empty hands	Руки свободны
+Empty rack — assign selected item	Пустой стеллаж — назначить выбранный товар
+FIND STAIRS DOWN	НАЙДИТЕ ЛЕСТНИЦУ ВНИЗ
+FIND STAIRS UP	НАЙДИТЕ ЛЕСТНИЦУ ВВЕРХ
+FOLLOW THE GLOW	СЛЕДУЙТЕ ЗА СИЯНИЕМ
+FULL	ЗАПОЛНЕНО
+Face Mask Box	Коробка для маски для лица
+Find an empty rack on this floor, or one holding the same item.	Найдите на этом полу пустую стойку или ту, на которой лежит тот же предмет.
+First	Первый
+First Aid Box	Аптечка первой помощи
+First category complete	Первая категория завершена
+Flashlight	Фонарик
+Floor complete	Этаж готов
+Focus:	Фокус:
+Focus: finish a rack	Фокус: закончить стойку
+Food Rations	Продовольственные рационы
+GOAL COMPLETE	ЦЕЛЬ ВЫПОЛНЕНА
+GOT IT	ПОЛУЧИЛ ЭТО
+GRAPHICS	ГРАФИКА
+GRAPHICS QUALITY	КАЧЕСТВО ГРАФИКИ
+Gas Mask	Противогаз
+Get a slot with cash, a rewarded ad or the store	Получите слот за наличные, рекламу с вознаграждением или в магазине
+Get magnet uses with cash, a rewarded ad or the store	Получите использование магнита за наличные, вознагражденную рекламу или в магазине.
+Get search uses with cash, a rewarded ad or the store	Получите использование в поиске за наличные, рекламу с вознаграждением или в магазине.
+Green First Aid Box	Зеленая аптечка первой помощи
+Green Oxygen Cylinder	Зеленый кислородный баллон
+Green Painkiller Box	Зеленая коробка с обезболивающим
+Green Ration Pack	Зелёный сухпаёк
+Green Starberry	Зелёный Старберри
+HANDS EMPTY	РУКИ ПУСТЫЕ
+HAPTICS	ВИБРАЦИЯ
+HAPTICS: OFF	ТАПТИКА: ВЫКЛ.
+HAPTICS: ON	ТАПТИКА: ВКЛ.
+HERE	ЗДЕСЬ
+HIGH	ВЫСОКАЯ
+HOLDING	В РУКАХ
+HOW TO PLAY	КАК ИГРАТЬ
+Hand Sanitizer Bottles	Бутылки для дезинфицирующего средства для рук
+Hands	Инвентарь
+Hands full — magnet not charged	Инвентарь полон — использование магнита не израсходовано
+Hands full — place or throw an item	Руки полны — положить или бросить предмет
+Hands full! Place or drop an item.	Руки полны! Поместите или опустите предмет.
+Hands start with 10 slots. DROP drops one selected item per tap.	Руки начинаются с 10 слотов. БРОСИТЬ удаляет один выбранный элемент за одно нажатие.
+Hide Guide	Скрыть указатель
+High	ВЫСОКАЯ
+Highlight the selected item type anywhere in the lab.	Выделите выбранный тип элемента в любом месте лаборатории.
+ITEM PROGRESS	ПРОГРЕСС ПО ПУНКТУ
+ITEMS	ПРЕДМЕТЫ
+ITEMS SORTED	ТОВАРЫ СОРТИРОВАНЫ
+IV Bag	IV сумка
+Increase your permanent carry capacity.	Увеличьте свою постоянную грузоподъемность.
+Internet is required to play.	Для игры необходим Интернет.
+Items return to the floor.	Предметы возвращаются на пол.
+JOYSTICK SIZE	РАЗМЕР ДЖОЙСТИКА
+JOYSTICK SIZE  100%	РАЗМЕР ДЖОЙСТИКА 100%
+KEEP EXPLORING	ПРОДОЛЖАЙТЕ ИССЛЕДОВАТЬ
+LAB COMPLETE!	ЛАБОРАТОРИЯ ЗАВЕРШЕНА!
+LAB ORGANIZED!	ЛАБОРАТОРИЯ ОРГАНИЗОВАНА!
+LAB SORTING	СОРТИРОВКА В ЛАБОРАТОРИИ
+LANGUAGE	Язык
+LAST	ПОСЛЕДНИЙ
+LEFT	ВЛЕВО
+LET'S SORT	РАЗБОРИМ
+LOOK SENSITIVITY	ЧУВСТВИТЕЛЬНОСТЬ КАМЕРЫ
+LOW	НИЗКАЯ
+LOW: 30 FPS target, no realtime shadows	НИЗКИЙ: целевое значение 30 кадров в секунду, без теней в реальном времени.
+LOWER FLOOR	НИЖНИЙ ЭТАЖ
+Lab 50% sorted	Лаборатория 50% отсортировано
+Lab fully sorted	Лаборатория полностью отсортирована
+Language	Язык
+Left to sort:	Осталось отсортировать:
+Lilac Truffle	Сиреневый Трафл
+Lime Pip	Лаймовый Пип
+Loading lab…	Загрузка лаборатории…
+Look sensitivity	ЧУВСТВИТЕЛЬНОСТЬ КАМЕРЫ
+Looking at a nearby item...	Глядя на ближайший предмет...
+Low	НИЗКАЯ
+MAGNET	МАГНИТ
+MAGNET +	МАГНИТ +
+MAGNET COUNT	Количество магнитов
+MAGNET USES	ИСПОЛЬЗОВАНИЕ МАГНИТА
+MAGNET collects matching items. Hands full? Place or drop an item.	МАГНИТ собирает одинаковые предметы. Руки заняты? Поместите или опустите предмет.
+MATCHING RACK	ПОДХОДЯЩАЯ СТОЙКА
+MAX CAPACITY	МАКС. ЕМКОСТЬ
+MEDIUM	СРЕДНЯЯ
+MEDIUM / HIGH: 60 FPS target	СРЕДНИЙ/ВЫСОКИЙ: целевое значение 60 кадров в секунду.
+MOVE & LOOK	Двигайся и смотри
+MOVE SPEED	Скорость движения
+MOVE SPEED  1.00x	СКОРОСТЬ ДВИЖЕНИЯ 1,00x
+MUSIC	МУЗЫКА
+Magnet	Магнит
+Magnet collected	Магнит собран
+Maple Tabby	Полосатый Мейпл
+Maximum capacity reached — no charge	Достигнута максимальная емкость — бесплатно
+Medical Test Kit	Медицинский тест-набор
+Medicine Bottle	Бутылка с лекарством
+Medium	СРЕДНЯЯ
+Micro Scope	Микроскоп
+Micro Scope Big	Большой микроскоп
+Microscope	Микроскоп
+Miso Tabby	Полосатый Мисо
+Mochi Panda	Панда Моти
+NEXT	Далее
+NO CONNECTION	НЕТ СОЕДИНЕНИЯ
+NO MATCH	НЕТ ПОДХОДЯЩИХ
+NO THANKS	НЕТ, СПАСИБО
+Nice shot!	Хороший выстрел!
+Nice! This rack now holds that item type.	Хороший! На этой стойке теперь хранится этот тип предметов.
+No available item in reach	Нет доступного товара в пределах досягаемости
+No available matches	Нет подходящих игрушек
+No forced ads	Никакой принудительной рекламы
+No loose	Никаких предметов на полу
+No privacy form is required for this session.	Для этого сеанса не требуется форма конфиденциальности.
+No purchases to restore.	Нет покупок для восстановления.
+No room to drop	Нет места
+No video available or capacity is full.	Видео отсутствует или емкость заполнена.
+Not enough cash	НЕ ХВАТАЕТ ДЕНЕГ
+Not enough cash or capacity is full	Недостаточно денежных средств или емкость заполнена
+Nothing collected — no charge	Ничего не собрано — бесплатно
+Now sort every item to finish the lab.	Теперь отсортируйте каждый предмет, чтобы закончить лабораторию.
+OPEN STORE	ОТКРЫТЬ МАГАЗИН
+Off	Выкл.
+Offline — sorting is still available.	Оффлайн — сортировка по-прежнему доступна.
+On	Вкл.
+Opening store...	Открытие магазина...
+Oxygen Cylinder	Кислородный баллон
+PACK	ПАКЕТ
+PAUSE	ПАУЗА
+PAUSED	ПАУЗА
+PICK	ПОДОБРАТЬ
+PICK & DROP	ВЫБЕРИ И БРОСЬ
+PLACE	Положить
+PLAY AGAIN	ИГРАТЬ СНОВА
+PLAY AGAIN?	ИГРАТЬ СНОВА?
+PREVIOUS	ПРЕДЫДУЩИЙ
+PRIVACY CHOICES	ВЫБОР КОНФИДЕНЦИАЛЬНОСТИ
+PRIVACY POLICY	Политика конфиденциальности
+PURCHASE	Купить
+Painkiller	обезболивающее
+Peaches	Пичес
+Pick a toy first	Подберите игрушку
+Pick an item first	Сначала выберите предмет
+Pick an item, then assign an empty rack.	Выберите предмет, затем назначьте пустую стойку.
+Pick up an item first.	Сначала возьмите предмет.
+Pick up another item first.	Сначала возьмите другой предмет.
+Picked	Выбранный
+Pippin Penguin	Пингвин Пиппин
+Place here	Положить сюда
+Placed	Размещено
+Please try again.	Пожалуйста, попробуйте еще раз.
+Please wait or tap RETRY.	Пожалуйста, подождите или нажмите ПОВТОРИТЬ.
+Preparing video...	Готовлю видео...
+Prices are provided by your store.	Цены предоставлены вашим магазином.
+Privacy connection timed out. Retrying.	Тайм-аут конфиденциального соединения истек. Повторная попытка.
+Privacy service unavailable.	Служба конфиденциальности недоступна.
+Progress saved	Прогресс сохранен.
+Protein Bar	Протеиновый батончик
+Purchase awaiting approval.	Покупка ожидает одобрения.
+Purchase cancelled or unsuccessful.	Покупка отменена или не удалась.
+Purchase confirmation pending.	Ожидается подтверждение покупки.
+Purchase delivered.	Покупка доставлена.
+Purchase delivery pending.	Ожидается доставка покупки.
+Purchase pending. Your reward will be delivered after confirmation.	Ожидается покупка. Награда будет доставлена ​​после подтверждения.
+Purchase verification pending. Please retry later.	Ожидается подтверждение покупки. Пожалуйста, повторите попытку позже.
+Purchases restored. Ads removed.	Покупки восстановлены. Реклама удалена.
+Purple Antibiotic Box	Фиолетовая коробка с антибиотиком
+Purple Mask Box	Коробка с фиолетовой маской
+Purple Vitamin Bottle	Фиолетовая бутылочка с витаминами
+R search / M magnet / U upgrade	R поиск / M магнит / U обновление
+RACK	СТЕЛЛАЖ
+RATE LAB SORTING	СТАВКА ЛАБОРАТОРНОЙ СОРТИРОВКИ
+RATS	КРЫСЫ
+REMOVE ADS	Удалить рекламу
+REPLAY TUTORIAL	РУКОВОДСТВО ПО ПОВТОРУ
+RESET SETTINGS	СБРОС НАСТРОЕК
+RESTORE PURCHASES	Восстановить покупки
+RESUME	ПРОДОЛЖИТЬ
+RETRY	ПОВТОРИТЬ
+RETRY CONNECTION	ПОВТОРНОЕ СОЕДИНЕНИЕ
+RIGHT	ПРАВО
+Rack	Стеллаж
+Rack Guide	Указать стеллаж
+Rack complete!	Стойка целая!
+Rack full	Полная стойка
+Racks and run progress reset.	Стойки и сброс прогресса запуска.
+Racks organized: matching items moved together	Стеллажи организованы: одинаковые предметы перемещаются вместе.
+Radio	Радио
+Received	Получено
+Recommended:	Рекомендуется:
+Reconnect, then tap RETRY.	Повторно подключитесь, затем нажмите «ПОВТОРИТЬ».
+Recovered	Восстановлено
+Red First Aid Box	Красная аптечка первой помощи
+Red Medicine Bottle	Красная бутылочка с лекарством
+Red Protein Bar	Красный протеиновый батончик
+Red Thermal Blanket	Красное термоодеяло
+Remaining	Осталось
+Remaining includes floor items and items in your hand.	Остальное включает в себя предметы на полу и предметы в вашей руке.
+Remove Ads disables automatic ads. Reward videos remain optional.	Удалить рекламу отключает автоматическую рекламу. Видео-награды остаются необязательными.
+Restore cancelled or unsuccessful. Please try again.	Восстановление отменено или не выполнено. Пожалуйста, попробуйте еще раз.
+Restore failed. Please try later.	Восстановление не удалось. Пожалуйста, попробуйте позже.
+Restore requested.	Запрошено восстановление.
+Restore unavailable.	Восстановление недоступно.
+Restore verification pending.	Ожидается подтверждение восстановления.
+Restoring purchases...	Восстановление покупок...
+Retry	Повторить
+Reward added!	Награда добавлена!
+Reward saving. Please wait.	Экономия вознаграждения. Пожалуйста, подождите.
+Rosie Bunny	Крольчонок Рози
+SAME FLOOR	ТОТ ЖЕ ЭТАЖ
+SAVE	Сохранить
+SEARCH	ПОИСК
+SEARCH +	ПОИСК +
+SEARCH COUNT	Количество поисков
+SEARCH USES	ПОИСК ИСПОЛЬЗОВАНИЯ
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	ПОИСК находит такие же игрушки. Руки пусты? Наведи прицел на полку с игрушками.
+SEARCH outlines matching loose items for at least 30 seconds.	ПОИСК отображает совпадения с незакрепленными предметами в течение как минимум 30 секунд.
+SELECT AN ITEM	ВЫБЕРИТЕ ПУНКТ
+SELECT ITEM	ВЫБРАТЬ ПУНКТ
+SELECTED	ВЫБРАНО
+SETTINGS	НАСТРОЙКИ
+SHORT GOAL	БОНУСНАЯ ЦЕЛЬ
+SHORT GOALS COMPLETE	КОРОТКИЕ ЦЕЛИ ЗАВЕРШЕНЫ
+SKIP	ПРОПУСТИТЬ
+SLOT	ЯЧЕЙКА
+SLOT LEFT	СВОБОДНАЯ ЯЧЕЙКА
+SLOTS LEFT	СВОБОДНЫЕ ЯЧЕЙКИ
+SORT YOUR RACKS	СОРТИРУЙТЕ ВАШИ СТЕЛЛАЖИ
+SORTED	РАЗЛОЖЕНО
+SOUND	Звук
+SOUND: OFF	ЗВУК: ВЫКЛ.
+SOUND: ON	ЗВУК: ВКЛ.
+START NEW RUN	НАЧАТЬ НОВЫЙ ЗАПУСК
+STEP	ШАГ
+STORE	МАГАЗИН
+STORE & PRIVACY	МАГАЗИН И КОНФИДЕНЦИАЛЬНОСТЬ
+Saffron Cub	Тигрёнок Шафран
+Save delayed — retrying. Keep the game open.	Сохранение отложено — повторная попытка. Держите игру открытой.
+Saving purchase. Delivery will retry.	Сохранение покупки. Доставка будет повторена.
+Scarlet Ruby	Алый Руби
+Search	Поиск
+Search already active — no charge	Поиск уже активен — бесплатно
+Search:	Поиск:
+Seconds	Секунды
+Select a carried item first	Сначала выберите переносимый предмет
+Select a carried item to guide SEARCH and MAGNET.	Выберите переносимый предмет, чтобы использовать ПОИСК и МАГНИТ.
+Select an item	Выберите элемент
+Select item	Выберите элемент
+Selected	Выбрано
+Set down	Установить
+Share your experience on the store.	Поделитесь своими впечатлениями о магазине.
+Sky Truffle	Голубой Трафл
+Slot	ЯЧЕЙКА
+Slot tokens	Игровые жетоны
+Slots	Ячейки
+Sort new items	Сортировать новые предметы
+Sort new items to earn a reward	Расставляйте новые предметы, чтобы получить награду
+Sorted	РАЗЛОЖЕНО
+Sorting goal complete!	Цель сортировки достигнута!
+Spool Bandage	Рулон бинта
+Sprinkle Taffy	Сахарный Таффи
+Start a fresh sorting run?	Начать новую сортировку?
+Store	Магазин
+Store unavailable or already owned.	Магазин недоступен или уже принадлежит.
+Store unavailable.	Магазин недоступен.
+Store unavailable. Please try later.	Магазин недоступен. Пожалуйста, попробуйте позже.
+Sunny Star	Звёздочка Санни
+Surgical Gloves Box	Коробка для хирургических перчаток
+TASK	ЗАДАЧА
+THROW	БРОСАТЬ
+TO FIND	НАЙТИ
+TOOLS & REWARDS	ИНСТРУМЕНТЫ И НАГРАДЫ
+TOSS into	БРОСАТЬ в
+TOSS!	Бросать!
+TURN AROUND	ПОВЕРНУТЬСЯ
+TURN LEFT	ПОВЕРНУТЬ НАЛЕВО
+TURN RIGHT	ПОВЕРНУТЬ НАПРАВО
+Tab cycle held item	Элемент, удерживаемый в цикле табуляции
+Tall Vitamin Tube	Высокий витаминный тюбик
+Tap DROP to throw one item gently forward.	Нажмите «ПРОСНИТЬ», чтобы осторожно бросить один предмет вперед.
+Tap PICK to grab the item you are aiming at.	Нажмите «ВЫБРАТЬ», чтобы взять предмет, к которому вы стремитесь.
+Tap PICK to grab this item.	Нажмите «Выбрать», чтобы взять этот предмет.
+Tap PLACE. The first item on a rack decides what that rack holds.	Нажмите МЕСТО. Первый предмет на стойке решает, что будет на этой стойке.
+Teal Mask Box	Коробка с бирюзовой маской
+Teal Ruby	Бирюзовый Руби
+Test Tube	Пробирка
+Thanks for playing!	Спасибо за игру!
+Thermal Blanket	Тепловое одеяло
+Thermometer	Термометр
+This rack holds	Эта стойка вмещает
+Tom Cat	Кот Том
+Too big for this rack	Слишком большой для этой стойки
+Tutorial complete!	Учебник завершен!
+UPPER FLOOR	ВЕРХНИЙ ЭТАЖ
+USE 1	ИСПОЛЬЗОВАНИЕ 1
+USE CASH	ЗА ДЕНЬГИ
+USE FOR	ИСПОЛЬЗОВАТЬ ДЛЯ
+Ube Octopus	Осьминог Убэ
+Unable to load the lab.	Не удалось загрузить лабораторию.
+Unavailable	НЕДОСТУПНО
+Unicorn Kitten	Котёнок-единорог
+Use + beside Collected Items to add carry slots.	Используйте + рядом с «Собранные предметы», чтобы добавить слоты для переноски.
+Use cash for search, magnet and extra carry slots.	Используйте наличные для поиска, магнита и дополнительных слотов для переноски.
+Use the joystick to walk around the lab.	Используйте джойстик, чтобы ходить по лаборатории.
+Use the left joystick to move. Drag the right side to look around.	Для перемещения используйте левый джойстик. Перетащите правую сторону, чтобы осмотреться.
+Uses owned:	Использует в собственности:
+Video and store offers are currently unavailable.	Видео и предложения магазина на данный момент недоступны.
+Video cancelled. No reward used.	Видео отменено. Награда не используется.
+Video closed. Reward requires completion.	Видео закрыто. Награда требует завершения.
+Video could not play. No reward used.	Видео не удалось воспроизвести. Награда не используется.
+Video unavailable.	Видео недоступно.
+Violet Ruby	Фиолетовый Руби
+Vitamin Bottle	Витаминная бутылка
+WASD move / drag right to look	WASD переместите / перетащите вправо, чтобы посмотреть
+WATCH AD	СМОТРЕТЬ РЕКЛАМУ
+WATCH AD +50 CASH	ПОСМОТРЕТЬ ОБЪЯВЛЕНИЕ +50 НАЛИЧНЫМИ
+WELCOME BACK!	ДОБРО ПОЖАЛОВАТЬ НАЗАД!
+WELCOME TO LAB SORTING	ДОБРО ПОЖАЛОВАТЬ В ЛАБОРАТОРИЮ СОРТИРОВКИ
+Wait for pickup to finish — no charge	Дождитесь завершения получения — бесплатно
+Wakie Takie	Рация
+Walk to the marked rack	Подойдите к отмеченной стойке.
+Walkie Talkie	Рация
+Watching reward video...	Смотрим видео с наградами...
+Water Purification	Очистка воды
+Well done!	Отличная работа!
+White Bandage Roll	Белый бинт
+White Gloves Box	Коробка для белых перчаток
+White Water Tablets	Таблетки для белой воды
+Wide Radio	Широкое радио
+Wrong item	Неправильный товар
+Wrong rack	Другой стеллаж
+Yellow Medicine Bottle	Желтая бутылочка с лекарством
+Yellow Painkiller Box	Желтая коробка с обезболивающим
+Yellow Protein Bar	Желтый протеиновый батончик
+You've sorted every item in this lab!	Вы отсортировали каждый предмет в этой лаборатории!
+Your completed lab is unchanged.	Ваша завершенная лаборатория не изменится.
+Your feedback helps us improve Lab Sorting.	Ваш отзыв помогает нам улучшить Lab Sorting.
+Your item will drop forward when there is room.	Ваш предмет упадет вперед, когда останется место.
+Your progress is saved. Reconnect to continue.	Ваш прогресс сохраняется. Подключитесь повторно, чтобы продолжить.
+available — no charge	в наличии — бесплатно
+cash	Наличные
+categories organized	категории организованы
+completion history stay saved.	история завершения остается сохраненной.
+default	по умолчанию
+drag with mouse or touchpad	перетащите мышью или тачпадом
+empty rack	пустая стойка
+fast	быстро
+found	нашел
+held	в руках
+items	предметы
+left to sort	осталось отсортировать
+loose	на полу
+lost item	потерянный предмет
+lost item(s) to the safe area	потерянный предмет(ы) в безопасную зону
+lost items	потерянные вещи
+low cash	низкие наличные
+m), then aim the + anywhere on it.	м), затем направьте + в любое место на нем.
+milestones unlocked	вехи разблокированы
+new items to next reward	новые предметы к следующей награде
+of	из
+rack	СТЕЛЛАЖ
+racks completed	стойки завершены
+remaining	Осталось
+remaining — no charge	остаток — бесплатно
+slots	Ячейки
+slow	медленный
+sorted	РАЗЛОЖЕНО
+to the safe area	в безопасную зону
+uses	использует
+video	видео
+Online	В сети
+Offline	Нет подключения
+Local network	Локальная сеть
+Reduced motion	Уменьшить анимацию
+First 10 toys	Первые 10 игрушек
+Privacy options	ВЫБОР КОНФИДЕНЦИАЛЬНОСТИ
+Ad privacy	ВАРИАНТЫ КОНФИДЕНЦИАЛЬНОСТИ РЕКЛАМЫ
+Diagnostics	Отчеты о сбоях
+Watch video	СМОТРЕТЬ РЕКЛАМУ
+Place a toy	Положи игрушку
+Rack limit reached	Лимит полок исчерпан
+Fill its rack first	Заполни её полку
+Use a matching rack	Выбери нужную полку
+Aim at a stocked rack	Наведи прицел на полку с игрушками

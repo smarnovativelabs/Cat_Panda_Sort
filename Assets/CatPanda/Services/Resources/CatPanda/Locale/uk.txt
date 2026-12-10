@@ -1,0 +1,482 @@
+ACTION SIZE	РОЗМІР ДІЇ
+ACTION SIZE  100%	РОЗМІР ДІЇ 100%
+AD PRIVACY OPTIONS	ПАРАМЕТРИ КОНФІДЕНЦІЙНОСТІ РЕКЛАМИ
+ADS REMOVED	ОГОЛОШЕННЯ ВИДАЛЕНО
+AHEAD	ПОПЕРЕДІ
+ALL	УСІ
+ALL FOUND	ВСІ ЗНАЙДЕНО
+ALL FOUND:	ВСІ ЗНАЙДЕНО:
+ALL ITEMS	УСІ ПРЕДМЕТИ
+ALL MILESTONES COMPLETE	УСІ ВІХИ ЗАВЕРШЕНО
+ALMOST DONE!	МАЙЖЕ ГОТОВО!
+APPLY	ЗАСТОСУВАТИ
+AUTO	АВТО
+Active:	активний:
+Ad Offer	Винагорода за рекламу
+Ad privacy options open on mobile devices.	Параметри конфіденційності реклами відкриваються на мобільних пристроях.
+Add one permanent carry slot.	Додайте один постійний слот для носіння.
+Added 1	Додано 1
+Added to your supplies	Додано до ваших запасів
+Ads removed. Optional reward videos remain available.	Оголошення видалено. Додаткові відео нагороди залишаються доступними.
+Aim at a rack	Цілься в стійку
+Analytics	Аналітика
+Analytics: OFF	Аналітика: ВИМК
+Analytics: ON	Аналітика: УВІМКНЕНО
+Antibiotic	Антибіотик
+Attribution	Атрибуція
+Attribution: OFF	Атрибуція: ВИМК
+Attribution: ON	Атрибуція: УВІМК
+Auto	АВТО
+Auto chooses a starting quality for your device.	Автоматично вибирає початкову якість для вашого пристрою.
+BACK	НАЗАД
+BEST VALUE	НАЙКРАЩА ЦІННІСТЬ
+BIG CASH	ВЕЛИКА ГОТІВКА
+BIG PACK	Великий набір
+BUY 1	КУПИТИ 1
+Bandage Rolls	Бинтові рулони
+Batteries Small	Батареї Маленькі
+Batteries large	Батареї великі
+Berry Bun	Булочка Беррі
+Black Oxygen Cylinder	Чорний кисневий балон
+Blood Bag	Пакет крові
+Blood Sample Tube	Пробірка для зразків крові
+Blue Antibiotic Box	Блакитна коробка з антибіотиками
+Blue Gloves Box	Блакитна коробка для рукавичок
+Blue Medicine Bottle	Блакитна пляшка ліків
+Blue Starberry	Синій Старберрі
+Blue Water Tablets	Таблетки блакитної води
+Blueberry Dino	Чорничний Діно
+Bring matching loose items into your hands.	Візьміть у руки відповідні вільні речі.
+Bubbles Fish	Рибка Баблз
+CAPACITY	МІСТКІСТЬ
+CAPACITY MAX	ЄМНІСТЬ МАКС
+CARRY CAPACITY	Місткість інвентарю
+CARRY SLOTS	CARRY СЛОТИ
+CASH	Гроші
+CHOOSE LANGUAGE	ВИБРАТИ МОВУ
+COLLECTED	ЗІБРАНО
+CONTINUE	Продовжити
+CONTINUE EXPLORING	ПРОДОВЖУЙТЕ ДОСЛІДЖЕННЯ
+Camo Thermal Blanket	Термоковдра Camo
+Capacity	МІСТКІСТЬ
+Capacity upgraded to	Ємність підвищено до
+Caramel Truffle	Карамельний Трафл
+Cash	Гроші
+Cash Offer	Купівля за гроші
+Cash balance	Залишок готівки
+Cash, tools, capacity upgrades and	Грошові кошти, інструменти, підвищення потужності та
+Category complete!	Категорія завершена!
+Changes save automatically. Close this panel to try your look speed.	Зміни зберігаються автоматично. Закрийте цю панель, щоб спробувати швидкість перегляду.
+Checking connection...	Перевірка підключення...
+Checking connection…	Перевірка з’єднання…
+Checking internet connection...	Перевірка підключення до Інтернету...
+Choose your language	Виберіть свою мову
+Cleo Kitten	Кошеня Клео
+Collected Items	Зібрані предмети
+Collected Items 0 / 10	Зібрані предмети 0 / 10
+Compact Radio	Компактне радіо
+Complete any item type	Виконайте будь-який тип предмета
+Completion milestone secured!	Віха завершення забезпечена!
+Connecting to store...	Підключення до магазину...
+Contacting store...	Зв'язок із магазином...
+Could not restore pending purchases.	Не вдалося відновити незавершені покупки.
+Could not save the new run.	Не вдалося зберегти новий запуск.
+Crash reports	Звіти про збої
+Crash reports: OFF	Звіти про збої: ВИМК
+Crash reports: ON	Звіти про збої: УВІМКНЕНО
+Cream Ration Pack	Упаковка Cream Ration
+DONE	Готово
+DROP	КИНУТИ
+Disinfectant Spray	Дезінфікуючий спрей
+Displaying Ad In:	Показ реклами в:
+Drag on the right side of the screen to look around.	Перетягніть праву частину екрана, щоб озирнутися навколо.
+Drop	КИНУТИ
+Dropped	Випав
+EMPTY / NEW ITEM	ПОРОЖНИЙ / НОВИЙ ПОЗИЦІЯ
+EMPTY RACK	ПОРОЖНЯ СТІЯЖКА
+Each rack holds one item type.	Кожна стійка вміщує один тип речей.
+Emergency Tool kit Blue	Набір аварійних інструментів Синій
+Emergency Tool kit Green	Набір аварійних інструментів Зелений
+Empty hands	Руки вільні
+Empty rack — assign selected item	Порожній стелаж — призначити вибраний товар
+FIND STAIRS DOWN	ЗНАЙДИ СХОДИ ВНИЗ
+FIND STAIRS UP	ЗНАЙДИ СХОДИ ВГОРУ
+FOLLOW THE GLOW	СЛІДУЙТЕ ЗА СЯЄМ
+FULL	ЗАПОВНЕНО
+Face Mask Box	Коробка маски для обличчя
+Find an empty rack on this floor, or one holding the same item.	Знайдіть на цьому поверсі порожню полицю або полицю з тим самим предметом.
+First	перше
+First Aid Box	Скринька першої допомоги
+First category complete	Перша категорія повна
+Flashlight	Ліхтарик
+Floor complete	Поверх готовий
+Focus:	Фокус:
+Focus: finish a rack	Фокус: закінчити стійку
+Food Rations	Харчові пайки
+GOAL COMPLETE	МЕТА ВИКОНАНА
+GOT IT	ЗРАЗУМАЮ
+GRAPHICS	ГРАФІКА
+GRAPHICS QUALITY	ЯКІСТЬ ГРАФІКИ
+Gas Mask	Протигаз
+Get a slot with cash, a rewarded ad or the store	Отримайте слот за готівку, рекламу з винагородою або магазин
+Get magnet uses with cash, a rewarded ad or the store	Отримуйте використання магніту готівкою, рекламою або магазином
+Get search uses with cash, a rewarded ad or the store	Отримайте пошук за допомогою готівки, реклами з винагородою або магазину
+Green First Aid Box	Зелена аптечка
+Green Oxygen Cylinder	Зелений кисневий балон
+Green Painkiller Box	Зелена коробка від знеболюючого
+Green Ration Pack	Зелений сухпайок
+Green Starberry	Зелений Старберрі
+HANDS EMPTY	ПОРОЖНІ РУКИ
+HAPTICS	ВІБРАЦІЯ
+HAPTICS: OFF	HAPTICS: ВИМК
+HAPTICS: ON	HAPTICS: УВІМКНЕНО
+HERE	ТУТ
+HIGH	ВИСОКА
+HOLDING	У РУКАХ
+HOW TO PLAY	ЯК ГРАТИ
+Hand Sanitizer Bottles	Пляшки для дезінфекції рук
+Hands	Інвентар
+Hands full — magnet not charged	Інвентар заповнений — магніти не використовувалися
+Hands full — place or throw an item	Руки зайняті — розмістіть або киньте предмет
+Hands full! Place or drop an item.	повні руки! Розмістіть або опустіть предмет.
+Hands start with 10 slots. DROP drops one selected item per tap.	Роздачі починаються з 10 слотів. КИНУТИ скидає один вибраний елемент за дотик.
+Hide Guide	Сховати вказівник
+High	ВИСОКА
+Highlight the selected item type anywhere in the lab.	Виділіть вибраний тип елемента будь-де в лабораторії.
+ITEM PROGRESS	ПРОГРЕС ПРЕДМЕТА
+ITEMS	ПРЕДМЕТИ
+ITEMS SORTED	ПРЕДМЕТИ ВІДСОРТОВАНО
+IV Bag	Пакет для інфузій
+Increase your permanent carry capacity.	Збільште свою постійну вантажопідйомність.
+Internet is required to play.	Для гри потрібен Інтернет.
+Items return to the floor.	Предмети повертаються на підлогу.
+JOYSTICK SIZE	РОЗМІР ДЖОЙСТИКА
+JOYSTICK SIZE  100%	РОЗМІР ДЖОЙСТИКА 100%
+KEEP EXPLORING	ПРОДОВЖУЙТЕ ДОСЛІДЖУВАТИ
+LAB COMPLETE!	ЛАБОРАТОРІЯ ЗАВЕРШЕНА!
+LAB ORGANIZED!	ЛАБОРАТОРІЯ ОРГАНІЗОВАНА!
+LAB SORTING	СОРТУВАННЯ В ЛАБОРАТОРІЇ
+LANGUAGE	Мова
+LAST	ОСТАННІЙ
+LEFT	ВЛІВО
+LET'S SORT	ДАВАЙТЕ СОРТУВАТИ
+LOOK SENSITIVITY	ЧУТЛИВІСТЬ КАМЕРИ
+LOW	НИЗЬКА
+LOW: 30 FPS target, no realtime shadows	НИЗЬКИЙ: Цільова швидкість 30 FPS, без тіней у реальному часі
+LOWER FLOOR	НИЖНИЙ ПОВЕРХ
+Lab 50% sorted	Лабораторія 50% впорядковано
+Lab fully sorted	Лабораторія повністю відсортована
+Language	Мова
+Left to sort:	Залишилося сортувати:
+Lilac Truffle	Бузковий Трафл
+Lime Pip	Лаймовий Піп
+Loading lab…	Завантаження лабораторії…
+Look sensitivity	ЧУТЛИВІСТЬ КАМЕРИ
+Looking at a nearby item...	Дивлячись на предмет поруч...
+Low	НИЗЬКА
+MAGNET	МАГНІТ
+MAGNET +	МАГНІТ +
+MAGNET COUNT	Кількість магнітів
+MAGNET USES	ВИКОРИСТАННЯ МАГНІТУ
+MAGNET collects matching items. Hands full? Place or drop an item.	МАГНІТ збирає однакові предмети. Руки повні? Розмістіть або опустіть предмет.
+MATCHING RACK	ВІДПОВІДНА СТІЯЖКА
+MAX CAPACITY	МАКСИМАЛЬНА ЄМНІСТЬ
+MEDIUM	СЕРЕДНЯ
+MEDIUM / HIGH: 60 FPS target	СЕРЕДНИЙ / ВИСОКИЙ: цільова швидкість 60 кадрів/с
+MOVE & LOOK	РУХАЙТЕСЯ І ДИВІТЬСЯ
+MOVE SPEED	Швидкість руху
+MOVE SPEED  1.00x	ШВИДКІСТЬ РУХУ 1,00x
+MUSIC	МУЗИКА
+Magnet	Магніт
+Magnet collected	Магніт зібраний
+Maple Tabby	Смугастий Мейпл
+Maximum capacity reached — no charge	Досягнуто максимальної ємності — безкоштовно
+Medical Test Kit	Набір для медичних тестів
+Medicine Bottle	Пляшка для ліків
+Medium	СЕРЕДНЯ
+Micro Scope	Мікроскоп
+Micro Scope Big	Великий мікроскоп
+Microscope	Мікроскоп
+Miso Tabby	Смугастий Місо
+Mochi Panda	Панда Мочі
+NEXT	Далі
+NO CONNECTION	НЕМАЄ ЗВ'ЯЗКУ
+NO MATCH	НЕМАЄ ВІДПОВІДНИХ
+NO THANKS	Ні, дякую
+Nice shot!	Гарний постріл!
+Nice! This rack now holds that item type.	приємно! Ця стійка тепер містить цей тип предметів.
+No available item in reach	Немає доступних предметів у зоні досяжності
+No available matches	Немає схожих іграшок
+No forced ads	Без нав’язаної реклами
+No loose	Ніяких предметів на підлозі
+No privacy form is required for this session.	Для цього сеансу не потрібна форма конфіденційності.
+No purchases to restore.	Немає покупок для відновлення.
+No room to drop	Бракує місця
+No video available or capacity is full.	Відео недоступне або ємність заповнена.
+Not enough cash	Недостатньо грошей
+Not enough cash or capacity is full	Недостатньо готівки або ємність заповнена
+Nothing collected — no charge	Нічого не зібрано — без плати
+Now sort every item to finish the lab.	Тепер відсортуйте кожен предмет, щоб закінчити лабораторію.
+OPEN STORE	ВІДКРИТИЙ МАГАЗИН
+Off	Вимк.
+Offline — sorting is still available.	Офлайн — сортування все ще доступне.
+On	Увімк.
+Opening store...	Відкриття магазину...
+Oxygen Cylinder	Кисневий балон
+PACK	ПАК
+PAUSE	ПАУЗА
+PAUSED	ПАУЗА
+PICK	ПІДНЯТИ
+PICK & DROP	ВИБЕРІТЬ І ВІДКРАЙТЕ
+PLACE	Поставити
+PLAY AGAIN	ГРАТИ ЗНОВУ
+PLAY AGAIN?	ГРАТИ ЗНОВУ?
+PREVIOUS	ПОПЕРЕДНІЙ
+PRIVACY CHOICES	ВИБІР КОНФІДЕНЦІЙНОСТІ
+PRIVACY POLICY	Політика конфіденційності
+PURCHASE	Придбати
+Painkiller	Знеболююче
+Peaches	Пічез
+Pick a toy first	Підберіть іграшку
+Pick an item first	Спочатку виберіть предмет
+Pick an item, then assign an empty rack.	Виберіть предмет, а потім призначте порожню полицю.
+Pick up an item first.	Спочатку візьміть предмет.
+Pick up another item first.	Спочатку візьміть інший предмет.
+Picked	Вибрано
+Pippin Penguin	Пінгвін Піппін
+Place here	Покласти сюди
+Placed	Розміщено
+Please try again.	Спробуйте ще раз.
+Please wait or tap RETRY.	Зачекайте або торкніться СПРОБУВАТИ.
+Preparing video...	Підготовка відео...
+Prices are provided by your store.	Ціни надає ваш магазин.
+Privacy connection timed out. Retrying.	Час очікування конфіденційного з’єднання минув. Повторна спроба.
+Privacy service unavailable.	Служба конфіденційності недоступна.
+Progress saved	Прогрес збережено
+Protein Bar	Протеїновий батончик
+Purchase awaiting approval.	Покупка очікує на підтвердження.
+Purchase cancelled or unsuccessful.	Покупку скасовано або не вдалось.
+Purchase confirmation pending.	Очікується підтвердження покупки.
+Purchase delivered.	Покупку доставлено.
+Purchase delivery pending.	Очікується доставка покупки.
+Purchase pending. Your reward will be delivered after confirmation.	Очікується покупка. Ваша винагорода буде доставлена ​​після підтвердження.
+Purchase verification pending. Please retry later.	Очікується перевірка покупки. Повторіть спробу пізніше.
+Purchases restored. Ads removed.	Покупки відновлені. Оголошення видалено.
+Purple Antibiotic Box	Фіолетова коробка з антибіотиками
+Purple Mask Box	Коробка з фіолетовою маскою
+Purple Vitamin Bottle	Фіолетова вітамінна пляшка
+R search / M magnet / U upgrade	R пошук / M магніт / U оновлення
+RACK	СТЕЛАЖ
+RATE LAB SORTING	СТАР ЛАБОРАТОРНОГО СОРТУВАННЯ
+RATS	ЩУРІ
+REMOVE ADS	Прибрати рекламу
+REPLAY TUTORIAL	ПОВТОРИ ПІДРУЧНИК
+RESET SETTINGS	СКИНУТИ НАЛАШТУВАННЯ
+RESTORE PURCHASES	Відновити покупки
+RESUME	ПРОДОВЖИТИ
+RETRY	ПОВТОРИТИ
+RETRY CONNECTION	ПОВТОРИТИ З’ЄДНАННЯ
+RIGHT	ПРАВИЛЬНО
+Rack	Стелаж
+Rack Guide	Вказати стелаж
+Rack complete!	Стелаж готовий!
+Rack full	Стелаж повний
+Racks and run progress reset.	Скидання стійки та прогресу виконання.
+Racks organized: matching items moved together	Стійки організовані: відповідні елементи переміщуються разом
+Radio	Радіоприймач
+Received	Отримано
+Recommended:	Рекомендовано:
+Reconnect, then tap RETRY.	Повторно підключіться, а потім торкніться ПОВТОРИТИ.
+Recovered	Одужав
+Red First Aid Box	Червона аптечка
+Red Medicine Bottle	Червона пляшка ліків
+Red Protein Bar	Червоний протеїновий батончик
+Red Thermal Blanket	Червона термоковдра
+Remaining	Залишилося
+Remaining includes floor items and items in your hand.	Решта включає предмети підлоги та предмети у ваших руках.
+Remove Ads disables automatic ads. Reward videos remain optional.	Видалити оголошення вимикає автоматичні оголошення. Відео з винагородою залишаються необов’язковими.
+Restore cancelled or unsuccessful. Please try again.	Відновлення скасовано або не вдалося. Спробуйте ще раз.
+Restore failed. Please try later.	Не вдалося відновити. Спробуйте пізніше.
+Restore requested.	Запит на відновлення.
+Restore unavailable.	Відновлення недоступне.
+Restore verification pending.	Очікується перевірка відновлення.
+Restoring purchases...	Відновлення покупок...
+Retry	Повторити
+Reward added!	Винагороду додано!
+Reward saving. Please wait.	Економія винагороди. Будь ласка, зачекайте.
+Rosie Bunny	Кролик Розі
+SAME FLOOR	ЖЕ ПОВЕРХ
+SAVE	Зберегти
+SEARCH	ПОШУК
+SEARCH +	ПОШУК +
+SEARCH COUNT	Кількість пошуків
+SEARCH USES	ПОШУК ВИКОРИСТАННЯ
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	ПОШУК знаходить такі самі іграшки. Руки порожні? Наведи приціл на полицю з іграшками.
+SEARCH outlines matching loose items for at least 30 seconds.	ПОШУК обрисовує відповідні предмети щонайменше 30 секунд.
+SELECT AN ITEM	ВИБЕРІТЬ ПРЕДМЕТ
+SELECT ITEM	ВИБЕРІТЬ ПУНКТ
+SELECTED	ВИБРАНО
+SETTINGS	НАЛАШТУВАННЯ
+SHORT GOAL	БОНУС ГОЛ
+SHORT GOALS COMPLETE	КОРОТКІ ЦІЛІ ВИКОНАНО
+SKIP	ПРОПУСТИТИ
+SLOT	КОМІРКА
+SLOT LEFT	ВІЛЬНА КОМІРКА
+SLOTS LEFT	ВІЛЬНІ КОМІРКИ
+SORT YOUR RACKS	СОРТУЙТЕ ВАШІ СТЕЛАЖИ
+SORTED	РОЗКЛАДЕНО
+SOUND	Звук
+SOUND: OFF	ЗВУК: ВИМК
+SOUND: ON	ЗВУК: УВІМК
+START NEW RUN	ПОЧАТИ НОВИЙ ПРОБІГ
+STEP	КРОК
+STORE	МАГАЗИН
+STORE & PRIVACY	МАГАЗИН І КОНФІДЕНЦІЙНІСТЬ
+Saffron Cub	Тигреня Шафран
+Save delayed — retrying. Keep the game open.	Збереження відкладено — повторна спроба. Тримайте гру відкритою.
+Saving purchase. Delivery will retry.	Збереження покупки. Доставка буде повторена.
+Scarlet Ruby	Багряний Рубі
+Search	Пошук
+Search already active — no charge	Пошук уже активний — безкоштовно
+Search:	пошук:
+Seconds	секунд
+Select a carried item first	Спершу виберіть товар, який носите
+Select a carried item to guide SEARCH and MAGNET.	Виберіть предмет, який носите, щоб керувати ПОШУКОМ і МАГНІТОМ.
+Select an item	Виберіть елемент
+Select item	Виберіть елемент
+Selected	Вибране
+Set down	Встановіть
+Share your experience on the store.	Поділіться своїм досвідом роботи в магазині.
+Sky Truffle	Блакитний Трафл
+Slot	КОМІРКА
+Slot tokens	Слот жетони
+Slots	Комірки
+Sort new items	Сортувати нові елементи
+Sort new items to earn a reward	Розставляйте нові предмети, щоб отримати нагороду
+Sorted	РОЗКЛАДЕНО
+Sorting goal complete!	Сортування мети завершено!
+Spool Bandage	Рулон бинта
+Sprinkle Taffy	Цукровий Таффі
+Start a fresh sorting run?	Почати нове сортування?
+Store	Крамниця
+Store unavailable or already owned.	Магазин недоступний або вже є у власності.
+Store unavailable.	Магазин недоступний.
+Store unavailable. Please try later.	Магазин недоступний. Спробуйте пізніше.
+Sunny Star	Зірочка Санні
+Surgical Gloves Box	Ящик для хірургічних рукавичок
+TASK	ЗАВДАННЯ
+THROW	КИДАТИ
+TO FIND	ЗНАЙТИ
+TOOLS & REWARDS	ІНСТРУМЕНТИ ТА НАГОРОДИ
+TOSS into	КИНУТИ в
+TOSS!	КИНУТИ!
+TURN AROUND	ПОВЕРНІТЬСЯ
+TURN LEFT	ПОВЕРНІТЬ НАЛІВО
+TURN RIGHT	ПОВЕРНІТЬ НАПРАВО
+Tab cycle held item	Елемент утримуваного циклу табуляції
+Tall Vitamin Tube	Висока вітамінна трубка
+Tap DROP to throw one item gently forward.	Натисніть КИНУТИ, щоб м’яко кинути один предмет вперед.
+Tap PICK to grab the item you are aiming at.	Натисніть ВИБРАТИ, щоб захопити предмет, на який ви націлилися.
+Tap PICK to grab this item.	Натисніть ВИБРАТИ, щоб отримати цей предмет.
+Tap PLACE. The first item on a rack decides what that rack holds.	Натисніть МІСЦЕ. Перший предмет на стійці вирішує, що ця стійка містить.
+Teal Mask Box	Бірюзова маска
+Teal Ruby	Бірюзовий Рубі
+Test Tube	Пробірка
+Thanks for playing!	Дякуємо за гру!
+Thermal Blanket	Термоковдра
+Thermometer	Термометр
+This rack holds	Ця стійка витримує
+Tom Cat	Кіт Том
+Too big for this rack	Завеликий для цієї стійки
+Tutorial complete!	Підручник завершено!
+UPPER FLOOR	ВЕРХНІЙ ПОВЕРХ
+USE 1	ВИКОРИСТАННЯ 1
+USE CASH	ЗА ГРОШІ
+USE FOR	ВИКОРИСТАННЯ ДЛЯ
+Ube Octopus	Восьминіг Убе
+Unable to load the lab.	Не вдалося завантажити лабораторію.
+Unavailable	НЕДОСТУПНО
+Unicorn Kitten	Кошеня-єдиноріг
+Use + beside Collected Items to add carry slots.	Використовуйте + поруч зі Зібраними предметами, щоб додати слоти для транспортування.
+Use cash for search, magnet and extra carry slots.	Використовуйте готівку для пошуку, магніт і додаткові слоти для носіння.
+Use the joystick to walk around the lab.	Використовуйте джойстик, щоб ходити по лабораторії.
+Use the left joystick to move. Drag the right side to look around.	Для переміщення використовуйте лівий джойстик. Перетягніть праву сторону, щоб озирнутися.
+Uses owned:	Користується власністю:
+Video and store offers are currently unavailable.	Відео та пропозиції магазину наразі недоступні.
+Video cancelled. No reward used.	Відео скасовано. Нагорода не використовується.
+Video closed. Reward requires completion.	Відео закрито. Нагорода вимагає завершення.
+Video could not play. No reward used.	Не вдалося відтворити відео. Нагорода не використовується.
+Video unavailable.	Відео недоступне.
+Violet Ruby	Фіолетовий Рубі
+Vitamin Bottle	Пляшка вітамінів
+WASD move / drag right to look	WASD перемістіть / перетягніть праворуч, щоб подивитися
+WATCH AD	ДИВИТИСЯ РЕКЛАМУ
+WATCH AD +50 CASH	ПЕРЕГЛЯНУТИ РЕКЛАМУ +50 КЕШ
+WELCOME BACK!	ЛАСКАВО ПРОСИМО З ПОВЕРНЕННЯМ!
+WELCOME TO LAB SORTING	ЛАСКАВО ПРОСИМО В ЛАБОРАТОРІЮ СОРТУВАННЯ
+Wait for pickup to finish — no charge	Дочекайтеся завершення самовивозу — безкоштовно
+Wakie Takie	Рація
+Walk to the marked rack	Пройдіть до позначеної стійки
+Walkie Talkie	Рація
+Watching reward video...	Перегляд відео про винагороду...
+Water Purification	Очищення води
+Well done!	молодець!
+White Bandage Roll	Рулон білого бинта
+White Gloves Box	Біла коробка для рукавичок
+White Water Tablets	Таблетки білої води
+Wide Radio	Широке радіо
+Wrong item	Неправильний товар
+Wrong rack	Інший стелаж
+Yellow Medicine Bottle	Жовта пляшка ліків
+Yellow Painkiller Box	Жовта коробка від знеболюючого
+Yellow Protein Bar	Жовтий протеїновий батончик
+You've sorted every item in this lab!	Ви відсортували всі предмети в цій лабораторії!
+Your completed lab is unchanged.	Ваша виконана лабораторія не змінилася.
+Your feedback helps us improve Lab Sorting.	Ваш відгук допомагає нам покращити Lab Sorting.
+Your item will drop forward when there is room.	Ваш предмет опуститься вперед, коли буде місце.
+Your progress is saved. Reconnect to continue.	Ваш прогрес збережено. Повторно підключіться, щоб продовжити.
+available — no charge	в наявності — безкоштовно
+cash	Гроші
+categories organized	організовані категорії
+completion history stay saved.	історія завершення залишається збереженою.
+default	за замовчуванням
+drag with mouse or touchpad	перетягніть за допомогою миші або сенсорної панелі
+empty rack	порожня стійка
+fast	швидко
+found	знайдено
+held	у руках
+items	елементи
+left to sort	залишилося сортувати
+loose	на підлозі
+lost item	втрачена річ
+lost item(s) to the safe area	втрачений предмет(и) до безпечної зони
+lost items	втрачені речі
+low cash	низька готівка
+m), then aim the + anywhere on it.	m), а потім наведіть + у будь-яке місце на ньому.
+milestones unlocked	віхи розблоковано
+new items to next reward	нових предметів до наступної винагороди
+of	з
+rack	СТЕЛАЖ
+racks completed	стелажі завершені
+remaining	Залишилося
+remaining — no charge	залишок — безкоштовно
+slots	Комірки
+slow	повільний
+sorted	РОЗКЛАДЕНО
+to the safe area	до безпечної зони
+uses	використовує
+video	відео
+Online	У мережі
+Offline	Немає з’єднання
+Local network	Локальна мережа
+Reduced motion	Зменшити рух
+First 10 toys	Перші 10 іграшок
+Privacy options	ВИБІР КОНФІДЕНЦІЙНОСТІ
+Ad privacy	ПАРАМЕТРИ КОНФІДЕНЦІЙНОСТІ РЕКЛАМИ
+Diagnostics	Звіти про збої
+Watch video	ДИВИТИСЯ РЕКЛАМУ
+Place a toy	Поклади іграшку
+Rack limit reached	Ліміт полиць вичерпано
+Fill its rack first	Заповни її полицю
+Use a matching rack	Обери потрібну полицю
+Aim at a stocked rack	Наведи приціл на полицю з іграшками

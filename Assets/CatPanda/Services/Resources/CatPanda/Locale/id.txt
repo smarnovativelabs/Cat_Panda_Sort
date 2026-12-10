@@ -1,0 +1,473 @@
+ACTION SIZE	UKURAN TINDAKAN
+ACTION SIZE  100%	UKURAN TINDAKAN 100%
+AD PRIVACY OPTIONS	OPSI PRIVASI IKLAN
+ADS REMOVED	IKLAN DIHAPUS
+AHEAD	DEPAN
+ALL	SEMUA
+ALL FOUND	SEMUA DITEMUKAN
+ALL FOUND:	SEMUA DITEMUKAN:
+ALL ITEMS	SEMUA BARANG
+ALL MILESTONES COMPLETE	SEMUA MILESTONE SELESAI
+ALMOST DONE!	HAMPIR SELESAI!
+APPLY	TERAPKAN
+AUTO	OTOMATIS
+Active:	Aktif:
+Ad Offer	Penawaran Iklan
+Ad privacy options open on mobile devices.	Opsi privasi iklan terbuka di perangkat seluler.
+Add one permanent carry slot.	Tambahkan satu slot carry permanen.
+Added 1	Ditambahkan 1
+Added to your supplies	Ditambahkan ke persediaan Anda
+Ads removed. Optional reward videos remain available.	Iklan dihapus. Video hadiah opsional tetap tersedia.
+Aim at a rack	Bidik rak
+Analytics	Analisis
+Analytics: OFF	Analisis: MATI
+Analytics: ON	Analisis: AKTIF
+Antibiotic	Antibiotik
+Attribution	Atribusi
+Attribution: OFF	Atribusi: MATI
+Attribution: ON	Atribusi: AKTIF
+Auto	OTOMATIS
+Auto chooses a starting quality for your device.	Otomatis memilih kualitas awal untuk perangkat Anda.
+BACK	Kembali
+BEST VALUE	NILAI TERBAIK
+BIG CASH	UANG BESAR
+BIG PACK	Paket Besar
+BUY 1	BELI 1
+Bandage Rolls	Gulungan Perban
+Batteries Small	Baterai Kecil
+Batteries large	Baterai besar
+Berry Bun	Roti Berry
+Black Oxygen Cylinder	Silinder Oksigen Hitam
+Blood Bag	Kantong darah
+Blood Sample Tube	Tabung Sampel Darah
+Blue Antibiotic Box	Kotak Antibiotik Biru
+Blue Gloves Box	Kotak Sarung Tangan Biru
+Blue Medicine Bottle	Botol Obat Biru
+Blue Starberry	Starberry Biru
+Blue Water Tablets	Tablet Air Biru
+Blueberry Dino	Dino Bluberi
+Bring matching loose items into your hands.	Bawalah barang-barang longgar yang serasi ke tangan Anda.
+Bubbles Fish	Ikan Bubbles
+CAPACITY	KAPASITAS
+CAPACITY MAX	KAPASITAS MAKS
+CARRY CAPACITY	Kapasitas Bawaan
+CARRY SLOTS	MEMBAWA SLOT
+CASH	Uang tunai
+CHOOSE LANGUAGE	PILIH BAHASA
+COLLECTED	Terkumpul
+CONTINUE	MELANJUTKAN
+CONTINUE EXPLORING	LANJUTKAN MENJELAJAHI
+Camo Thermal Blanket	Selimut Termal Camo
+Capacity	KAPASITAS
+Capacity upgraded to	Kapasitas ditingkatkan menjadi
+Caramel Truffle	Truffle Karamel
+Cash	Uang tunai
+Cash Offer	Penawaran Uang
+Cash balance	Saldo tunai
+Cash, tools, capacity upgrades and	Uang tunai, peralatan, peningkatan kapasitas dan
+Category complete!	Kategori selesai!
+Checking connection...	Memeriksa koneksi...
+Checking connection…	Memeriksa koneksi…
+Checking internet connection...	Memeriksa koneksi internet...
+Choose your language	Pilih bahasa Anda
+Cleo Kitten	Kucing Cleo
+Collected Items	Barang yang Dikumpulkan
+Collected Items 0 / 10	Barang yang Dikumpulkan 0/10
+Compact Radio	Radio Kompak
+Complete any item type	Lengkapi semua jenis item
+Completion milestone secured!	Tonggak penyelesaian telah diamankan!
+Connecting to store...	Menghubungkan ke toko...
+Contacting store...	Menghubungi toko...
+Could not restore pending purchases.	Tidak dapat memulihkan pembelian yang tertunda.
+Could not save the new run.	Tidak dapat menyimpan proses baru.
+Crash reports	Laporan kerusakan
+Crash reports: OFF	Laporan kerusakan: MATI
+Crash reports: ON	Laporan kerusakan: AKTIF
+Cream Ration Pack	Paket Jatah Krim
+DONE	Selesai
+DROP	LETAKKAN
+Disinfectant Spray	Semprotan Disinfektan
+Displaying Ad In:	Menampilkan Iklan Di:
+Drag on the right side of the screen to look around.	Seret di sisi kanan layar untuk melihat-lihat.
+Drop	LETAKKAN
+Dropped	Jatuh
+E pick / F place / Q drop	Pilih E / Tempat F / Q jatuhkan
+EMPTY / NEW ITEM	BARANG KOSONG / BARU
+EMPTY RACK	RAK KOSONG
+Each rack holds one item type.	Setiap rak menampung satu jenis barang.
+Emergency Tool kit Blue	Kit Alat Darurat Biru
+Emergency Tool kit Green	Kit Alat Darurat Hijau
+Empty hands	Tangan kosong
+Empty rack — assign selected item	Rak kosong — menetapkan item yang dipilih
+FIND STAIRS DOWN	TEMUKAN TANGGA KE BAWAH
+FIND STAIRS UP	TEMUKAN TANGGA KE ATAS
+FOLLOW THE GLOW	IKUTI CAHAYA
+FULL	PENUH
+Face Mask Box	Kotak Masker Wajah
+First	Pertama
+First Aid Box	Kotak P3K
+First category complete	Kategori pertama selesai
+Flashlight	Senter
+Floor complete	Lantai selesai
+Focus:	Fokus:
+Focus: finish a rack	Fokus: menyelesaikan rak
+Food Rations	Ransum Makanan
+GOAL COMPLETE	TUJUAN SELESAI
+GOT IT	MENGERTI
+GRAPHICS	GRAFIS
+GRAPHICS QUALITY	KUALITAS GRAFIS
+Gas Mask	Masker Gas
+Get a slot with cash, a rewarded ad or the store	Dapatkan slot dengan uang tunai, iklan berhadiah, atau toko
+Green First Aid Box	Kotak P3K Hijau
+Green Oxygen Cylinder	Silinder Oksigen Hijau
+Green Painkiller Box	Kotak Obat Penghilang Rasa Sakit Hijau
+Green Ration Pack	Paket ransum hijau
+Green Starberry	Starberry Hijau
+HANDS EMPTY	TANGAN KOSONG
+HAPTICS	GETARAN
+HAPTICS: OFF	HAPTIK: MATI
+HAPTICS: ON	HAPTIK: AKTIF
+HERE	DI SINI
+HIGH	TINGGI
+HOLDING	DI TANGAN
+HOW TO PLAY	CARA BERMAIN
+Hand Sanitizer Bottles	Botol Pembersih Tangan
+Hands	Inventaris
+Hands full — magnet not charged	Persediaan penuh — tidak ada penggunaan magnet yang dikonsumsi
+Hands full — place or throw an item	Tangan penuh — letakkan atau lempar suatu benda
+Hands full! Place or drop an item.	Tangan penuh! Tempatkan atau jatuhkan item.
+Hide Guide	Sembunyikan petunjuk
+High	TINGGI
+Highlight the selected item type anywhere in the lab.	Sorot jenis item yang dipilih di mana saja di lab.
+ITEM PROGRESS	KEMAJUAN BARANG
+ITEMS	ITEM
+ITEMS SORTED	BARANG DIORI
+IV Bag	tas IV
+Increase your permanent carry capacity.	Tingkatkan daya dukung permanen Anda.
+Internet is required to play.	Internet diperlukan untuk bermain.
+Items return to the floor.	Barang kembali ke lantai.
+JOYSTICK SIZE	UKURAN JOYSTICK
+JOYSTICK SIZE  100%	UKURAN JOYSTICK 100%
+KEEP EXPLORING	TERUS MENJELAJAHI
+LAB COMPLETE!	LAB SELESAI!
+LAB ORGANIZED!	LAB TERORGANISASI!
+LAB SORTING	MENATA LABORATORIUM
+LANGUAGE	Bahasa
+LAST	TERAKHIR
+LEFT	KIRI
+LET'S SORT	MARI PILIH
+LOOK SENSITIVITY	SENSITIVITAS KAMERA
+LOW	RENDAH
+LOW: 30 FPS target, no realtime shadows	RENDAH: Target 30 FPS, tidak ada bayangan waktu nyata
+LOWER FLOOR	LANTAI BAWAH
+Lab 50% sorted	Lab 50% diurutkan
+Lab fully sorted	Lab sudah tersortir sepenuhnya
+Language	Bahasa
+Left to sort:	Kiri untuk mengurutkan:
+Lilac Truffle	Truffle Lilak
+Lime Pip	Pip Limau
+Loading lab…	Memuat lab…
+Look sensitivity	SENSITIVITAS KAMERA
+Looking at a nearby item...	Melihat barang di dekatnya...
+Low	RENDAH
+MAGNET +	MAGNET+
+MAGNET COUNT	Jumlah Magnet
+MAGNET USES	KEGUNAAN MAGNET
+MATCHING RACK	RAK YANG COCOK
+MAX CAPACITY	KAPASITAS MAKSIMUM
+MEDIUM	SEDANG
+MEDIUM / HIGH: 60 FPS target	SEDANG / TINGGI: target 60 FPS
+MOVE & LOOK	PINDAHKAN & LIHAT
+MOVE SPEED	Kecepatan Gerak
+MOVE SPEED  1.00x	KECEPATAN PINDAHKAN 1,00x
+MUSIC	MUSIK
+Magnet	magnet
+Magnet collected	Magnet dikumpulkan
+Maple Tabby	Belang Maple
+Maximum capacity reached — no charge	Kapasitas maksimum tercapai — tanpa biaya
+Medical Test Kit	Alat Tes Medis
+Medicine Bottle	Botol Obat
+Medium	SEDANG
+Micro Scope	Mikroskop
+Micro Scope Big	Mikroskop besar
+Microscope	Mikroskop
+Miso Tabby	Belang Miso
+Mochi Panda	Panda Mochi
+NEXT	Lanjut
+NO CONNECTION	TIDAK ADA KONEKSI
+NO MATCH	TIDAK ADA YANG COCOK
+NO THANKS	TIDAK TERIMAKASIH
+Nice shot!	Tembakan yang bagus!
+Nice! This rack now holds that item type.	Bagus! Rak ini sekarang menampung jenis barang tersebut.
+No available item in reach	Tidak ada item yang tersedia dalam jangkauan
+No available matches	Tidak ada yang cocok
+No forced ads	Tidak ada iklan yang dipaksakan
+No loose	Tidak ada barang di lantai
+No privacy form is required for this session.	Tidak diperlukan formulir privasi untuk sesi ini.
+No purchases to restore.	Tidak ada pembelian yang perlu dipulihkan.
+No room to drop	Tidak ada ruang
+No video available or capacity is full.	Tidak ada video yang tersedia atau kapasitas penuh.
+Not enough cash	Tidak Cukup Uang
+Not enough cash or capacity is full	Uang tunai tidak cukup atau kapasitas penuh
+Nothing collected — no charge	Tidak ada yang dikumpulkan — tanpa biaya
+Now sort every item to finish the lab.	Sekarang urutkan setiap item untuk menyelesaikan lab.
+OPEN STORE	BUKA TOKO
+Off	Nonaktif
+Offline — sorting is still available.	Offline — penyortiran masih tersedia.
+On	Aktif
+Opening store...	Membuka toko...
+Oxygen Cylinder	Tabung Oksigen
+PACK	PAKET
+PAUSE	JEDA
+PAUSED	DIJEDA
+PICK	AMBIL
+PICK & DROP	PILIH & JATUHKAN
+PLACE	Letakkan
+PLAY AGAIN	MAINKAN LAGI
+PLAY AGAIN?	MAIN LAGI?
+PREVIOUS	SEBELUMNYA
+PRIVACY CHOICES	PILIHAN PRIVASI
+PRIVACY POLICY	Kebijakan Privasi
+PURCHASE	Beli
+Painkiller	Obat penghilang rasa sakit
+Peaches	Peaches
+Pick a toy first	Ambil mainan dulu
+Pick an item first	Pilih item terlebih dahulu
+Pick an item, then assign an empty rack.	Pilih item, lalu tetapkan rak kosong.
+Pick up an item first.	Ambil item terlebih dahulu.
+Pick up another item first.	Ambil item lain terlebih dahulu.
+Picked	Dipilih
+Pippin Penguin	Pinguin Pippin
+Place here	Taruh di sini
+Placed	Ditempatkan
+Please try again.	Silakan coba lagi.
+Please wait or tap RETRY.	Harap tunggu atau ketuk COBA LAGI.
+Preparing video...	Mempersiapkan video...
+Prices are provided by your store.	Harga disediakan oleh toko Anda.
+Privacy connection timed out. Retrying.	Waktu koneksi privasi habis. Mencoba lagi.
+Privacy service unavailable.	Layanan privasi tidak tersedia.
+Progress saved	Kemajuan diselamatkan
+Protein Bar	Batangan Protein
+Purchase awaiting approval.	Pembelian menunggu persetujuan.
+Purchase cancelled or unsuccessful.	Pembelian dibatalkan atau tidak berhasil.
+Purchase confirmation pending.	Konfirmasi pembelian tertunda.
+Purchase delivered.	Pembelian terkirim.
+Purchase delivery pending.	Pengiriman pembelian tertunda.
+Purchase pending. Your reward will be delivered after confirmation.	Pembelian tertunda. Hadiah Anda akan dikirimkan setelah konfirmasi.
+Purchase verification pending. Please retry later.	Verifikasi pembelian tertunda. Silakan coba lagi nanti.
+Purchases restored. Ads removed.	Pembelian dipulihkan. Iklan dihapus.
+Purple Antibiotic Box	Kotak Antibiotik Ungu
+Purple Mask Box	Kotak Topeng Ungu
+Purple Vitamin Bottle	Botol Vitamin Ungu
+R search / M magnet / U upgrade	Pencarian R / magnet M / peningkatan U
+RACK	RAK
+RATE LAB SORTING	PENYORTIRAN LAB TINGKAT
+RATS	TIKUS
+REMOVE ADS	Hapus Iklan
+REPLAY TUTORIAL	TUTORIAL PUTAR ULANG
+RESET SETTINGS	SETEL ULANG PENGATURAN
+RESTORE PURCHASES	Pulihkan Pembelian
+RESUME	LANJUTKAN
+RETRY	COBA LAGI
+RETRY CONNECTION	COBA LAGI KONEKSI
+RIGHT	BENAR
+Rack	Rak
+Rack Guide	Petunjuk rak
+Rack complete!	Rak selesai!
+Rack full	Rak penuh
+Racks and run progress reset.	Rak dan jalankan pengaturan ulang kemajuan.
+Racks organized: matching items moved together	Rak terorganisir: barang-barang yang cocok dipindahkan bersama-sama
+Received	Diterima
+Recommended:	Direkomendasikan:
+Reconnect, then tap RETRY.	Hubungkan kembali, lalu ketuk COBA LAGI.
+Recovered	Sembuh
+Red First Aid Box	Kotak P3K Merah
+Red Medicine Bottle	Botol Obat Merah
+Red Protein Bar	Batangan Protein Merah
+Red Thermal Blanket	Selimut Termal Merah
+Remaining	Tersisa
+Remaining includes floor items and items in your hand.	Sisanya termasuk item lantai dan item di tangan Anda.
+Remove Ads disables automatic ads. Reward videos remain optional.	Hapus Iklan menonaktifkan iklan otomatis. Video hadiah tetap opsional.
+Restore cancelled or unsuccessful. Please try again.	Pemulihan dibatalkan atau tidak berhasil. Silakan coba lagi.
+Restore failed. Please try later.	Pemulihan gagal. Silakan coba nanti.
+Restore requested.	Pemulihan diminta.
+Restore unavailable.	Pemulihan tidak tersedia.
+Restore verification pending.	Pulihkan verifikasi yang tertunda.
+Restoring purchases...	Memulihkan pembelian...
+Retry	Coba lagi
+Reward added!	Hadiah Ditambahkan!
+Reward saving. Please wait.	Penghematan hadiah. Harap tunggu.
+Rosie Bunny	Kelinci Rosie
+SAME FLOOR	LANTAI YANG SAMA
+SAVE	Simpan
+SEARCH	CARI
+SEARCH +	CARI +
+SEARCH COUNT	Jumlah Pencarian
+SEARCH USES	KEGUNAAN PENCARIAN
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	CARI menemukan mainan sejenis. Tangan kosong? Bidik rak yang berisi mainan.
+SEARCH outlines matching loose items for at least 30 seconds.	CARI menguraikan pencocokan item lepas setidaknya selama 30 detik.
+SELECT AN ITEM	PILIH BARANG
+SELECT ITEM	PILIH BARANG
+SELECTED	DIPILIH
+SETTINGS	PENGATURAN
+SHORT GOAL	TUJUAN BONUS
+SHORT GOALS COMPLETE	TUJUAN PENDEK SELESAI
+SKIP	lewati
+SLOT LEFT	SLOT KOSONG
+SLOTS LEFT	SLOT KOSONG
+SORT YOUR RACKS	PILIH RAK ANDA
+SORTED	DITATA
+SOUND	Suara
+SOUND: OFF	SUARA: MATI
+SOUND: ON	SUARA: AKTIF
+START NEW RUN	MULAI LARI BARU
+STEP	LANGKAH
+STORE	TOKO
+STORE & PRIVACY	TOKO & PRIVASI
+Saffron Cub	Anak Saffron
+Save delayed — retrying. Keep the game open.	Simpan tertunda — mencoba lagi. Biarkan permainan tetap terbuka.
+Saving purchase. Delivery will retry.	Menghemat pembelian. Pengiriman akan dicoba lagi.
+Scarlet Ruby	Ruby Merah
+Search	Cari
+Search already active — no charge	Pencarian sudah aktif — tanpa biaya
+Search:	Pencarian:
+Seconds	Detik
+Select a carried item first	Pilih barang yang dibawa terlebih dahulu
+Select a carried item to guide SEARCH and MAGNET.	Pilih barang yang dibawa untuk memandu CARI dan MAGNET.
+Select an item	Pilih sebuah item
+Select item	Pilih barang
+Selected	Dipilih
+Set down	Letakkan
+Share your experience on the store.	Bagikan pengalaman Anda di toko.
+Sky Truffle	Truffle Langit
+Slot	SLOT
+Slot tokens	Token slot
+Slots	Slot
+Sort new items	Sortir item baru
+Sort new items to earn a reward	Susun barang baru untuk mendapat hadiah
+Sorted	DITATA
+Sorting goal complete!	Penyortiran sasaran selesai!
+Spool Bandage	Gulungan perban
+Sprinkle Taffy	Taffy Meses
+Start a fresh sorting run?	Mulai proses penyortiran baru?
+Store	Toko
+Store unavailable or already owned.	Toko tidak tersedia atau sudah dimiliki.
+Store unavailable.	Toko tidak tersedia.
+Store unavailable. Please try later.	Toko tidak tersedia. Silakan coba nanti.
+Sunny Star	Bintang Sunny
+Surgical Gloves Box	Kotak Sarung Tangan Bedah
+TASK	TUGAS
+THROW	MEMBUANG
+TO FIND	UNTUK MENEMUKAN
+TOOLS & REWARDS	ALAT & HADIAH
+TOSS into	MASUKKAN ke dalam
+TOSS!	MELEMPAR!
+TURN AROUND	BERBALIK
+TURN LEFT	BELI KIRI
+TURN RIGHT	BELI KANAN
+Tab cycle held item	Item yang ditahan siklus tab
+Tall Vitamin Tube	Tabung Vitamin Tinggi
+Tap DROP to throw one item gently forward.	Ketuk LETAKKAN untuk melempar satu item ke depan dengan lembut.
+Tap PICK to grab the item you are aiming at.	Ketuk PILIH untuk mengambil item yang Anda tuju.
+Tap PICK to grab this item.	Ketuk PILIH untuk mengambil item ini.
+Teal Mask Box	Kotak Masker Teal
+Teal Ruby	Ruby Toska
+Test Tube	Tabung Reaksi
+Thanks for playing!	Terima kasih sudah bermain!
+Thermal Blanket	Selimut Termal
+Thermometer	Termometer
+This rack holds	Rak ini tahan
+Tom Cat	Kucing Tom
+Too big for this rack	Terlalu besar untuk rak ini
+Tutorial complete!	Tutorialnya selesai!
+UPPER FLOOR	LANTAI ATAS
+USE 1	GUNAKAN 1
+USE CASH	GUNAKAN UANG
+USE FOR	GUNAKAN UNTUK
+Ube Octopus	Gurita Ube
+Unable to load the lab.	Tidak dapat memuat lab.
+Unavailable	TIDAK TERSEDIA
+Unicorn Kitten	Kucing Unikorn
+Use cash for search, magnet and extra carry slots.	Gunakan uang tunai untuk pencarian, magnet, dan slot bawaan ekstra.
+Use the joystick to walk around the lab.	Gunakan joystick untuk berjalan di sekitar lab.
+Uses owned:	Kegunaan yang dimiliki:
+Video and store offers are currently unavailable.	Penawaran video dan toko saat ini tidak tersedia.
+Video cancelled. No reward used.	Video dibatalkan. Tidak ada hadiah yang digunakan.
+Video closed. Reward requires completion.	Video ditutup. Hadiah membutuhkan penyelesaian.
+Video could not play. No reward used.	Video tidak dapat diputar. Tidak ada hadiah yang digunakan.
+Video unavailable.	Video tidak tersedia.
+Violet Ruby	Ruby Ungu
+Vitamin Bottle	Botol Vitamin
+WASD move / drag right to look	WASD gerakkan / drag ke kanan untuk melihat
+WATCH AD	TONTON IKLAN
+WATCH AD +50 CASH	TONTON IKLAN +50 UANG TUNAI
+WELCOME BACK!	SELAMAT DATANG KEMBALI!
+WELCOME TO LAB SORTING	SELAMAT DATANG DI LAB SORTING
+Wait for pickup to finish — no charge	Tunggu hingga pengambilan selesai — tanpa biaya
+Wakie Takie	Radio komunikasi
+Walk to the marked rack	Berjalan ke rak yang ditandai
+Walkie Talkie	Radio komunikasi
+Watching reward video...	Menonton video hadiah...
+Water Purification	Pemurnian Air
+Well done!	Bagus sekali!
+White Bandage Roll	Gulungan Perban Putih
+White Gloves Box	Kotak Sarung Tangan Putih
+White Water Tablets	Tablet Air Putih
+Wide Radio	Radio Lebar
+Wrong item	Barang salah
+Wrong rack	Rak salah
+Yellow Medicine Bottle	Botol Obat Kuning
+Yellow Painkiller Box	Kotak Obat Penghilang Rasa Sakit Kuning
+Yellow Protein Bar	Batangan Protein Kuning
+You've sorted every item in this lab!	Anda telah mengurutkan setiap item di lab ini!
+Your completed lab is unchanged.	Lab Anda yang telah selesai tidak berubah.
+Your feedback helps us improve Lab Sorting.	Masukan Anda membantu kami meningkatkan Penyortiran Lab.
+Your item will drop forward when there is room.	Item Anda akan jatuh ke depan ketika ada ruang.
+Your progress is saved. Reconnect to continue.	Kemajuan Anda disimpan. Hubungkan kembali untuk melanjutkan.
+available — no charge	tersedia — tanpa biaya
+cash	Uang tunai
+categories organized	kategori terorganisir
+completion history stay saved.	riwayat penyelesaian tetap tersimpan.
+default	bawaan
+drag with mouse or touchpad	seret dengan mouse atau touchpad
+empty rack	rak kosong
+fast	cepat
+found	ditemukan
+held	dibawa
+items	item
+left to sort	tersisa untuk disortir
+loose	di lantai
+lost item	barang hilang
+lost item(s) to the safe area	barang yang hilang ke area aman
+lost items	barang hilang
+low cash	uang tunai rendah
+m), then aim the + anywhere on it.	m), lalu arahkan tanda + ke mana saja.
+milestones unlocked	tonggak sejarah terbuka
+new items to next reward	item baru untuk hadiah berikutnya
+of	dari
+rack	RAK
+racks completed	rak selesai
+remaining	Tersisa
+remaining — no charge	tersisa — tanpa biaya
+slots	Slot
+slow	lambat
+sorted	DITATA
+to the safe area	ke area aman
+uses	kegunaan
+Online	Daring
+Offline	Luring
+Local network	Jaringan lokal
+Reduced motion	Kurangi gerakan
+First 10 toys	10 mainan pertama
+Use the left joystick to move. Drag the right side to look around.	Gunakan joystick kiri untuk bergerak. Geser sisi kanan layar untuk melihat sekeliling.
+Tap PLACE. The first item on a rack decides what that rack holds.	Ketuk TARUH. Mainan pertama menentukan jenis mainan yang bisa ditaruh di rak itu.
+MAGNET collects matching items. Hands full? Place or drop an item.	MAGNET mengambil mainan sejenis. Tangan penuh? Taruh atau jatuhkan satu mainan.
+Privacy options	PILIHAN PRIVASI
+Ad privacy	OPSI PRIVASI IKLAN
+Diagnostics	Laporan kerusakan
+Watch video	TONTON IKLAN
+Place a toy	Taruh mainan
+Rack limit reached	Batas rak tercapai
+Fill its rack first	Isi raknya dulu
+Use a matching rack	Pilih rak yang cocok
+Aim at a stocked rack	Bidik rak yang berisi mainan

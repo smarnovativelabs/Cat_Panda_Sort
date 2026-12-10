@@ -1,6 +1,6 @@
 # Cat Panda Sort · Feel aur DOTween Pro
 
-Unity designer aur gameplay programmer ke liye implementation guide. Pehla target Floor 1 hai: 25 wall-side racks, 6,600 toys, mobile controls aur designer art aane tak replaceable uGUI. Neeche **Lab** se muraad existing implementation hai. **Suggested** timings, counts aur quality limits pehle playable build ke tuning values hain. Device par inki profiling abhi baqi hai.
+Yeh guide Unity designer aur gameplay programmer ke liye hai. Floor 1 par 6,600 toys aur 46 original-size racks hain. 38 racks walls ke saath aur 8 racks chaar islands mein hain. Designer ke supplied sprites mobile uGUI par lage hue hain. Panel aur button skin design atlas se aati hai. **Lab** existing implementation hai. Neeche animation recipes mein starting ranges hain. Cat Panda ki selected timings, controls aur cinematic shake ke liye saath wali Cat_Panda_Sort_Prompt.txt ke sections 2 aur 4 follow karo. Device profiling abhi baqi hai.
 
 **Pehle kis cheez par kaam karein?** Ek plush uthao, sahi rack par rakho, aur dekho ke paw usi plush ke portrait mein badalta hai. In teen moments ko saaf bana lo. Uske baad wallet, celebrations aur cinematic add karo. Is game mein sabse zyada baar pick aur place dekha jayega.
 
@@ -31,7 +31,7 @@ Lab ke inspected Core scripts mein direct `MMF_Player` calls nahin mile. Main ga
 | `SortingFeedback`, `SortingLandingFeedback` | Session events se pick/place/reject, audio aur Nice Vibrations chalte hain. General cue gate 75 ms aur reject gate 180 ms hai. Landing audio ke 3 sources hain. | Ye throttle pehle reuse karo. Har accepted cue ka ek sound aur ek haptic owner ho. |
 | `SortedProgressFeedback` | `ItemPlaced` se logical reservation, `ItemPlacementArrived` se HUD merge. Focus loss/restore par authoritative count se sync. | Bulk placement par ek `+N` dikhao. App close ho jaye to granted progress pehle se saved ho. |
 | `WalletJuice`, `SortingRewardsHUD`, `SupplyRewardMotion` | Wallet ke 6 pooled coin images, 550 ms flight aur 50 ms stagger. Supply reward icon target ki taraf fly karta hai. | Wallet graphic ke child ko bump do. Purchase, ad ya coin grant ki delivery visual callbacks se independent rakho. |
-| `RackCompletionWave`, `SortingCelebration` | Shelf wave draw matrices se banti hai. HUD confetti ka original pool 18 images hai. | 264 placed toys ko individually animate karne ka kharcha hatao. Visible rack par ek wave aur sign par ek burst kaafi hai. |
+| `RackCompletionWave`, `SortingCelebration` | Shelf wave draw matrices se banti hai. HUD confetti ka original pool 18 images hai. | Sirf visible rack par ek wave aur sign par ek burst chalao. |
 | `DesignerToasts`, `ToastPriority`, `MatchingRackGuide`, `RackLocationPin` | Toast priority, screen bounds aur rack arrow visibility ke existing rules hain. | Tutorial, reward aur offline messages ke darmiyan priority reuse karo. Sign, arrow aur toast ek doosre ko cover na karein. |
 | `LoadingPresentation`, `LabCompletionPanel`, `LabDeviceQuality` | Loading logo ka fade 300 ms aur scale 400 ms. Floor panel completion state aur pending presentation check karta hai. Quality mein Auto, Low, Medium, High hain. | Loader se first playable pile ki readiness lo. Report, intro aur floor-throughput FX isi quality selection ko follow karein. |
 
@@ -91,9 +91,9 @@ Neeche durations seconds mein hain. UI distances reference-canvas units hain. Sc
 | Drop / throw / toss | Release arc; first meaningful landing par soft contact aur optional 1–3 pooled specks | Rigidbody active ho to usi transform par DOTween move mat chalao. Contact cue pehli impact par gate. Sleeping items ko effects ke liye jagana zaroori nahin. |
 | Rack guidance booster | Valid target par pin aur direction arrow. Destination change par 0.10–0.15 s transition; arrival par ring ek baar | Lab `MatchingRackGuide` se occlusion/UI-blocker logic. Drop, full rack, item swap, level unload par old marker aur loops clear. |
 | Magnet / multi-pick | Representative toys staggered flight, count `+N`, one audio/haptic per batch | Visible pooled proxies; real collection IDs sab resolve. Full capacity ya interrupted batch par missing/duplicate items test karo. |
-| Rack complete | Near shelf se far shelf tak ek halki wave; sign par warm rim, ek chime aur optional short haptic | Rack body/static colliders fixed. Single shared player on completion, one-shot FX anchor at sign; 264 independent MMF Players ya tweens se bachna hai. |
+| Rack complete | Qareebi shelf se door wali shelf tak ek halki wave, sign par warm rim, chime aur optional short haptic | Rack body aur static colliders fixed rahen. Completion event ek shared feedback player se sign par one-shot FX chalaye. |
 | Walking through piles | Qareebi plush thore side par hil kar apni saved rest pose par wapas | Movement direction aur distance falloff se shared render offset. Picked toy ko isi frame wave se detach. Device tier ke saath active radius kam karo. |
-| Cinemachine opening / skip | 0–1.5 s filled racks par sideways shot. 1.5–3.5 s visible toys 2–3 waves mein spill. 3.5–4.5 s playable pile aur paw rack par blend | Brain camera own kare. Designer Pro Path sirf showcase visual/rig target par. Loader first playable area ready kare. Skip aur natural end same finalization, proxies clear, input enable once. |
+| Cinemachine opening / skip | Do racks ke close-up mein naam, front sprite aur count dikhein. Chand toys giren, ek earthquake impulse aaye, phir fade out aur gameplay par fade in ho. | Brain camera aur shake sambhale. DOTween ka unscaled CanvasGroup fade opaque ho tab camera switch karo. Preview ke dauran loader spawn, pehli pile aur ek usable rack ready kare. Skip aur normal finish ek hi handoff use karein. |
 | Future floor / customer serve | Floor label fade, next counter par ek marker; serve par short receipt pulse | Saved floor/customer state se event aayega. Ek hi customer/order par re-entry mein reward cue duplicate na ho. |
 
 <a id="wiring"></a>
@@ -533,3 +533,11 @@ Neeche menu label aur corresponding C# class di hai. Index Lab ke `Assets/Feel` 
 | UITK Translate | `MMF_UIToolkitTranslate` | Card slide. |
 | UITK Visible | `MMF_UIToolkitVisible` | Show/hide presentation. |
 
+
+## Cat Panda designer skin in the playable project
+
+The source sheets are in Assets/CatPanda/DesignSource. The ready-to-use 1024 × 1024 atlas is Assets/CatPanda/Resources/CatPanda/DesignerSkin.png. Its 30 named sprites include the panel from the Carry Capacity sheet, colored button faces from the Settings icon sheet, and the hand, booster, catalogue and joystick artwork from Gameplay, Introduction and All item panel. The 2048 × 2048 front-facing toy portrait sheet is separate and shared by rack signs and the catalogue.
+
+Use PandaSkin.Decorate on the graphical child, with an independent button root for raycasts. Panel borders are sliced; colored button caps follow the short dimension. Icons preserve aspect. Inset the label inside the face and keep it clear of both caps and the optional icon. PandaSkin.Open coordinates the backdrop fade, the 10-unit slide and a uniform 96% to 100% card entrance over 0.22 seconds. Dismissal cancels the active entrance and fades from the current pose over 0.12 seconds. Button presses animate the face and leave its touch region stationary. A reading check on pale floor tiles led to a stronger dark outline on HUD target labels.
+
+The HUD and service overlay both use a 1280 × 720 reference with Expand scaling. HUD elements anchor to the device safe area. The sorted counter and changing fill are separate. Round glyphs and toy portraits preserve aspect. The action caption, wallet count and product labels each have their own inset. The docked tutorial leaves the central target clear. Panel buttons reuse the Feel tap sound. Button faces settle from 94% through 102.5% with uniform scale, and the wallet pulses once per observed gain. Reduced motion uses the final pose immediately.

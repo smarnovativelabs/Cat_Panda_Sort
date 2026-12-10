@@ -1,0 +1,482 @@
+ACTION SIZE	حجم العمل
+ACTION SIZE  100%	حجم العمل 100%
+AD PRIVACY OPTIONS	خيارات الخصوصية
+ADS REMOVED	تمت إزالة الإعلانات
+AHEAD	للأمام
+ALL	الكل
+ALL FOUND	تم العثور على كل شيء
+ALL FOUND:	تم العثور على كل شيء:
+ALL ITEMS	كل الأغراض
+ALL MILESTONES COMPLETE	اكتملت جميع المعالم
+ALMOST DONE!	تم الانتهاء منه تقريبًا!
+APPLY	تطبيق
+AUTO	تلقائي
+Active:	نشط:
+Ad Offer	عرض إعلاني
+Ad privacy options open on mobile devices.	خيارات خصوصية الإعلان مفتوحة على الأجهزة المحمولة.
+Add one permanent carry slot.	أضف فتحة حمل دائمة واحدة.
+Added 1	تمت الإضافة 1
+Added to your supplies	تمت إضافتها إلى مستلزماتك
+Ads removed. Optional reward videos remain available.	تمت إزالة الإعلانات. تظل مقاطع فيديو المكافأة الاختيارية متاحة.
+Aim at a rack	تهدف إلى الرف
+Analytics	التحليلات
+Analytics: OFF	التحليلات: إيقاف
+Analytics: ON	التحليلات: تشغيل
+Antibiotic	مضاد حيوي
+Attribution	الإسناد
+Attribution: OFF	الإسناد: إيقاف
+Attribution: ON	الإسناد: ON
+Auto	تلقائي
+Auto chooses a starting quality for your device.	يقوم Auto باختيار جودة البداية لجهازك.
+BACK	خلف
+BEST VALUE	أفضل قيمة
+BIG CASH	أموال كبيرة
+BIG PACK	حزمة كبيرة
+BUY 1	شراء 1
+Bandage Rolls	لفات الضمادات
+Batteries Small	البطاريات الصغيرة
+Batteries large	بطاريات كبيرة
+Berry Bun	كعكة بيري
+Black Oxygen Cylinder	أسطوانة أكسجين سوداء
+Blood Bag	كيس دم
+Blood Sample Tube	أنبوب عينة الدم
+Blue Antibiotic Box	صندوق المضادات الحيوية الأزرق
+Blue Gloves Box	صندوق القفازات الأزرق
+Blue Medicine Bottle	زجاجة الدواء الزرقاء
+Blue Starberry	ستاربيري الأزرق
+Blue Water Tablets	أقراص الماء الأزرق
+Blueberry Dino	دينو التوت
+Bring matching loose items into your hands.	أحضر العناصر السائبة المتطابقة بين يديك.
+Bubbles Fish	سمكة بابلز
+CAPACITY	السعة
+CAPACITY MAX	السعة القصوى
+CARRY CAPACITY	سعة الحمل
+CARRY SLOTS	فتحات للحمل
+CASH	نقدي
+CHOOSE LANGUAGE	اختر اللغة
+COLLECTED	تم الاستلام
+CONTINUE	يكمل
+CONTINUE EXPLORING	مواصلة الاستكشاف
+Camo Thermal Blanket	بطانية كامو الحرارية
+Capacity	السعة
+Capacity upgraded to	تمت ترقية السعة إلى
+Caramel Truffle	ترافل الكراميل
+Cash	نقدي
+Cash Offer	عرض نقدي
+Cash balance	الرصيد النقدي
+Cash, tools, capacity upgrades and	النقد والأدوات وترقيات القدرات و
+Category complete!	الفئة كاملة!
+Changes save automatically. Close this panel to try your look speed.	يتم حفظ التغييرات تلقائيًا. أغلق هذه اللوحة لتجربة سرعة مظهرك.
+Checking connection...	جارٍ التحقق من الاتصال...
+Checking connection…	جارٍ التحقق من الاتصال…
+Checking internet connection...	جارٍ التحقق من الاتصال بالإنترنت...
+Choose your language	اختر لغتك
+Cleo Kitten	القطة كليو
+Collected Items	العناصر التي تم جمعها
+Collected Items 0 / 10	العناصر المجمعة 0 / 10
+Compact Radio	راديو مدمج
+Complete any item type	أكمل أي نوع من العناصر
+Completion milestone secured!	تم تأمين معلم الإنجاز!
+Connecting to store...	جارٍ الاتصال بالمتجر...
+Contacting store...	جارٍ الاتصال بالمتجر...
+Could not restore pending purchases.	لا يمكن استعادة المشتريات المعلقة.
+Could not save the new run.	تعذر حفظ التشغيل الجديد.
+Crash reports	تقارير الأعطال
+Crash reports: OFF	تقارير الأعطال: إيقاف
+Crash reports: ON	تقارير الأعطال: تشغيل
+Cream Ration Pack	حزمة حصص الكريمة
+DONE	تم
+DROP	إسقاط
+Disinfectant Spray	رذاذ مطهر
+Displaying Ad In:	عرض الإعلان في:
+Drag on the right side of the screen to look around.	اسحب على الجانب الأيمن من الشاشة لتنظر حولك.
+Drop	إسقاط
+Dropped	انخفض
+E pick / F place / Q drop	اختيار E / مكان F / قطرة Q
+EMPTY / NEW ITEM	عنصر فارغ/جديد
+EMPTY RACK	رف فارغ
+Each rack holds one item type.	يحمل كل رف نوع عنصر واحد.
+Emergency Tool kit Blue	مجموعة أدوات الطوارئ باللون الأزرق
+Emergency Tool kit Green	مجموعة أدوات الطوارئ باللون الأخضر
+Empty hands	يدان فارغتان
+Empty rack — assign selected item	رف فارغ — قم بتعيين العنصر المحدد
+FIND STAIRS DOWN	ابحث عن السلالم للأسفل
+FIND STAIRS UP	ابحث عن السلالم
+FOLLOW THE GLOW	اتبع الوهج
+FULL	ممتلئ
+Face Mask Box	علبة قناع الوجه
+Find an empty rack on this floor, or one holding the same item.	ابحث عن رف فارغ في هذا الطابق، أو رفًا يحمل نفس العنصر.
+First	أولا
+First Aid Box	صندوق الإسعافات الأولية
+First category complete	الفئة الأولى كاملة
+Flashlight	مصباح يدوي
+Floor complete	اكتمل الطابق
+Focus:	التركيز:
+Focus: finish a rack	التركيز: إنهاء الرف
+Food Rations	حصص غذائية
+GOAL COMPLETE	الهدف كاملا
+GOT IT	حصلت عليه
+GRAPHICS	الرسومات
+GRAPHICS QUALITY	جودة الرسومات
+Gas Mask	قناع غاز
+Get a slot with cash, a rewarded ad or the store	احصل على فتحة نقدًا أو إعلانًا بمكافأة أو المتجر
+Get magnet uses with cash, a rewarded ad or the store	احصل على استخدامات المغناطيس نقدًا أو بإعلان بمكافأة أو بالمتجر
+Get search uses with cash, a rewarded ad or the store	احصل على استخدامات البحث نقدًا أو بإعلان بمكافأة أو بالمتجر
+Green First Aid Box	صندوق الإسعافات الأولية الأخضر
+Green Oxygen Cylinder	اسطوانة الأكسجين الخضراء
+Green Painkiller Box	صندوق مسكنات الألم الأخضر
+Green Ration Pack	عبوة مؤن خضراء
+Green Starberry	ستاربيري الأخضر
+HANDS EMPTY	الأيدي فارغة
+HAPTICS	الاهتزاز
+HAPTICS: OFF	اللمس: إيقاف
+HAPTICS: ON	اللمس: تشغيل
+HERE	هنا
+HIGH	مرتفع
+HOLDING	في اليد
+HOW TO PLAY	كيفية اللعب
+Hand Sanitizer Bottles	زجاجات معقم اليدين
+Hands	المخزون
+Hands full — magnet not charged	المخزون ممتلئ — لم يتم استهلاك أي استخدام للمغناطيس
+Hands full — place or throw an item	الأيدي ممتلئة — ضع شيئًا أو ارميه
+Hands full! Place or drop an item.	الأيدي ممتلئة! وضع أو إسقاط عنصر.
+Hands start with 10 slots. DROP drops one selected item per tap.	تبدأ الأيدي بـ 10 فتحات. يقوم إسقاط بإسقاط عنصر محدد واحد لكل نقرة.
+Hide Guide	إخفاء الدليل
+High	مرتفع
+Highlight the selected item type anywhere in the lab.	قم بتمييز نوع العنصر المحدد في أي مكان في المختبر.
+ITEM PROGRESS	تقدم السلعة
+ITEMS	العناصر
+ITEMS SORTED	العناصر مرتبة
+IV Bag	حقيبة IV
+Increase your permanent carry capacity.	زيادة القدرة الاستيعابية الدائمة الخاصة بك.
+Internet is required to play.	مطلوب الإنترنت للعب.
+Items return to the floor.	تعود العناصر إلى الأرض.
+JOYSTICK SIZE	حجم عصا التحكم
+JOYSTICK SIZE  100%	حجم عصا التحكم 100%
+KEEP EXPLORING	استمر في الاستكشاف
+LAB COMPLETE!	اكتمل المختبر!
+LAB ORGANIZED!	مختبر منظم!
+LAB SORTING	ترتيب المختبر
+LANGUAGE	اللغة
+LAST	أخيرا
+LEFT	اليسار
+LET'S SORT	دعونا فرز
+LOOK SENSITIVITY	حساسية الكاميرا
+LOW	منخفض
+LOW: 30 FPS target, no realtime shadows	منخفض: هدف بمعدل 30 إطارًا في الثانية، بدون ظلال في الوقت الفعلي
+LOWER FLOOR	الطابق السفلي
+Lab 50% sorted	تم فرز المعمل بنسبة 50%
+Lab fully sorted	المعمل مرتب بالكامل
+Language	اللغة
+Left to sort:	اليسار للفرز:
+Lilac Truffle	ترافل الليلكي
+Lime Pip	بيب الليموني
+Loading lab…	جارٍ تحميل المختبر…
+Look sensitivity	حساسية الكاميرا
+Looking at a nearby item...	ينظر إلى شيء قريب...
+Low	منخفض
+MAGNET	مغناطيس
+MAGNET +	مغناطيس +
+MAGNET COUNT	عدد المغانط
+MAGNET USES	استخدامات المغناطيس
+MAGNET collects matching items. Hands full? Place or drop an item.	تقوم مغناطيس بجمع العناصر المطابقة. الأيدي ممتلئة؟ وضع أو إسقاط عنصر.
+MATCHING RACK	رف مطابق
+MAX CAPACITY	السعة القصوى
+MEDIUM	متوسط
+MEDIUM / HIGH: 60 FPS target	متوسط / مرتفع: هدف 60 إطارًا في الثانية
+MOVE & LOOK	تحرك وانظر
+MOVE SPEED	سرعة الحركة
+MOVE SPEED  1.00x	سرعة التحرك 1.00x
+MUSIC	موسيقى
+Magnet	مغناطيس
+Magnet collected	تم جمع المغناطيس
+Maple Tabby	ميبل المخطط
+Maximum capacity reached — no charge	تم الوصول إلى السعة القصوى — بدون رسوم
+Medical Test Kit	طقم فحص طبي
+Medicine Bottle	زجاجة الدواء
+Medium	متوسط
+Micro Scope	مجهر
+Micro Scope Big	مجهر كبير
+Microscope	مجهر
+Miso Tabby	ميسو المخطط
+Mochi Panda	باندا موتشي
+NEXT	التالي
+NO CONNECTION	لا يوجد اتصال
+NO MATCH	لا توجد عناصر مطابقة
+NO THANKS	لا شكرًا
+Nice shot!	لقطة جميلة!
+Nice! This rack now holds that item type.	لطيف - جيد! يحمل هذا الرف الآن هذا النوع من العناصر.
+No available item in reach	لا يوجد عنصر متاح في متناول اليد
+No available matches	لا توجد ألعاب مطابقة
+No forced ads	لا إعلانات القسري
+No loose	لا توجد عناصر على الأرض
+No privacy form is required for this session.	لا يوجد نموذج خصوصية مطلوب لهذه الجلسة.
+No purchases to restore.	لا توجد مشتريات لاستعادة.
+No room to drop	لا مكان للإسقاط
+No video available or capacity is full.	لا يوجد فيديو متاح أو السعة ممتلئة.
+Not enough cash	لا يوجد رصيد كافٍ
+Not enough cash or capacity is full	لا يوجد ما يكفي من النقود أو القدرة ممتلئة
+Nothing collected — no charge	لم يتم جمع أي شيء - بدون رسوم
+Now sort every item to finish the lab.	الآن قم بفرز كل عنصر لإنهاء الدرس المعملي.
+OPEN STORE	متجر مفتوح
+Off	إيقاف
+Offline — sorting is still available.	غير متصل - لا يزال الفرز متاحًا.
+On	تشغيل
+Opening store...	افتتاح المتجر...
+Oxygen Cylinder	أسطوانة أكسجين
+PACK	حزمة
+PAUSE	إيقاف مؤقت
+PAUSED	متوقف مؤقتًا
+PICK	التقاط
+PICK & DROP	اختيار وإسقاط
+PLACE	ضع
+PLAY AGAIN	العب مرة أخرى
+PLAY AGAIN?	العب مرة أخرى؟
+PREVIOUS	السابق
+PRIVACY CHOICES	خيارات الخصوصية
+PRIVACY POLICY	سياسة الخصوصية
+PURCHASE	شراء
+Painkiller	مسكن للألم
+Peaches	بيتشز
+Pick a toy first	التقط لعبة أولا
+Pick an item first	اختر عنصرًا أولاً
+Pick an item, then assign an empty rack.	اختر عنصرًا، ثم قم بتعيين رف فارغ.
+Pick up an item first.	التقط عنصرًا أولاً.
+Pick up another item first.	التقط عنصرًا آخر أولاً.
+Picked	اختار
+Pippin Penguin	بطريق بيبين
+Place here	ضع هنا
+Placed	وضعت
+Please try again.	يرجى المحاولة مرة أخرى.
+Please wait or tap RETRY.	الرجاء الانتظار أو الضغط على "إعادة المحاولة".
+Preparing video...	جارٍ تحضير الفيديو...
+Prices are provided by your store.	يتم توفير الأسعار من قبل متجرك.
+Privacy connection timed out. Retrying.	انتهت مهلة اتصال الخصوصية. إعادة المحاولة.
+Privacy service unavailable.	خدمة الخصوصية غير متوفرة.
+Progress saved	تم حفظ التقدم
+Protein Bar	شريط البروتين
+Purchase awaiting approval.	الشراء في انتظار الموافقة.
+Purchase cancelled or unsuccessful.	تم إلغاء عملية الشراء أو لم تنجح.
+Purchase confirmation pending.	تأكيد الشراء معلق.
+Purchase delivered.	تم تسليم الشراء.
+Purchase delivery pending.	تسليم الشراء معلق.
+Purchase pending. Your reward will be delivered after confirmation.	الشراء معلق. سيتم تسليم مكافأتك بعد التأكيد.
+Purchase verification pending. Please retry later.	التحقق من الشراء معلق. يرجى إعادة المحاولة لاحقًا.
+Purchases restored. Ads removed.	تمت استعادة المشتريات. تمت إزالة الإعلانات.
+Purple Antibiotic Box	صندوق مضاد حيوي بنفسجي
+Purple Mask Box	صندوق القناع الأرجواني
+Purple Vitamin Bottle	زجاجة فيتامين أرجوانية
+R search / M magnet / U upgrade	بحث R / مغناطيس M / ترقية U
+RACK	رف
+RATE LAB SORTING	معدل فرز المختبر
+RATS	الفئران
+REMOVE ADS	إزالة الإعلانات
+REPLAY TUTORIAL	إعادة تشغيل البرنامج التعليمي
+RESET SETTINGS	إعادة ضبط الإعدادات
+RESTORE PURCHASES	استعادة المشتريات
+RESUME	متابعة
+RETRY	إعادة المحاولة
+RETRY CONNECTION	إعادة محاولة الاتصال
+RIGHT	صحيح
+Rack	رف
+Rack Guide	دليل الرف
+Rack complete!	الرف كامل!
+Rack full	الرف ممتلئ
+Racks and run progress reset.	رفوف وتشغيل إعادة تعيين التقدم.
+Racks organized: matching items moved together	رفوف منظمة: تم نقل العناصر المطابقة معًا
+Radio	راديو
+Received	تم الاستلام
+Recommended:	الموصى بها:
+Reconnect, then tap RETRY.	أعد الاتصال، ثم اضغط على "إعادة المحاولة".
+Recovered	تعافى
+Red First Aid Box	صندوق الإسعافات الأولية الأحمر
+Red Medicine Bottle	زجاجة دواء حمراء
+Red Protein Bar	شريط البروتين الأحمر
+Red Thermal Blanket	بطانية حرارية حمراء
+Remaining	المتبقي
+Remaining includes floor items and items in your hand.	يشمل المتبقي عناصر الأرضية والعناصر الموجودة في يدك.
+Remove Ads disables automatic ads. Reward videos remain optional.	تعمل إزالة الإعلانات على تعطيل الإعلانات التلقائية. تظل مقاطع الفيديو الخاصة بالمكافأة اختيارية.
+Restore cancelled or unsuccessful. Please try again.	تم إلغاء الاستعادة أو لم تنجح. يرجى المحاولة مرة أخرى.
+Restore failed. Please try later.	فشلت عملية الاستعادة. يرجى المحاولة لاحقا.
+Restore requested.	تم طلب الاستعادة.
+Restore unavailable.	الاستعادة غير متاحة.
+Restore verification pending.	استعادة التحقق معلق.
+Restoring purchases...	جارٍ استعادة عمليات الشراء...
+Retry	إعادة المحاولة
+Reward added!	تمت إضافة المكافأة!
+Reward saving. Please wait.	توفير المكافأة. انتظر من فضلك.
+Rosie Bunny	أرنبة روزي
+SAME FLOOR	نفس الطابق
+SAVE	حفظ
+SEARCH	بحث
+SEARCH +	بحث +
+SEARCH COUNT	عدد عمليات البحث
+SEARCH USES	استخدامات البحث
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	يجد البحث الألعاب المطابقة. يداك فارغتان؟ وجّه المؤشر إلى رف عليه ألعاب.
+SEARCH outlines matching loose items for at least 30 seconds.	تحدد عملية البحث مطابقة العناصر السائبة لمدة 30 ثانية على الأقل.
+SELECT AN ITEM	حدد عنصرًا
+SELECT ITEM	حدد العنصر
+SELECTED	محدد
+SETTINGS	الإعدادات
+SHORT GOAL	هدف إضافي
+SHORT GOALS COMPLETE	اكتملت الأهداف القصيرة
+SKIP	تخطي
+SLOT	خانة
+SLOT LEFT	خانة متاحة
+SLOTS LEFT	خانات متاحة
+SORT YOUR RACKS	فرز الرفوف الخاصة بك
+SORTED	تم الفرز
+SOUND	الصوت
+SOUND: OFF	الصوت: إيقاف
+SOUND: ON	الصوت: تشغيل
+START NEW RUN	ابدأ تشغيلًا جديدًا
+STEP	خطوة
+STORE	المتجر
+STORE & PRIVACY	المتجر والخصوصية
+Saffron Cub	شبل زعفران
+Save delayed — retrying. Keep the game open.	الحفظ مؤجل - إعادة المحاولة. أبقِ اللعبة مفتوحة.
+Saving purchase. Delivery will retry.	حفظ الشراء. ستتم إعادة محاولة التسليم.
+Scarlet Ruby	روبي القرمزي
+Search	بحث
+Search already active — no charge	البحث نشط بالفعل - بدون رسوم
+Search:	بحث:
+Seconds	ثواني
+Select a carried item first	حدد عنصرًا محمولًا أولاً
+Select a carried item to guide SEARCH and MAGNET.	حدد عنصرًا محمولاً لتوجيه البحث والمغناطيس.
+Select an item	حدد عنصرًا
+Select item	حدد العنصر
+Selected	مختارة
+Set down	اجلس
+Share your experience on the store.	شارك تجربتك في المتجر.
+Sky Truffle	ترافل السماوي
+Slot	خانة
+Slot tokens	رموز الفتحة
+Slots	خانات
+Sort new items	فرز العناصر الجديدة
+Sort new items to earn a reward	رتّب عناصر جديدة لتحصل على مكافأة
+Sorted	مرتبة
+Sorting goal complete!	اكتمل فرز الهدف!
+Spool Bandage	لفافة ضماد
+Sprinkle Taffy	تافي المرشوش
+Start a fresh sorting run?	هل تريد بدء عملية فرز جديدة؟
+Store	المتجر
+Store unavailable or already owned.	المتجر غير متاح أو مملوك بالفعل.
+Store unavailable.	المتجر غير متاح.
+Store unavailable. Please try later.	المتجر غير متاح. يرجى المحاولة لاحقا.
+Sunny Star	نجمة صني
+Surgical Gloves Box	صندوق القفازات الجراحية
+TASK	المهمة
+THROW	رمي
+TO FIND	للعثور على
+TOOLS & REWARDS	الأدوات والمكافآت
+TOSS into	إرم في
+TOSS!	إرم!
+TURN AROUND	استدر
+TURN LEFT	انعطف يسارًا
+TURN RIGHT	انعطف يمينًا
+Tab cycle held item	تم الاحتفاظ بالعنصر في دورة علامة التبويب
+Tall Vitamin Tube	أنبوب فيتامين طويل القامة
+Tap DROP to throw one item gently forward.	اضغط على إسقاط لرمي عنصر واحد بلطف للأمام.
+Tap PICK to grab the item you are aiming at.	اضغط على اختيار للاستيلاء على العنصر الذي تهدف إليه.
+Tap PICK to grab this item.	اضغط على اختيار للاستيلاء على هذا العنصر.
+Tap PLACE. The first item on a rack decides what that rack holds.	اضغط على مكان. يحدد العنصر الأول الموجود على الرف ما يحمله هذا الرف.
+Teal Mask Box	صندوق قناع أزرق مخضر
+Teal Ruby	روبي الفيروزي
+Test Tube	أنبوب الاختبار
+Thanks for playing!	شكرا للعب!
+Thermal Blanket	بطانية حرارية
+Thermometer	ميزان الحرارة
+This rack holds	يحمل هذا الرف
+Tom Cat	القط توم
+Too big for this rack	كبير جدًا بالنسبة لهذا الرف
+Tutorial complete!	البرنامج التعليمي كاملة!
+UPPER FLOOR	الطابق العلوي
+USE 1	الاستخدام 1
+USE CASH	استخدام النقود
+USE FOR	استخدام ل
+Ube Octopus	أخطبوط أوبي
+Unable to load the lab.	غير قادر على تحميل الدرس التطبيقي.
+Unavailable	غير متاح
+Unicorn Kitten	قط وحيدالقرن
+Use + beside Collected Items to add carry slots.	استخدم + بجانب العناصر المجمعة لإضافة فتحات حمل.
+Use cash for search, magnet and extra carry slots.	استخدم النقود للبحث والمغناطيس وفتحات الحمل الإضافية.
+Use the joystick to walk around the lab.	استخدم عصا التحكم للتجول في المختبر.
+Use the left joystick to move. Drag the right side to look around.	استخدم عصا التحكم اليسرى للتحرك. اسحب الجانب الأيمن لننظر حولنا.
+Uses owned:	الاستخدامات المملوكة:
+Video and store offers are currently unavailable.	عروض الفيديو والمتجر غير متوفرة حاليًا.
+Video cancelled. No reward used.	تم إلغاء الفيديو. لم يتم استخدام أي مكافأة.
+Video closed. Reward requires completion.	الفيديو مغلق. المكافأة تتطلب الإكمال.
+Video could not play. No reward used.	لا يمكن تشغيل الفيديو. لم يتم استخدام أي مكافأة.
+Video unavailable.	الفيديو غير متاح.
+Violet Ruby	روبي البنفسجي
+Vitamin Bottle	زجاجة فيتامين
+WASD move / drag right to look	WASD نقل / اسحب لليمين للنظر
+WATCH AD	شاهد الإعلان
+WATCH AD +50 CASH	شاهد الإعلان +50 نقدًا
+WELCOME BACK!	مرحبا بكم مرة أخرى!
+WELCOME TO LAB SORTING	مرحبا بكم في فرز المختبر
+Wait for pickup to finish — no charge	انتظر حتى انتهاء عملية الاستلام - بدون أي رسوم
+Wakie Takie	جهاز اتصال لاسلكي
+Walk to the marked rack	المشي إلى الرف المحدد
+Walkie Talkie	جهاز اتصال لاسلكي
+Watching reward video...	شاهد فيديو المكافأة...
+Water Purification	تنقية المياه
+Well done!	أحسنت!
+White Bandage Roll	لفة ضمادة بيضاء
+White Gloves Box	صندوق القفازات البيضاء
+White Water Tablets	أقراص الماء الأبيض
+Wide Radio	راديو واسع
+Wrong item	عنصر خاطئ
+Wrong rack	رف خاطئ
+Yellow Medicine Bottle	زجاجة دواء صفراء
+Yellow Painkiller Box	علبة مسكنات الألم الصفراء
+Yellow Protein Bar	شريط البروتين الأصفر
+You've sorted every item in this lab!	لقد قمت بفرز كل عنصر في هذا المختبر!
+Your completed lab is unchanged.	مختبرك المكتمل لم يتغير.
+Your feedback helps us improve Lab Sorting.	تساعدنا ملاحظاتك على تحسين فرز المختبر.
+Your item will drop forward when there is room.	سيتم إسقاط العنصر الخاص بك للأمام عندما يكون هناك مكان.
+Your progress is saved. Reconnect to continue.	يتم حفظ تقدمك. أعد الاتصال للمتابعة.
+available — no charge	متاح - بدون رسوم
+cash	نقدي
+categories organized	الفئات منظمة
+completion history stay saved.	سجل الإكمال يظل محفوظًا.
+drag with mouse or touchpad	اسحب باستخدام الماوس أو لوحة اللمس
+empty rack	رف فارغ
+fast	سريع
+found	وجدت
+held	في اليد
+items	العناصر
+left to sort	تركت للفرز
+loose	على الأرض
+lost item	البند المفقود
+lost item(s) to the safe area	العنصر (العناصر) المفقودة إلى المنطقة الآمنة
+lost items	العناصر المفقودة
+low cash	نقود منخفضة
+m), then aim the + anywhere on it.	م)، ثم قم بتوجيه علامة + في أي مكان عليها.
+milestones unlocked	المعالم مقفلة
+new items to next reward	عناصر جديدة للمكافأة القادمة
+of	من
+rack	رف
+racks completed	تم الانتهاء من الرفوف
+remaining	المتبقي
+remaining — no charge	المتبقية - بدون رسوم
+slots	خانات
+slow	بطيء
+sorted	مرتبة
+to the safe area	إلى المنطقة الآمنة
+uses	الاستخدامات
+video	فيديو
+Online	متصل بالإنترنت
+Offline	غير متصل
+Local network	شبكة محلية
+Reduced motion	تقليل الحركة
+First 10 toys	أول 10 ألعاب
+Privacy options	خيارات الخصوصية
+Ad privacy	خيارات الخصوصية
+Diagnostics	تقارير الأعطال
+Watch video	شاهد الإعلان
+Place a toy	ضع لعبة
+Rack limit reached	اكتمل عدد الرفوف
+Fill its rack first	أكمل رفها أولاً
+Use a matching rack	اختر الرف المناسب
+Aim at a stocked rack	وجّه المؤشر إلى رف عليه ألعاب

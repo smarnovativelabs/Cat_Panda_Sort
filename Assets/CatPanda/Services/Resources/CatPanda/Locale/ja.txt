@@ -1,0 +1,480 @@
+ACTION SIZE	アクションサイズ
+ACTION SIZE  100%	アクションサイズ 100%
+AD PRIVACY OPTIONS	広告プライバシーオプション
+ADS REMOVED	広告が削除されました
+AHEAD	先へ
+ALL	一覧
+ALL FOUND	全て見つかりました
+ALL FOUND:	全て見つかりました:
+ALL ITEMS	すべてのアイテム
+ALL MILESTONES COMPLETE	すべてのマイルストーンが完了しました
+ALMOST DONE!	もうすぐ完成です！
+APPLY	適用
+AUTO	自動
+Active:	アクティブ:
+Ad Offer	広告オファー
+Ad privacy options open on mobile devices.	広告プライバシー オプションはモバイル デバイスで開きます。
+Add one permanent carry slot.	永続的なキャリー スロットを 1 つ追加します。
+Added 1	1を追加しました
+Added to your supplies	消耗品に追加されました
+Ads removed. Optional reward videos remain available.	広告が削除されました。オプションの特典ビデオも引き続きご利用いただけます。
+Aim at a rack	ラックを狙う
+Analytics	分析
+Analytics: OFF	分析: オフ
+Analytics: ON	分析: オン
+Antibiotic	抗生物質
+Attribution	帰属
+Attribution: OFF	帰属: オフ
+Attribution: ON	帰属: オン
+Auto	自動
+Auto chooses a starting quality for your device.	デバイスの開始品質を自動で選択します。
+BACK	戻る
+BEST VALUE	ベストバリュー
+BIG CASH	大金
+BIG PACK	ビッグパック
+BUY 1	1個購入
+Bandage Rolls	包帯ロール
+Batteries Small	電池小
+Batteries large	バッテリー大
+Berry Bun	ベリーパン
+Black Oxygen Cylinder	黒い酸素ボンベ
+Blood Bag	血液バッグ
+Blood Sample Tube	血液サンプルチューブ
+Blue Antibiotic Box	青い抗生物質の箱
+Blue Gloves Box	ブルーグローブボックス
+Blue Medicine Bottle	青い薬瓶
+Blue Starberry	青のスターベリー
+Blue Water Tablets	ブルーウォータータブレット
+Blueberry Dino	ブルーベリーダイノ
+Bring matching loose items into your hands.	お揃いのルースをぜひ手に入れてください。
+Bubbles Fish	おさかなバブルス
+CAPACITY	所持上限
+CAPACITY MAX	最大容量
+CARRY CAPACITY	所持容量
+CARRY SLOTS	キャリースロット
+CASH	現金
+CHOOSE LANGUAGE	言語を選択
+COLLECTED	収集済み
+CONTINUE	続く
+CONTINUE EXPLORING	探検を続ける
+Camo Thermal Blanket	迷彩サーマルブランケット
+Capacity	所持上限
+Capacity upgraded to	容量が次のようにアップグレードされました
+Caramel Truffle	キャラメルトリュフ
+Cash	現金
+Cash Offer	キャッシュオファー
+Cash balance	現金残高
+Cash, tools, capacity upgrades and	現金、工具、能力のアップグレード、
+Category complete!	カテゴリが完成しました！
+Changes save automatically. Close this panel to try your look speed.	変更は自動的に保存されます。このパネルを閉じて、見た目の速度を試してください。
+Checking connection...	接続を確認中...
+Checking connection…	接続を確認中…
+Checking internet connection...	インターネット接続を確認しています...
+Choose your language	言語を選択してください
+Cleo Kitten	子ねこクレオ
+Collected Items	収集アイテム
+Collected Items 0 / 10	収集アイテム 0 / 10
+Compact Radio	コンパクトラジオ
+Complete any item type	任意の項目タイプを完了します
+Completion milestone secured!	完成マイルストーンを確保！
+Connecting to store...	ストアに接続しています...
+Contacting store...	店舗に連絡中...
+Could not restore pending purchases.	保留中の購入を復元できませんでした。
+Could not save the new run.	新しい実行を保存できませんでした。
+Crash reports	クラッシュレポート
+Crash reports: OFF	クラッシュレポート: オフ
+Crash reports: ON	クラッシュレポート: オン
+Cream Ration Pack	クリーム配給パック
+DONE	完了
+DROP	落とす
+Disinfectant Spray	除菌スプレー
+Displaying Ad In:	広告を表示する:
+Drag on the right side of the screen to look around.	画面の右側をドラッグして周囲を見回します。
+Drop	落とす
+Dropped	落とした
+E pick / F place / Q drop	Eピック/Fプレイス/Qドロップ
+EMPTY / NEW ITEM	空/新しいアイテム
+EMPTY RACK	空のラック
+Each rack holds one item type.	各ラックには 1 つのアイテム タイプが保持されます。
+Emergency Tool kit Blue	緊急ツールキット ブルー
+Emergency Tool kit Green	緊急ツールキット グリーン
+Empty hands	手ぶら
+Empty rack — assign selected item	空のラック - 選択したアイテムを割り当てます
+FIND STAIRS DOWN	下の階段を探す
+FIND STAIRS UP	上の階段を探す
+FOLLOW THE GLOW	輝きをたどってください
+FULL	満杯
+Face Mask Box	フェイスマスクボックス
+Find an empty rack on this floor, or one holding the same item.	このフロアで空のラック、または同じアイテムが入っているラックを見つけます。
+First	まず
+First Aid Box	救急箱
+First category complete	最初のカテゴリが完了しました
+Flashlight	懐中電灯
+Floor complete	フロア完了
+Focus:	焦点:
+Focus: finish a rack	焦点: ラックの完成
+Food Rations	食糧配給
+GOAL COMPLETE	ゴール完了
+GOT IT	わかりました
+GRAPHICS	グラフィック
+GRAPHICS QUALITY	グラフィック品質
+Gas Mask	ガスマスク
+Get a slot with cash, a rewarded ad or the store	現金、リワード広告、ストアでスロットを獲得
+Get magnet uses with cash, a rewarded ad or the store	現金、リワード広告、ストアでマグネットを利用しましょう
+Get search uses with cash, a rewarded ad or the store	現金、リワード広告、またはストアで検索を利用する
+Green First Aid Box	緑色の救急箱
+Green Oxygen Cylinder	緑色の酸素ボンベ
+Green Painkiller Box	緑色の鎮痛剤ボックス
+Green Ration Pack	緑の携帯食パック
+Green Starberry	緑のスターベリー
+HANDS EMPTY	両手が空っぽ
+HAPTICS	振動
+HAPTICS: OFF	ハプティクス: オフ
+HAPTICS: ON	ハプティクス: オン
+HERE	ここ
+HIGH	高
+HOLDING	所持中
+HOW TO PLAY	遊び方
+Hand Sanitizer Bottles	手指消毒剤ボトル
+Hands	所持品
+Hands full — magnet not charged	インベントリがいっぱい — 磁石は消費されませんでした
+Hands full — place or throw an item	両手がふさがっている — アイテムを置くか投げる
+Hands full! Place or drop an item.	手がいっぱい！アイテムを配置またはドロップします。
+Hands start with 10 slots. DROP drops one selected item per tap.	ハンドは 10 スロットから始まります。 落とす は、タップごとに選択したアイテムを 1 つドロップします。
+Hide Guide	ガイドを隠す
+High	高
+Highlight the selected item type anywhere in the lab.	ラボ内の任意の場所で、選択した項目タイプを強調表示します。
+ITEM PROGRESS	項目の進捗状況
+ITEMS	アイテム
+ITEMS SORTED	アイテムのソート
+IV Bag	IVバッグ
+Increase your permanent carry capacity.	永久的な運搬能力を高めます。
+Internet is required to play.	プレイするにはインターネットが必要です。
+Items return to the floor.	アイテムはフロアに戻ります。
+JOYSTICK SIZE	ジョイスティックのサイズ
+JOYSTICK SIZE  100%	ジョイスティックのサイズ 100%
+KEEP EXPLORING	探検を続けましょう
+LAB COMPLETE!	ラボが完了しました!
+LAB ORGANIZED!	ラボが組織されました!
+LAB SORTING	ラボの仕分け
+LANGUAGE	言語
+LAST	最後
+LET'S SORT	並べ替えてみましょう
+LOOK SENSITIVITY	視点感度
+LOW	低
+LOW: 30 FPS target, no realtime shadows	低: 30 FPS ターゲット、リアルタイム シャドウなし
+LOWER FLOOR	下の階
+Lab 50% sorted	ラボで50%選別済み
+Lab fully sorted	研究室は完全に整理されました
+Language	言語
+Left to sort:	並べ替えるまで:
+Lilac Truffle	ライラックトリュフ
+Lime Pip	ライムピップ
+Loading lab…	ラボを読み込み中…
+Look sensitivity	視点感度
+Looking at a nearby item...	近くの商品を見てみると…
+Low	低
+MAGNET	マグネット
+MAGNET +	マグネット+
+MAGNET COUNT	マグネット数
+MAGNET USES	磁石の用途
+MAGNET collects matching items. Hands full? Place or drop an item.	マグネット は一致するアイテムを集めます。手がいっぱいですか？アイテムを配置またはドロップします。
+MATCHING RACK	マッチングラック
+MAX CAPACITY	最大容量
+MEDIUM	中
+MEDIUM / HIGH: 60 FPS target	中 / 高: 60 FPS ターゲット
+MOVE & LOOK	移動して見る
+MOVE SPEED	移動速度
+MOVE SPEED  1.00x	移動速度1.00倍
+MUSIC	音楽
+Magnet collected	マグネット回収
+Maple Tabby	トラねこメープル
+Maximum capacity reached — no charge	最大容量に達しました - 料金はかかりません
+Medical Test Kit	医療検査キット
+Medicine Bottle	薬瓶
+Medium	中
+Micro Scope	顕微鏡
+Micro Scope Big	大型顕微鏡
+Microscope	顕微鏡
+Miso Tabby	トラねこミソ
+Mochi Panda	パンダもち
+NEXT	次へ
+NO CONNECTION	接続されていません
+NO MATCH	該当なし
+NO THANKS	結構です
+Nice shot!	ナイスショット！
+Nice! This rack now holds that item type.	ニース！このラックにはそのアイテム タイプが保持されます。
+No available item in reach	手の届く範囲に利用可能なアイテムがありません
+No available matches	一致する物なし
+No forced ads	強制的な広告はありません
+No loose	床に物がない
+No privacy form is required for this session.	このセッションではプライバシー フォームは必要ありません。
+No purchases to restore.	復元する購入はありません。
+No room to drop	置く場所がない
+No video available or capacity is full.	利用可能なビデオがないか、容量がいっぱいです。
+Not enough cash	現金が足りません
+Not enough cash or capacity is full	十分な現金がないか、容量がいっぱいです
+Nothing collected — no charge	何も収集されません - 料金はかかりません
+Now sort every item to finish the lab.	すべてのアイテムを並べ替えてラボを終了します。
+OPEN STORE	ストアを開く
+Off	オフ
+Offline — sorting is still available.	オフライン — 並べ替えは引き続き利用できます。
+On	オン
+Opening store...	開店中…
+Oxygen Cylinder	酸素ボンベ
+PAUSE	一時停止
+PAUSED	一時停止
+PICK	拾う
+PICK & DROP	ピック＆ドロップ
+PLACE	置く
+PLAY AGAIN	もう一度プレイする
+PLAY AGAIN?	もう一度プレイしますか?
+PREVIOUS	前へ
+PRIVACY CHOICES	プライバシーの選択
+PRIVACY POLICY	プライバシーポリシー
+PURCHASE	購入
+Painkiller	鎮痛剤
+Peaches	ピーチズ
+Pick a toy first	おもちゃを拾おう
+Pick an item first	最初にアイテムを選択してください
+Pick an item, then assign an empty rack.	アイテムを選択して、空のラックを割り当てます。
+Pick up an item first.	まずはアイテムを拾いましょう。
+Pick up another item first.	まずは別のアイテムを手に取ってください。
+Picked	選んだ
+Pippin Penguin	ペンギンピピン
+Place here	ここに置く
+Placed	配置されました
+Please try again.	もう一度試してください。
+Please wait or tap RETRY.	お待ちいただくか、「再試行」をタップしてください。
+Preparing video...	ビデオを準備しています...
+Prices are provided by your store.	価格はストアから提供されます。
+Privacy connection timed out. Retrying.	プライバシー接続がタイムアウトしました。再試行中です。
+Privacy service unavailable.	プライバシーサービスは利用できません。
+Progress saved	進行状況が保存されました
+Protein Bar	プロテインバー
+Purchase awaiting approval.	購入は承認待ちです。
+Purchase cancelled or unsuccessful.	購入がキャンセルまたは失敗しました。
+Purchase confirmation pending.	購入確認が保留中です。
+Purchase delivered.	購入品が配達されました。
+Purchase delivery pending.	購入の配送は保留中です。
+Purchase pending. Your reward will be delivered after confirmation.	購入は保留中です。報酬の発送は確認後となります。
+Purchase verification pending. Please retry later.	購入確認が保留中です。後で再試行してください。
+Purchases restored. Ads removed.	購入が復元されました。広告が削除されました。
+Purple Antibiotic Box	紫色の抗生物質の箱
+Purple Mask Box	パープルマスクボックス
+Purple Vitamin Bottle	紫色のビタミンボトル
+R search / M magnet / U upgrade	Rサーチ/Mマグネット/Uアップグレード
+RACK	棚
+RATE LAB SORTING	ラボのソートを評価する
+RATS	ネズミ
+REMOVE ADS	広告を削除
+REPLAY TUTORIAL	リプレイチュートリアル
+RESET SETTINGS	設定をリセットする
+RESTORE PURCHASES	購入履歴を復元する
+RESUME	再開
+RETRY	再試行
+RETRY CONNECTION	接続を再試行してください
+RIGHT	右
+Rack	棚
+Rack Guide	棚ガイド
+Rack complete!	ラック完成！
+Rack full	ラックがいっぱいです
+Racks and run progress reset.	ラックと実行の進行状況がリセットされます。
+Racks organized: matching items moved together	ラックの整理: 一致するアイテムを一緒に移動
+Radio	ラジオ
+Received	受け取りました
+Recommended:	推奨:
+Reconnect, then tap RETRY.	再接続し、「再試行」をタップします。
+Recovered	回復しました
+Red First Aid Box	赤い救急箱
+Red Medicine Bottle	赤い薬瓶
+Red Protein Bar	レッドプロテインバー
+Red Thermal Blanket	赤いサーマルブランケット
+Remaining	残り
+Remaining includes floor items and items in your hand.	残りには床アイテムと手持ちのアイテムが含まれます。
+Remove Ads disables automatic ads. Reward videos remain optional.	広告を削除すると自動広告が無効になります。特典ビデオは引き続きオプションです。
+Restore cancelled or unsuccessful. Please try again.	復元がキャンセルされたか失敗しました。もう一度試してください。
+Restore failed. Please try later.	復元に失敗しました。後で試してください。
+Restore requested.	復元が要求されました。
+Restore unavailable.	復元はできません。
+Restore verification pending.	復元の検証が保留中です。
+Restoring purchases...	購入を復元しています...
+Retry	再試行
+Reward added!	報酬を追加しました！
+Reward saving. Please wait.	Reward saving.お待ちください。
+Rosie Bunny	うさぎロージー
+SAME FLOOR	同じフロア
+SAVE	セーブ
+SEARCH	検索
+SEARCH +	検索+
+SEARCH COUNT	サーチ数
+SEARCH USES	用途の検索
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	サーチで同じおもちゃを探そう。手ぶらなら、おもちゃのある棚を狙おう。
+SEARCH outlines matching loose items for at least 30 seconds.	一致するルースアイテムを少なくとも 30 秒間検索します。
+SELECT AN ITEM	項目を選択してください
+SELECT ITEM	項目を選択
+SELECTED	選択中
+SETTINGS	設定
+SHORT GOAL	ボーナスゴール
+SHORT GOALS COMPLETE	短い目標を完了しました
+SKIP	スキップ
+SLOT	スロット
+SLOT LEFT	空きスロット
+SLOTS LEFT	空きスロット
+SORT YOUR RACKS	ラックを並べ替える
+SORTED	整理済み
+SOUND	音
+SOUND: OFF	サウンド: オフ
+SOUND: ON	サウンド: オン
+START NEW RUN	新しい実行を開始する
+STEP	ステップ
+STORE	ショップ
+STORE & PRIVACY	ストアとプライバシー
+Saffron Cub	子トラサフラン
+Save delayed — retrying. Keep the game open.	保存が遅れています - 再試行しています。ゲームを開いたままにしておきます。
+Saving purchase. Delivery will retry.	節約購入。配信は再試行されます。
+Scarlet Ruby	紅色ルビー
+Search	検索
+Search already active — no charge	検索はすでにアクティブです - 料金はかかりません
+Search:	検索:
+Seconds	秒
+Select a carried item first	最初に所持品を選択してください
+Select a carried item to guide SEARCH and MAGNET.	所持アイテムを選択して検索とマグネットをガイドします。
+Select an item	項目を選択してください
+Select item	項目を選択
+Selected	選択済み
+Set down	設置する
+Share your experience on the store.	ストアでのあなたの経験を共有してください。
+Sky Truffle	空色トリュフ
+Slot	スロット
+Slot tokens	スロットトークン
+Slots	スロット
+Sort new items	新しいアイテムを並べ替える
+Sort new items to earn a reward	新しいアイテムを整理して報酬を獲得
+Sorted	整理済み
+Sorting goal complete!	仕分け目標完了！
+Spool Bandage	巻き包帯
+Sprinkle Taffy	スプレータフィー
+Start a fresh sorting run?	新たに並べ替えを開始しますか?
+Store	ショップ
+Store unavailable or already owned.	ストアが利用できないか、すでに所有されています。
+Store unavailable.	ストアは利用できません。
+Store unavailable. Please try later.	ストアは利用できません。後で試してください。
+Sunny Star	お星さまサニー
+Surgical Gloves Box	手術用グローブボックス
+TASK	目標
+THROW	投げる
+TO FIND	見つけるために
+TOOLS & REWARDS	ツールと報酬
+TOSS into	投げ込む
+TOSS!	トス！
+TURN AROUND	振り向く
+TURN LEFT	左折
+TURN RIGHT	右折
+Tab cycle held item	タブサイクル保持アイテム
+Tall Vitamin Tube	トールビタミンチューブ
+Tap DROP to throw one item gently forward.	「ドロップ」をタップすると、アイテムを 1 つ前方にそっと投げます。
+Tap PICK to grab the item you are aiming at.	「拾う」をタップして目的のアイテムを掴みます。
+Tap PICK to grab this item.	「拾う」をタップしてこのアイテムを取得します。
+Tap PLACE. The first item on a rack decides what that rack holds.	「場所」をタップします。ラック上の最初のアイテムによって、そのラックに何を保持するかが決まります。
+Teal Mask Box	ティールマスクボックス
+Teal Ruby	青緑ルビー
+Test Tube	試験管
+Thanks for playing!	遊んでくれてありがとう！
+Thermal Blanket	サーマルブランケット
+Thermometer	温度計
+This rack holds	このラックには収納できます
+Tom Cat	ねこトム
+Too big for this rack	このラックには大きすぎます
+Tutorial complete!	チュートリアルが完了しました！
+UPPER FLOOR	上層階
+USE 1	使い方1
+USE CASH	お金を使う
+USE FOR	用途
+Ube Octopus	タコのウベ
+Unable to load the lab.	ラボをロードできません。
+Unavailable	利用不可
+Unicorn Kitten	ユニコーン子ねこ
+Use + beside Collected Items to add carry slots.	収集したアイテムの横にある + を使用して、キャリー スロットを追加します。
+Use cash for search, magnet and extra carry slots.	検索、マグネット、追加のキャリースロットには現金を使用してください。
+Use the joystick to walk around the lab.	ジョイスティックを使用してラボ内を歩き回ります。
+Use the left joystick to move. Drag the right side to look around.	左のジョイスティックを使用して移動します。右側をドラッグして周囲を見回します。
+Uses owned:	所有用途:
+Video and store offers are currently unavailable.	ビデオおよびストアの特典は現在ご利用いただけません。
+Video cancelled. No reward used.	動画はキャンセルされました。報酬は使用されません。
+Video closed. Reward requires completion.	Video closed.報酬には完了が必要です。
+Video could not play. No reward used.	ビデオを再生できませんでした。報酬は使用されません。
+Video unavailable.	ビデオは利用できません。
+Violet Ruby	紫ルビー
+Vitamin Bottle	ビタミンボトル
+WASD move / drag right to look	WASD を右に移動/ドラッグして見てください
+WATCH AD	広告を見る
+WATCH AD +50 CASH	広告を見る +50 キャッシュ
+WELCOME BACK!	おかえりなさい！
+WELCOME TO LAB SORTING	ラボソーティングへようこそ
+Wait for pickup to finish — no charge	受け取りが完了するまで待ちます - 料金はかかりません
+Wakie Takie	無線機
+Walk to the marked rack	マークされたラックまで歩きます
+Walkie Talkie	無線機
+Watching reward video...	特典動画を見ていると…
+Water Purification	水の浄化
+Well done!	よくやった！
+White Bandage Roll	白い包帯ロール
+White Gloves Box	白いグローブボックス
+White Water Tablets	ホワイトウォータータブレット
+Wide Radio	ワイドラジオ
+Wrong item	間違った項目
+Wrong rack	違う棚
+Yellow Medicine Bottle	黄色の薬瓶
+Yellow Painkiller Box	黄色の鎮痛剤ボックス
+Yellow Protein Bar	黄色のプロテインバー
+You've sorted every item in this lab!	このラボのすべてのアイテムを並べ替えました。
+Your completed lab is unchanged.	完了したラボは変更されません。
+Your feedback helps us improve Lab Sorting.	あなたのフィードバックはラボ分類の改善に役立ちます。
+Your item will drop forward when there is room.	スペースがある場合、アイテムは前方にドロップされます。
+Your progress is saved. Reconnect to continue.	進行状況が保存されます。続行するには再接続してください。
+available — no charge	利用可能 - 無料
+cash	現金
+categories organized	整理されたカテゴリー
+completion history stay saved.	完了履歴は保存されたままになります。
+default	デフォルト
+drag with mouse or touchpad	マウスまたはタッチパッドでドラッグする
+empty rack	空のラック
+fast	速い
+found	見つかりました
+held	所持中
+items	アイテム
+left to sort	並べ替えるために残った
+loose	床の上に
+lost item	忘れ物
+lost item(s) to the safe area	忘れ物を安全な場所に移動
+lost items	忘れ物
+low cash	現金が少ない
+m), then aim the + anywhere on it.	m)、その上の任意の場所に + を向けます。
+milestones unlocked	マイルストーンのロックが解除されました
+new items to next reward	次の報酬への新しいアイテム
+of	の
+rack	棚
+racks completed	ラックが完成しました
+remaining	残り
+remaining — no charge	残り — 料金なし
+slots	スロット
+slow	遅い
+sorted	整理済み
+to the safe area	安全な場所へ
+uses	用途
+video	ビデオ
+Online	オンライン
+Offline	オフライン
+Local network	ローカルネットワーク
+Reduced motion	動きを減らす
+First 10 toys	最初の10個のおもちゃ
+Privacy options	プライバシーの選択
+Ad privacy	広告プライバシーオプション
+Diagnostics	クラッシュレポート
+Watch video	広告を見る
+Place a toy	おもちゃを置こう
+Rack limit reached	棚の上限です
+Fill its rack first	今の棚を埋めよう
+Use a matching rack	合う棚を選ぼう
+Aim at a stocked rack	おもちゃのある棚を狙おう

@@ -1,0 +1,659 @@
+    Remaining 	    Remaining 
+   |   Cash 	   |   Cash 
+   |   Slot tokens 	   |   Slot tokens 
+   |   Slots 	   |   Slots 
+  (E)	  (E)
+  (F)	  (F)
+  (Q)	  (Q)
+  (W A S D)	  (W A S D)
+  (drag with mouse or touchpad)	  (drag with mouse or touchpad)
+  x	  x
+ (low cash)	 (low cash)
+ SLOT LEFT	 SLOT LEFT
+ SLOTS LEFT	 SLOTS LEFT
+ available — no charge	 available — no charge
+ does not exist for 	 does not exist for 
+ found	 found
+ held	 held
+ items	 items
+ loose 	 loose 
+ lost item	 lost item
+ m	 m
+ rack	 rack
+ remaining     	 remaining     
+ remaining — no charge	 remaining — no charge
+ sorted	 sorted
+ sorted     	 sorted     
+ — FULL	 — FULL
+),new Parameter(	),new Parameter(
+):GuidedRack?	):GuidedRack?
+);busy=true;Status=	);busy=true;Status=
++(id==	+(id==
++1 SLOT  $	+1 SLOT  $
+0123456789abcdef	0123456789abcdef
+< LEFT	< LEFT
+< RACK	< RACK
+ACTION SIZE	ACTION SIZE
+ACTION SIZE  100%	ACTION SIZE  100%
+AD PRIVACY OPTIONS	AD PRIVACY OPTIONS
+ADS REMOVED	ADS REMOVED
+AHEAD	AHEAD
+ALL	ALL
+ALL FOUND	ALL FOUND
+ALL FOUND:	ALL FOUND:
+ALL ITEMS	ALL ITEMS
+ALL MILESTONES COMPLETE	ALL MILESTONES COMPLETE
+ALMOST DONE!	ALMOST DONE!
+APPLY	APPLY
+AUTO	AUTO
+Active:	Active:
+Ad Offer	Ad Offer
+Ad privacy options open on mobile devices.	Ad privacy options open on mobile devices.
+Add one permanent carry slot.	Add one permanent carry slot.
+Added 1	Added 1
+Added 1 	Added 1 
+Added to your supplies	Added to your supplies
+Ads removed. Optional reward videos remain available.	Ads removed. Optional reward videos remain available.
+Aim at a rack	Aim at a rack
+Air Movement	Air Movement
+Analytics	Analytics
+Analytics: 	Analytics: 
+Analytics: OFF	Analytics: OFF
+Analytics: ON	Analytics: ON
+Antibiotic	Antibiotic
+AppLovin	AppLovin
+Attribution	Attribution
+Attribution: 	Attribution: 
+Attribution: OFF	Attribution: OFF
+Attribution: ON	Attribution: ON
+Auto	Auto
+Auto chooses a starting quality for your device.	Auto chooses a starting quality for your device.
+BACK	BACK
+BEST VALUE	BEST VALUE
+BIG CASH	BIG CASH
+BIG PACK	BIG PACK
+BIG PACK +	BIG PACK +
+BUY 1	BUY 1
+Bandage Rolls	Bandage Rolls
+Batteries Small	Batteries Small
+Batteries large	Batteries large
+Berry Bun	Berry Bun
+Black Oxygen Cylinder	Black Oxygen Cylinder
+Blood Bag	Blood Bag
+Blood Sample Tube	Blood Sample Tube
+Blue Antibiotic Box	Blue Antibiotic Box
+Blue Gloves Box	Blue Gloves Box
+Blue Medicine Bottle	Blue Medicine Bottle
+Blue Starberry	Blue Starberry
+Blue Water Tablets	Blue Water Tablets
+Blueberry Dino	Blueberry Dino
+Bring matching loose items into your hands.	Bring matching loose items into your hands.
+Bubbles Fish	Bubbles Fish
+CAPACITY	CAPACITY
+CAPACITY MAX	CAPACITY MAX
+CARRY CAPACITY	CARRY CAPACITY
+CARRY SLOTS	CARRY SLOTS
+CASH	CASH
+CASH  	CASH  
+CHOOSE LANGUAGE	CHOOSE LANGUAGE
+COLLECTED	COLLECTED
+COLLECTED 	COLLECTED 
+CONTINUE	CONTINUE
+CONTINUE EXPLORING	CONTINUE EXPLORING
+CameraTarget	CameraTarget
+Camo Thermal Blanket	Camo Thermal Blanket
+Capacity	Capacity
+Capacity 	Capacity 
+Capacity upgraded to	Capacity upgraded to
+Capacity upgraded to 	Capacity upgraded to 
+Caramel Truffle	Caramel Truffle
+Cash	Cash
+Cash 	Cash 
+Cash Offer	Cash Offer
+Cash balance	Cash balance
+Cash, tools, capacity upgrades and	Cash, tools, capacity upgrades and
+Category complete!	Category complete!
+Changes save automatically. Close this panel to try your look speed.	Changes save automatically. Close this panel to try your look speed.
+Checking connection...	Checking connection...
+Checking connection…	Checking connection…
+Checking internet connection...	Checking internet connection...
+Choose your language	Choose your language
+Cleo Kitten	Cleo Kitten
+Collected Items	Collected Items
+Collected Items 0 / 10	Collected Items 0 / 10
+Compact Radio	Compact Radio
+Complete any item type	Complete any item type
+Completion milestone secured!	Completion milestone secured!
+Connecting to store...	Connecting to store...
+Contacting store...	Contacting store...
+Could not restore pending purchases.	Could not restore pending purchases.
+Could not save the new run.	Could not save the new run.
+Crash reports	Crash reports
+Crash reports: 	Crash reports: 
+Crash reports: OFF	Crash reports: OFF
+Crash reports: ON	Crash reports: ON
+Cream Ration Pack	Cream Ration Pack
+DONE	DONE
+DROP	DROP
+Disinfectant Spray	Disinfectant Spray
+Displaying Ad In:	Displaying Ad In:
+Drag on the right side of the screen to look around.	Drag on the right side of the screen to look around.
+Drop	Drop
+Dropped	Dropped
+Dropped 	Dropped 
+E pick / F place / Q drop	E pick / F place / Q drop
+EMPTY / NEW ITEM	EMPTY / NEW ITEM
+EMPTY RACK	EMPTY RACK
+Each rack holds one item type.	Each rack holds one item type.
+Edges	Edges
+Emergency Tool kit Blue	Emergency Tool kit Blue
+Emergency Tool kit Green	Emergency Tool kit Green
+Empty hands	Empty hands
+Empty rack — assign selected item	Empty rack — assign selected item
+English	English
+Extra Padding	Extra Padding
+FIND STAIRS DOWN	FIND STAIRS DOWN
+FIND STAIRS UP	FIND STAIRS UP
+FOLLOW THE GLOW	FOLLOW THE GLOW
+FULL	FULL
+Face Mask Box	Face Mask Box
+Find an empty rack on this floor, or one holding the same item.	Find an empty rack on this floor, or one holding the same item.
+First	First
+First 	First 
+First Aid Box	First Aid Box
+First category complete	First category complete
+Flashlight	Flashlight
+Floor complete	Floor complete
+Focus:	Focus:
+Focus: finish a rack	Focus: finish a rack
+Food Rations	Food Rations
+GOAL COMPLETE	GOAL COMPLETE
+GOT IT	GOT IT
+GRAPHICS	GRAPHICS
+GRAPHICS QUALITY	GRAPHICS QUALITY
+Gas Mask	Gas Mask
+Get a slot with cash, a rewarded ad or the store	Get a slot with cash, a rewarded ad or the store
+Get magnet uses with cash, a rewarded ad or the store	Get magnet uses with cash, a rewarded ad or the store
+Get search uses with cash, a rewarded ad or the store	Get search uses with cash, a rewarded ad or the store
+Green First Aid Box	Green First Aid Box
+Green Oxygen Cylinder	Green Oxygen Cylinder
+Green Painkiller Box	Green Painkiller Box
+Green Ration Pack	Green Ration Pack
+Green Starberry	Green Starberry
+GuidedDone	GuidedDone
+GuidedStep	GuidedStep
+HANDS EMPTY	HANDS EMPTY
+HAPTICS	HAPTICS
+HAPTICS: 	HAPTICS: 
+HAPTICS: OFF	HAPTICS: OFF
+HAPTICS: ON	HAPTICS: ON
+HERE	HERE
+HIGH	HIGH
+HOLDING	HOLDING
+HOW TO PLAY	HOW TO PLAY
+Hand Sanitizer Bottles	Hand Sanitizer Bottles
+Hands	Hands
+Hands full — magnet not charged	Hands full — magnet not charged
+Hands full — place or throw an item	Hands full — place or throw an item
+Hands full! Place or drop an item.	Hands full! Place or drop an item.
+Hands start with 10 slots. DROP drops one selected item per tap.	Hands start with 10 slots. DROP drops one selected item per tap.
+Haptics	Haptics
+Hide Guide	Hide Guide
+High	High
+Highlight the selected item type anywhere in the lab.	Highlight the selected item type anywhere in the lab.
+How to play	How to play
+ITEM PROGRESS	ITEM PROGRESS
+ITEM PROGRESS    	ITEM PROGRESS    
+ITEMS	ITEMS
+ITEMS SORTED	ITEMS SORTED
+IV Bag	IV Bag
+Increase your permanent carry capacity.	Increase your permanent carry capacity.
+Integer formatting failed	Integer formatting failed
+Internet is required to play.	Internet is required to play.
+Invalid saved rack slot	Invalid saved rack slot
+Items return to the floor.	Items return to the floor.
+JOYSTICK SIZE	JOYSTICK SIZE
+JOYSTICK SIZE  100%	JOYSTICK SIZE  100%
+Jumping	Jumping
+KEEP EXPLORING	KEEP EXPLORING
+LAB COMPLETE!	LAB COMPLETE!
+LAB ORGANIZED!	LAB ORGANIZED!
+LAB SORTING	LAB SORTING
+LANGUAGE	LANGUAGE
+LAST	LAST
+LEFT	LEFT
+LET'S SORT	LET'S SORT
+LOOK SENSITIVITY	LOOK SENSITIVITY
+LOOK SENSITIVITY  	LOOK SENSITIVITY  
+LOW	LOW
+LOW: 30 FPS target, no realtime shadows	LOW: 30 FPS target, no realtime shadows
+LOWER FLOOR	LOWER FLOOR
+Lab 50% sorted	Lab 50% sorted
+Lab Connectivity	Lab Connectivity
+Lab fully sorted	Lab fully sorted
+LabUI	LabUI
+Landing body 	Landing body 
+Language	Language
+Language: 	Language: 
+Left to sort:	Left to sort:
+Lilac Truffle	Lilac Truffle
+Lime Pip	Lime Pip
+Loading lab…	Loading lab…
+Look sensitivity	Look sensitivity
+LookSensitivity	LookSensitivity
+Looking at a nearby item...	Looking at a nearby item...
+Low	Low
+MAGNET	MAGNET
+MAGNET  	MAGNET  
+MAGNET  $	MAGNET  $
+MAGNET  +	MAGNET  +
+MAGNET +	MAGNET +
+MAGNET COUNT	MAGNET COUNT
+MAGNET USES	MAGNET USES
+MAGNET collects matching items. Hands full? Place or drop an item.	MAGNET collects matching items. Hands full? Place or drop an item.
+MATCHING RACK	MATCHING RACK
+MAX CAPACITY	MAX CAPACITY
+MEDIUM	MEDIUM
+MEDIUM / HIGH: 60 FPS target	MEDIUM / HIGH: 60 FPS target
+MOVE & LOOK	MOVE & LOOK
+MOVE SPEED	MOVE SPEED
+MOVE SPEED  1.00x	MOVE SPEED  1.00x
+MUSIC	MUSIC
+Magnet	Magnet
+Magnet collected	Magnet collected
+Magnet collected 	Magnet collected 
+MagnetVisual	MagnetVisual
+Maple Tabby	Maple Tabby
+Maximum capacity reached — no charge	Maximum capacity reached — no charge
+Medical Test Kit	Medical Test Kit
+Medicine Bottle	Medicine Bottle
+Medium	Medium
+Micro Scope	Micro Scope
+Micro Scope Big	Micro Scope Big
+Microscope	Microscope
+Misc	Misc
+Miso Tabby	Miso Tabby
+Mochi Panda	Mochi Panda
+NEXT	NEXT
+NICE SHOT!	NICE SHOT!
+NO CONNECTION	NO CONNECTION
+NO MATCH	NO MATCH
+NO THANKS	NO THANKS
+Nice shot!	Nice shot!
+Nice shot! 	Nice shot! 
+Nice! This rack now holds that item type.	Nice! This rack now holds that item type.
+No available item in reach	No available item in reach
+No available matches	No available matches
+No clear recovery point; retrying later	No clear recovery point; retrying later
+No forced ads	No forced ads
+No loose	No loose
+No loose 	No loose 
+No privacy form is required for this session.	No privacy form is required for this session.
+No purchases to restore.	No purchases to restore.
+No room to drop	No room to drop
+No video available or capacity is full.	No video available or capacity is full.
+Non-finite save coordinate	Non-finite save coordinate
+Not enough cash	Not enough cash
+Not enough cash or capacity is full	Not enough cash or capacity is full
+Nothing collected — no charge	Nothing collected — no charge
+Now sort every item to finish the lab.	Now sort every item to finish the lab.
+OFF	OFF
+ON	ON
+OPEN STORE	OPEN STORE
+Off	Off
+Offline — sorting is still available.	Offline — sorting is still available.
+On	On
+Opening store...	Opening store...
+Optional Background Overscan	Optional Background Overscan
+Oxygen Cylinder	Oxygen Cylinder
+PACK	PACK
+PACK +	PACK +
+PAUSE	PAUSE
+PAUSED	PAUSED
+PICK	PICK
+PICK & DROP	PICK & DROP
+PLACE	PLACE
+PLAY AGAIN	PLAY AGAIN
+PLAY AGAIN?	PLAY AGAIN?
+PREVIOUS	PREVIOUS
+PRIVACY CHOICES	PRIVACY CHOICES
+PRIVACY POLICY	PRIVACY POLICY
+PURCHASE	PURCHASE
+Painkiller	Painkiller
+Peaches	Peaches
+Pick a toy first	Pick a toy first
+Pick an item first	Pick an item first
+Pick an item, then assign an empty rack.	Pick an item, then assign an empty rack.
+Pick or select an item first — magnet not charged	Pick or select an item first — magnet not charged
+Pick up an item first.	Pick up an item first.
+Pick up another item first.	Pick up another item first.
+Picked	Picked
+Picked 	Picked 
+Pippin Penguin	Pippin Penguin
+Pitch	Pitch
+Place here	Place here
+Placed	Placed
+Placed 	Placed 
+Please try again.	Please try again.
+Please wait or tap RETRY.	Please wait or tap RETRY.
+Preparing video...	Preparing video...
+Prices are provided by your store.	Prices are provided by your store.
+Privacy connection timed out. Retrying.	Privacy connection timed out. Retrying.
+Privacy service unavailable.	Privacy service unavailable.
+Progress saved	Progress saved
+Protein Bar	Protein Bar
+Purchase awaiting approval.	Purchase awaiting approval.
+Purchase cancelled or unsuccessful.	Purchase cancelled or unsuccessful.
+Purchase confirmation pending.	Purchase confirmation pending.
+Purchase delivered.	Purchase delivered.
+Purchase delivery pending.	Purchase delivery pending.
+Purchase pending. Your reward will be delivered after confirmation.	Purchase pending. Your reward will be delivered after confirmation.
+Purchase verification pending. Please retry later.	Purchase verification pending. Please retry later.
+Purchases restored. Ads removed.	Purchases restored. Ads removed.
+Purple Antibiotic Box	Purple Antibiotic Box
+Purple Mask Box	Purple Mask Box
+Purple Vitamin Bottle	Purple Vitamin Bottle
+R search / M magnet / U upgrade	R search / M magnet / U upgrade
+RACK	RACK
+RACK >	RACK >
+RATE LAB SORTING	RATE LAB SORTING
+RATS	RATS
+REMOVE ADS	REMOVE ADS
+REMOVE ADS  	REMOVE ADS  
+REPLAY TUTORIAL	REPLAY TUTORIAL
+RESET SETTINGS	RESET SETTINGS
+RESTORE PURCHASES	RESTORE PURCHASES
+RESUME	RESUME
+RETRY	RETRY
+RETRY CONNECTION	RETRY CONNECTION
+RIGHT	RIGHT
+RIGHT >	RIGHT >
+Rack	Rack
+Rack Guide	Rack Guide
+Rack complete!	Rack complete!
+Rack full	Rack full
+Rack point 	Rack point 
+Racks and run progress reset.	Racks and run progress reset.
+Racks organized: matching items moved together	Racks organized: matching items moved together
+Radio	Radio
+Ready	Ready
+Received	Received
+Received 	Received 
+Recommended:	Recommended:
+Reconnect, then tap RETRY.	Reconnect, then tap RETRY.
+Recovered	Recovered
+Recovered 	Recovered 
+Recovery configuration missing, or not in Play mode	Recovery configuration missing, or not in Play mode
+Red First Aid Box	Red First Aid Box
+Red Medicine Bottle	Red Medicine Bottle
+Red Protein Bar	Red Protein Bar
+Red Thermal Blanket	Red Thermal Blanket
+Remaining	Remaining
+Remaining includes floor items and items in your hand.	Remaining includes floor items and items in your hand.
+Remove Ads disables automatic ads. Reward videos remain optional.	Remove Ads disables automatic ads. Reward videos remain optional.
+Restore cancelled or unsuccessful. Please try again.	Restore cancelled or unsuccessful. Please try again.
+Restore failed. Please try later.	Restore failed. Please try later.
+Restore requested.	Restore requested.
+Restore unavailable.	Restore unavailable.
+Restore verification pending.	Restore verification pending.
+Restoring purchases...	Restoring purchases...
+Retry	Retry
+Reward added!	Reward added!
+Reward saving. Please wait.	Reward saving. Please wait.
+Rig	Rig
+Rosie Bunny	Rosie Bunny
+SAME FLOOR	SAME FLOOR
+SAVE	SAVE
+SEARCH	SEARCH
+SEARCH  	SEARCH  
+SEARCH  $	SEARCH  $
+SEARCH +	SEARCH +
+SEARCH COUNT	SEARCH COUNT
+SEARCH USES	SEARCH USES
+SEARCH finds matches. Empty hands? Aim at a stocked rack.	SEARCH finds matches. Empty hands? Aim at a stocked rack.
+SEARCH outlines matching loose items for at least 30 seconds.	SEARCH outlines matching loose items for at least 30 seconds.
+SELECT AN ITEM	SELECT AN ITEM
+SELECT ITEM	SELECT ITEM
+SELECTED	SELECTED
+SELECTED  	SELECTED  
+SETTINGS	SETTINGS
+SHORT GOAL	SHORT GOAL
+SHORT GOAL  Sort new items  	SHORT GOAL  Sort new items  
+SHORT GOALS COMPLETE	SHORT GOALS COMPLETE
+SKIP	SKIP
+SLOT	SLOT
+SLOT LEFT	SLOT LEFT
+SLOTS LEFT	SLOTS LEFT
+SORT YOUR RACKS	SORT YOUR RACKS
+SORTED	SORTED
+SORTED  	SORTED  
+SOUND	SOUND
+SOUND: 	SOUND: 
+SOUND: OFF	SOUND: OFF
+SOUND: ON	SOUND: ON
+START NEW RUN	START NEW RUN
+STEP	STEP
+STEP 	STEP 
+STORE	STORE
+STORE & PRIVACY	STORE & PRIVACY
+STREAK x	STREAK x
+Safe Area Monitor (Shared)	Safe Area Monitor (Shared)
+Saffron Cub	Saffron Cub
+Save delayed — retrying. Keep the game open.	Save delayed — retrying. Keep the game open.
+Saving purchase. Delivery will retry.	Saving purchase. Delivery will retry.
+Scarlet Ruby	Scarlet Ruby
+Search	Search
+Search already active — no charge	Search already active — no charge
+Search:	Search:
+Search: 	Search: 
+Seconds	Seconds
+Select a carried item first	Select a carried item first
+Select a carried item to guide SEARCH and MAGNET.	Select a carried item to guide SEARCH and MAGNET.
+Select an item	Select an item
+Select item	Select item
+Selected	Selected
+Selected 	Selected 
+Set down	Set down
+Share your experience on the store.	Share your experience on the store.
+Short drop landing	Short drop landing
+Skipping invalid sorting save: 	Skipping invalid sorting save: 
+Sky Truffle	Sky Truffle
+Slot	Slot
+Slot tokens	Slot tokens
+Slots	Slots
+Sort new items	Sort new items
+Sort new items to earn a reward	Sort new items to earn a reward
+Sorted	Sorted
+Sorting drop requires a BoxCollider	Sorting drop requires a BoxCollider
+Sorting goal complete!	Sorting goal complete!
+Sorting save failed; retaining latest snapshot: 	Sorting save failed; retaining latest snapshot: 
+Sorting save has not completed: 	Sorting save has not completed: 
+SortingItem	SortingItem
+Sound	Sound
+Spool Bandage	Spool Bandage
+Sprinkle Taffy	Sprinkle Taffy
+Stable Movement	Stable Movement
+Start a fresh sorting run?	Start a fresh sorting run?
+Store	Store
+Store unavailable or already owned.	Store unavailable or already owned.
+Store unavailable.	Store unavailable.
+Store unavailable. Please try later.	Store unavailable. Please try later.
+Sunny Star	Sunny Star
+Surgical Gloves Box	Surgical Gloves Box
+TASK	TASK
+THROW	THROW
+TO FIND	TO FIND
+TOOLS & REWARDS	TOOLS & REWARDS
+TOSS into	TOSS into
+TOSS into 	TOSS into 
+TOSS!	TOSS!
+TURN AROUND	TURN AROUND
+TURN LEFT	TURN LEFT
+TURN RIGHT	TURN RIGHT
+Tab cycle held item	Tab cycle held item
+Tall Vitamin Tube	Tall Vitamin Tube
+Tap DROP to throw one item gently forward.	Tap DROP to throw one item gently forward.
+Tap PICK to grab the item you are aiming at.	Tap PICK to grab the item you are aiming at.
+Tap PICK to grab this item.	Tap PICK to grab this item.
+Tap PLACE. The first item on a rack decides what that rack holds.	Tap PLACE. The first item on a rack decides what that rack holds.
+Target assistance and hold	Target assistance and hold
+Teal Mask Box	Teal Mask Box
+Teal Ruby	Teal Ruby
+Temporary drop physics (3 bodies)	Temporary drop physics (3 bodies)
+Tenjin	Tenjin
+Test Tube	Test Tube
+Thanks for playing!	Thanks for playing!
+Thermal Blanket	Thermal Blanket
+Thermometer	Thermometer
+This rack holds	This rack holds
+This rack holds 	This rack holds 
+Tom Cat	Tom Cat
+Too big for this rack	Too big for this rack
+Toss into far racks	Toss into far racks
+Tutorial Rack Guide	Tutorial Rack Guide
+Tutorial complete!	Tutorial complete!
+TutorialDone	TutorialDone
+TutorialPage	TutorialPage
+UPPER FLOOR	UPPER FLOOR
+USD	USD
+USE 1	USE 1
+USE CASH	USE CASH
+USE FOR	USE FOR
+USE FOR $	USE FOR $
+Ube Octopus	Ube Octopus
+Unable to load the lab.	Unable to load the lab.
+Unavailable	Unavailable
+Unicorn Kitten	Unicorn Kitten
+Use + beside Collected Items to add carry slots.	Use + beside Collected Items to add carry slots.
+Use cash for search, magnet and extra carry slots.	Use cash for search, magnet and extra carry slots.
+Use the joystick to walk around the lab.	Use the joystick to walk around the lab.
+Use the left joystick to move. Drag the right side to look around.	Use the left joystick to move. Drag the right side to look around.
+Uses owned:	Uses owned:
+Uses owned: 	Uses owned: 
+Video and store offers are currently unavailable.	Video and store offers are currently unavailable.
+Video cancelled. No reward used.	Video cancelled. No reward used.
+Video closed. Reward requires completion.	Video closed. Reward requires completion.
+Video could not play. No reward used.	Video could not play. No reward used.
+Video unavailable.	Video unavailable.
+Violet Ruby	Violet Ruby
+Vitamin Bottle	Vitamin Bottle
+WASD move / drag right to look	WASD move / drag right to look
+WATCH AD	WATCH AD
+WATCH AD +50 CASH	WATCH AD +50 CASH
+WELCOME BACK!	WELCOME BACK!
+WELCOME TO LAB SORTING	WELCOME TO LAB SORTING
+Wait for pickup to finish — no charge	Wait for pickup to finish — no charge
+Wakie Takie	Wakie Takie
+Walk to the marked rack	Walk to the marked rack
+Walkie Talkie	Walkie Talkie
+Watching reward video...	Watching reward video...
+Water Purification	Water Purification
+Well done!	Well done!
+Well done! +$	Well done! +$
+White Bandage Roll	White Bandage Roll
+White Gloves Box	White Gloves Box
+White Water Tablets	White Water Tablets
+Wide Radio	Wide Radio
+Wrong item	Wrong item
+Wrong rack	Wrong rack
+Yellow Medicine Bottle	Yellow Medicine Bottle
+Yellow Painkiller Box	Yellow Painkiller Box
+Yellow Protein Bar	Yellow Protein Bar
+You've sorted every item in this lab!	You've sorted every item in this lab!
+Your completed lab is unchanged.	Your completed lab is unchanged.
+Your feedback helps us improve Lab Sorting.	Your feedback helps us improve Lab Sorting.
+Your item will drop forward when there is room.	Your item will drop forward when there is room.
+Your progress is saved. Reconnect to continue.	Your progress is saved. Reconnect to continue.
+_BaseColor	_BaseColor
+ad:	ad:
+ad_impression	ad_impression
+ad_platform	ad_platform
+ad_revenue	ad_revenue
+ad_source	ad_source
+arc overlap	arc overlap
+arc sweep	arc sweep
+available — no charge	available — no charge
+cash	cash
+categories organized	categories organized
+category	category
+complete	complete
+completion history stay saved.	completion history stay saved.
+context	context
+currency	currency
+default	default
+deviation	deviation
+drag with mouse or touchpad	drag with mouse or touchpad
+empty rack	empty rack
+en	en
+false	false
+fast	fast
+first-ten	first-ten
+flight recovery	flight recovery
+found	found
+game	game
+half	half
+held	held
+https	https
+iap:	iap:
+interstitial_shown	interstitial_shown
+items	items
+lab_session_pause	lab_session_pause
+lab_session_start	lab_session_start
+lab_sorting	lab_sorting
+left to sort	left to sort
+loose	loose
+lost item	lost item
+lost item(s) to the safe area	lost item(s) to the safe area
+lost items	lost items
+low cash	low cash
+m), then aim the + anywhere on it.	m), then aim the + anywhere on it.
+magnet_used	magnet_used
+milestone_completed	milestone_completed
+milestones unlocked	milestones unlocked
+new items to next reward	new items to next reward
+no type	no type
+null	null
+of	of
+placed_this_session	placed_this_session
+placements	placements
+purchase_confirmed	purchase_confirmed
+purchase_delivered	purchase_delivered
+purchase_started	purchase_started
+rack	rack
+rack_completed	rack_completed
+racks completed	racks completed
+remaining	remaining
+remaining — no charge	remaining — no charge
+reward_ad_completed	reward_ad_completed
+reward_ad_started	reward_ad_started
+search_used	search_used
+settled	settled
+sleep	sleep
+slide overlap	slide overlap
+slide sweep	slide sweep
+slots	slots
+slow	slow
+sorted	sorted
+sorting_progress	sorting_progress
+timeout	timeout
+to the safe area	to the safe area
+uses	uses
+v 	v 
+v RACK	v RACK
+value	value
+video	video
+writer timeout	writer timeout
+Online	Online
+Offline	Offline
+Local network	Local network
+Reduced motion	Reduced motion
+First 10 toys	First 10 toys
+Privacy options	Privacy options
+Ad privacy	Ad privacy
+Diagnostics	Diagnostics
+Watch video	Watch video
+Place a toy	Place a toy
+Rack limit reached	Rack limit reached
+Fill its rack first	Fill its rack first
+Use a matching rack	Use a matching rack
+Aim at a stocked rack	Aim at a stocked rack
