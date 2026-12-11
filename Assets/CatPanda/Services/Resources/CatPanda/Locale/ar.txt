@@ -480,3 +480,7 @@ Rack limit reached	اكتمل عدد الرفوف
 Fill its rack first	أكمل رفها أولاً
 Use a matching rack	اختر الرف المناسب
 Aim at a stocked rack	وجّه المؤشر إلى رف عليه ألعاب
+
+Move with the joystick.	تحرّك بعصا التحكم.
+Swipe right side to look.	اسحب على الجانب الأيمن للنظر حولك.
+Run to rack	اركض إلى الرف

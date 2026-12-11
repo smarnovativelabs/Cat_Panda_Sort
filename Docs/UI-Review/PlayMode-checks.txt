@@ -1,0 +1,17 @@
+PANDA_RACK_LIMIT_PASS | four claimed, fifth rejected after reload, held toy placed on fourth
+PANDA_RACK_BOOSTERS_PASS | held priority, empty rack, search cash, magnet credit and save replay
+PANDA_SPILL_SAVE_PASS | prior flat-floor drop reconciled; pickup survived the second load
+PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6600 unique toys and rack slots | 54 fixtures and 25 quotas | completed-floor reload | truncated last transaction recovered | search 6/magnet 30 | three cash bundles, prorated slot cap and duplicate grants verified
+PANDA_CONTROL_PIXELS Move pad=14489
+PANDA_CONTROL_PIXELS Swipe cue=7982
+PANDA_SERVICES_PLAY_PASS | first-run language, Reduced motion, modal input lock, HUD store, cash refill, tutorial actions, replay/skip and eight gameplay event triggers
+PANDA_PLAY_ACCEPTANCE_PASS | real bootstrap, Cinemachine camera/impulse setup, playable first view, 6600 stock, HUD settings open/close, 25 unique catalogue portraits, idempotent earned reward, actual HUD Pick, rack guide arrow, arrival pin, Place, guide clear, bound rack | near=185 cells=6
+PANDA_LOADING_HANDOFF_PASS | fast reveal hid loading, slow wait showed it; controls followed fade | setup frames observed=5
+PANDA_CONTACT_PASS | loose mesh pressed, returned to rest; idle and teleport silent; nearby contacts coalesced to one soft cue
+PANDA_RETURN_VISIT_PASS | second Bootstrap launch bypassed the Cinemachine fall and restored the playable floor
+PANDA_RACK_LIMIT_HUD_PASS | short hint on aim and tap, held item preserved, matching rack pinned or indicated
+PANDA_RACK_BOARD_PASS | wall and full-stock clearance, both island approaches, Polish empty hint and sign targeting
+PANDA_SLOT_CUES_PASS | wall and both island approaches, pin, exact committed mesh, invalid and empty hand
+PANDA_RACK_BOOSTER_HUD_PASS | empty/occluded targets rejected, stocked sign search and magnet accepted, search repeat free
+PANDA_CHECKOUT_UI_PASS | simulated store response, resolution and delayed resume; no purchase initiated
+PANDA_PANEL_CONTROLS_PASS | independent movement/look pointers, floating return, modal input lock, all service pages and real completion

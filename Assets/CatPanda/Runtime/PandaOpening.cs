@@ -19,6 +19,12 @@ namespace CatPanda
     {
         const int PreviewLayer=30;
         const int ShakeChannel=1<<11;
+        const float CloseUpAt=1.48f;
+        const float SideCut=2.82f;
+        const float QuakeAt=3.22f;
+        const float AudioImpactAt=2.02f;
+        const float ShakeDuration=2.30f;
+        const float MinimumShot=5.40f;
         const double LoadingHintDelay=.4;
         public bool Opaque {get;private set;}
         Camera view;
@@ -27,10 +33,14 @@ namespace CatPanda
         Text loading;
         CinemachineCamera introCamera;
         CinemachineImpulseListener listener;
-        CinemachineImpulseSource source;
+        CinemachineImpulseManager.ImpulseEvent quake;
         Sequence shot;
         Tween fading;
-        readonly System.Collections.Generic.List<Mesh> previewMeshes=new System.Collections.Generic.List<Mesh>(2);
+        PandaOpeningStock[] stock;
+        Vector3 closeUpTarget;
+        CinemachineImpulseSource source;
+        bool reduced;
+        float shotEnd;
         bool closing,revealing;
         double blackSince;
         readonly Vector3 origin=new Vector3(0,220,0);
@@ -54,106 +64,136 @@ namespace CatPanda
             view.backgroundColor=new Color32(247,211,163,255);view.nearClipPlane=.04f;view.farClipPlane=20;
             var brain=view.GetComponent<CinemachineBrain>();if(!brain)brain=view.gameObject.AddComponent<CinemachineBrain>();
             brain.IgnoreTimeScale=true;
-            var rig=new GameObject("Shelf close-up",typeof(CinemachineCamera));rig.transform.SetParent(transform,false);
-            var position=origin+new Vector3(-.18f,2.04f,-5.6f);
-            var rotation=Quaternion.Euler(10.4f,1.1f,0);
-            rig.transform.SetPositionAndRotation(position,rotation);view.transform.SetPositionAndRotation(position,rotation);
+            var rig=new GameObject("Aisle tracking camera",typeof(CinemachineCamera));
+            rig.transform.SetParent(transform,false);
             introCamera=rig.GetComponent<CinemachineCamera>();introCamera.Priority=30;
-            var lens=introCamera.Lens;lens.FieldOfView=Mathf.Max(28,2*Mathf.Atan(2.65f/(5.6f*Mathf.Max(.5f,view.aspect)))*Mathf.Rad2Deg);
-            lens.NearClipPlane=.04f;lens.FarClipPlane=20;introCamera.Lens=lens;
-            listener=rig.AddComponent<CinemachineImpulseListener>();listener.ChannelMask=ShakeChannel;listener.Gain=1;
+            var lens=introCamera.Lens;lens.NearClipPlane=.04f;lens.FarClipPlane=24;introCamera.Lens=lens;
+            reduced=PandaSkin.ReducedMotion;
+            listener=rig.AddComponent<CinemachineImpulseListener>();
+            listener.ChannelMask=ShakeChannel;listener.Gain=1;listener.UseCameraSpace=true;
             source=stage.AddComponent<CinemachineImpulseSource>();
             var def=source.ImpulseDefinition;
             def.ImpulseChannel=ShakeChannel;def.ImpulseType=CinemachineImpulseDefinition.ImpulseTypes.Uniform;
-            def.ImpulseShape=CinemachineImpulseDefinition.ImpulseShapes.Custom;def.ImpulseDuration=1.12f;
-            def.CustomImpulseShape=new AnimationCurve(new Keyframe(0,0),new Keyframe(.10f,.46f),new Keyframe(.22f,-.36f),
-                new Keyframe(.39f,.95f),new Keyframe(.53f,-.66f),new Keyframe(.68f,.39f),new Keyframe(.84f,-.21f),new Keyframe(1,0));
+            def.ImpulseShape=CinemachineImpulseDefinition.ImpulseShapes.Custom;def.ImpulseDuration=ShakeDuration;
+            def.CustomImpulseShape=new AnimationCurve(
+                new Keyframe(0,0),new Keyframe(.038f,-.62f),new Keyframe(.082f,1),new Keyframe(.14f,-.82f),
+                new Keyframe(.21f,.53f),new Keyframe(.28f,-.32f),new Keyframe(.34f,.46f),new Keyframe(.40f,-.58f),
+                new Keyframe(.47f,.35f),new Keyframe(.54f,-.21f),new Keyframe(.62f,.25f),
+                new Keyframe(.70f,-.14f),new Keyframe(.80f,.09f),new Keyframe(.91f,-.035f),new Keyframe(1,0));
+            stock=stage.GetComponentsInChildren<PandaOpeningStock>();
+            shotEnd=MinimumShot;
+            foreach(var rack in stock)
+            {
+                rack.Prepare(view,reduced);
+                shotEnd=Mathf.Max(shotEnd,QuakeAt+rack.SettledAt+.55f);
+            }
+            closeUpTarget=FindCloseUpTarget();
+            SampleShot(0);
+            view.transform.SetPositionAndRotation(rig.transform.position,rig.transform.rotation);
             skip.SetActive(true);curtain.alpha=0;loading.gameObject.SetActive(false);
+            if(PlayerPrefs.GetInt("CatPanda.Sound",1)!=0)
+            {
+                var clip=Resources.Load<AudioClip>("CatPanda/Opening/Rack tremor");
+                if(clip)
+                {
+                    var audio=stage.AddComponent<AudioSource>();audio.playOnAwake=false;
+                    audio.spatialBlend=0;audio.clip=clip;audio.PlayDelayed(QuakeAt-AudioImpactAt);
+                }
+            }
             shot=DOTween.Sequence().SetUpdate(true);
-            shot.Insert(0,rig.transform.DOMoveX(position.x+.15f,1.4f).SetEase(Ease.InOutSine));
-            shot.InsertCallback(1.45f,()=>{
-                if(!PandaSkin.ReducedMotion)source.GenerateImpulseWithVelocity(new Vector3(.085f,.026f,0));
-            });
-            var moving=stage.transform.Find("Falling toys");
-            foreach(var part in stage.GetComponentsInChildren<MeshFilter>())
-            {
-                if(!part.name.EndsWith(" stocked",StringComparison.Ordinal))continue;
-                var stock=part.GetComponent<PandaOpeningStock>();
-                if(stock && stock.Prepare(view))
-                {
-                    if(moving)
-                    {
-                        string foregroundName="Falling "+part.name.Substring(0,part.name.Length-" stocked".Length);
-                        foreach(Transform toy in moving)if(toy.name==foregroundName)toy.gameObject.SetActive(false);
-                    }
-                    shot.Insert(1.46f,DOTween.To(()=>0f,stock.SetFall,.98f,.98f).SetEase(Ease.Linear));
-                }
-                else AddStockFall(part);
-            }
-            if(moving)for(int i=0;i<moving.childCount;i++)
-            {
-                var toy=moving.GetChild(i);
-                if(!toy.gameObject.activeSelf)continue;
-                var dest=new Vector3(toy.position.x+(i%2==0?.09f:-.12f),origin.y+.17f,toy.position.z-.46f);
-                shot.Insert(1.45f+i*.075f,toy.DOJump(dest,.16f,1,.64f).SetEase(Ease.InQuad));
-                shot.Insert(1.45f+i*.075f,toy.DOLocalRotate(new Vector3(10,0,(i%2==0?14:-18)),.64f));
-            }
-            shot.InsertCallback(2.78f,()=>Close(false));
+            shot.Append(DOTween.To(()=>0f,SampleShot,shotEnd,shotEnd).SetEase(Ease.Linear));
+            shot.AppendCallback(()=>Close(false));
         }
-        // The two display batches contain four vertices per toy. Animate their shared
-        // mesh directly for one second; gameplay stock never needs intro physics.
-        void AddStockFall(MeshFilter part)
+
+        static float ShotEase(float from,float to,float time)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(from,to,time));
+
+        Vector3 FindCloseUpTarget()
         {
-            var mesh=part.mesh;
-            previewMeshes.Add(mesh);
-            mesh.MarkDynamic();
-            var vertices=mesh.vertices;
-            var output=new Vector3[vertices.Length];
-            int count=vertices.Length/4;
-            var starts=new Vector3[count];
-            var ends=new Vector3[count];
-            var delays=new float[count];
-            var turns=new float[count];
-            var random=new System.Random(count);
-            for(int i=0;i<count;i++)
+            // Follow one actual front-row toy in the first bay to move.
+            PandaOpeningStock first=null;
+            foreach(var bay in stock)
+                if(bay.centers.Length>0 && (!first||bay.waveDelay<first.waveDelay))first=bay;
+            if(!first)return new Vector3(0,1.45f,-.15f);
+            Vector3 seat=first.centers[0];
+            foreach(var c in first.centers)
             {
-                var center=(vertices[i*4]+vertices[i*4+2])*.5f;
-                starts[i]=center;
-                ends[i]=new Vector3(center.x+Mathf.Lerp(-.67f,.67f,(float)random.NextDouble()),
-                    .15f+(float)random.NextDouble()*.11f, -1.1f-(float)random.NextDouble()*.98f);
-                delays[i]=(float)random.NextDouble()*.2f;
-                turns[i]=Mathf.Lerp(-.85f,.85f,(float)random.NextDouble());
+                bool sameDeck=Mathf.Abs(c.y-seat.y)<.01f;
+                bool sameRow=Mathf.Abs(c.z-seat.z)<.01f;
+                if(c.y>seat.y+.01f || (sameDeck && (c.z<seat.z-.01f || (sameRow && Mathf.Abs(c.x)<Mathf.Abs(seat.x)))))
+                    seat=c;
             }
-            var sign=stage.transform.Find(part.name.Substring(0,part.name.Length-" stocked".Length)+" sign/Stock count");
-            var label=sign?sign.GetComponent<Text>():null;
-            int previous=-1,total=count+2;
-            shot.Insert(1.46f,DOTween.To(()=>0f,elapsed=>{
-                int left=0;
-                for(int i=0;i<count;i++)
-                {
-                    float t=Mathf.Clamp01((elapsed-delays[i])/.78f);
-                    if(t<.09f)left++;
-                    float travel=1-(1-t)*(1-t);
-                    var center=Vector3.Lerp(starts[i],ends[i],travel);
-                    center.y=Mathf.Lerp(starts[i].y,ends[i].y,t*t)+Mathf.Sin(t*Mathf.PI)*.20f;
-                    float angle=turns[i]*travel;
-                    float sin=Mathf.Sin(angle),cos=Mathf.Cos(angle);
-                    for(int j=0;j<4;j++)
-                    {
-                        int v=i*4+j;var offset=vertices[v]-starts[i];
-                        output[v]=center+new Vector3(offset.x*cos-offset.y*sin,offset.x*sin+offset.y*cos,offset.z);
-                    }
-                }
-                mesh.vertices=output;
-                if(label)
-                {
-                    if(elapsed<.08f)left+=2;
-                    if(previous!=left){label.text=left+" / "+total;previous=left;}
-                }
-            },.98f,.98f).SetEase(Ease.Linear));
-            var bounds=mesh.bounds;bounds.Encapsulate(new Vector3(bounds.center.x,-.2f,-2.5f));bounds.Expand(new Vector3(1.6f,.6f,0));
-            mesh.bounds=bounds;
+            return first.transform.TransformPoint(seat+Vector3.up*first.toySize.y*.12f)-origin;
         }
+
+        void SampleShot(float time)
+        {
+            float tremor=time-QuakeAt;
+            foreach(var rack in stock)rack.Sample(tremor);
+            Vector3 aim;
+            float angle,reach,height,fov,dutch=0;
+            if(reduced)
+            {
+                aim=new Vector3(0,.90f,-1.2f);
+                angle=18;reach=6.1f;height=2.1f;fov=38;
+            }
+            else if(time<CloseUpAt)
+            {
+                // Pass the island displays on the way into the fully stocked wall aisle.
+                float u=ShotEase(0,CloseUpAt,time);
+                aim=new Vector3(.26f-.23f*u,1.90f-.48f*u,-.68f+.47f*u);
+                angle=Mathf.Lerp(23,8,u);reach=Mathf.Lerp(12.4f,8.15f,u);
+                height=Mathf.Lerp(3.45f,2.24f,u);fov=Mathf.Lerp(46,38,u);
+            }
+            else if(time<SideCut)
+            {
+                float u=ShotEase(CloseUpAt,SideCut,time);
+                aim=closeUpTarget+Vector3.right*Mathf.Lerp(-.035f,.017f,u);
+                angle=Mathf.Lerp(14f,4f,u);reach=Mathf.Lerp(.95f,.76f,u);
+                height=aim.y+Mathf.Lerp(.075f,.035f,u);fov=32f;
+            }
+            else
+            {
+                // Cut across the aisle, track the leading edge of the spill, then settle on the floor.
+                float push=ShotEase(SideCut,QuakeAt+.35f,time);
+                float follow=ShotEase(QuakeAt+.32f,QuakeAt+1.99f,time);
+                float coast=ShotEase(QuakeAt+1.40f,shotEnd-.50f,time);
+                aim=new Vector3(.24f-.24f*follow,1.22f-.58f*follow,-.08f-.94f*follow-.42f*coast);
+                angle=39+3f*push-17f*follow-3f*coast;
+                reach=4.76f-.20f*push+.52f*follow+1.14f*coast;
+                height=1.30f+.12f*push-.57f*follow+.78f*coast;
+                fov=36f+4.5f*follow;
+                if(tremor>0 && tremor<ShakeDuration)
+                {
+                    float pulse=Mathf.SmoothStep(0,1,tremor/.12f)*Mathf.Exp(-1.47f*tremor)
+                        *(1-ShotEase(ShakeDuration-.3f,ShakeDuration,tremor));
+                    dutch=pulse*(3.9f*Mathf.Sin(tremor*15f)+.9f*Mathf.Sin(tremor*26f));
+                    height+=pulse*.052f*Mathf.Sin(tremor*23.1f);
+                    if(quake==null)
+                    {
+                        quake=source.ImpulseDefinition.CreateAndReturnEvent(source.transform.position,new Vector3(.215f,-.13f,.045f));
+                        quake.Envelope.HoldForever=true;
+                    }
+                    quake.StartTime=CinemachineImpulseManager.Instance.CurrentTime-tremor;
+                }
+            }
+            if(tremor<=0 || tremor>=ShakeDuration)StopQuake();
+            // Preserve horizontal coverage on narrower landscape tablets.
+            float horizontalFit=Mathf.Max(1,1.65f/Mathf.Max(.1f,view.aspect));
+            fov=2*Mathf.Atan(Mathf.Tan(fov*.5f*Mathf.Deg2Rad)*horizontalFit)*Mathf.Rad2Deg;
+            var offset=Quaternion.Euler(0,-angle,0)*Vector3.back*reach;
+            var position=aim+offset;position.y=height;
+            introCamera.transform.SetPositionAndRotation(origin+position,Quaternion.LookRotation(aim-position,Vector3.up));
+            var lens=introCamera.Lens;lens.FieldOfView=fov;lens.Dutch=dutch;introCamera.Lens=lens;
+        }
+
+        void StopQuake()
+        {
+            if(quake==null)return;
+            quake.Envelope.HoldForever=false;
+            quake.StartTime=CinemachineImpulseManager.Instance.CurrentTime-ShakeDuration;
+            quake=null;
+        }
+
         void Update()
         {
             if(Opaque)
@@ -175,7 +215,18 @@ namespace CatPanda
         {
             if(closing||Opaque)return;
             closing=true;skip.SetActive(false);
-            if(skipped){PandaServices.IntroSkipped(shot.Elapsed());if(listener)listener.enabled=false;shot?.Pause();}
+            if(skipped)
+            {
+                PandaServices.IntroSkipped(shot.Elapsed());shot.Pause();StopQuake();
+                if(listener)listener.enabled=false;
+                var audio=stage.GetComponent<AudioSource>();
+                if(audio)
+                {
+                    audio.Stop();
+                    var tap=Resources.Load<AudioClip>("CatPanda/ActionAudio/ButtonRoundPop");
+                    if(tap && PlayerPrefs.GetInt("CatPanda.Sound",1)!=0)audio.PlayOneShot(tap,.72f);
+                }
+            }
             fading=DOTween.To(()=>curtain.alpha,a=>curtain.alpha=a,1,.25f).SetUpdate(true).OnComplete(Black);
         }
         void Black()
@@ -210,10 +261,11 @@ namespace CatPanda
             var cover=Rect("Fade",root.transform,Vector2.zero,Vector2.one);var fill=cover.gameObject.AddComponent<Image>();fill.color=Color.black;fill.raycastTarget=false;
             curtain=cover.gameObject.AddComponent<CanvasGroup>();curtain.blocksRaycasts=false;
             loading=Label("Loading",cover, new Vector2(.22f,.07f),new Vector2(.78f,.16f),PandaServices.Translate("Loading"),24);
-            var box=Rect("Skip",root.transform,new Vector2(.80f,.075f),new Vector2(.965f,.17f));skip=box.gameObject;
-            var bg=box.gameObject.AddComponent<Image>();bg.color=new Color32(40,22,22,218);bg.raycastTarget=false;
-            PandaSkin.Decorate(bg,"Red");
-            var skipText=Label("Label",box,new Vector2(.12f,.12f),new Vector2(.88f,.88f),PandaServices.Translate("Skip"),25);
+            var box=Rect("Skip",root.transform,new Vector2(.86f,.040f),new Vector2(.985f,.15f));skip=box.gameObject;
+            var badge=Rect("Skip background",box,new Vector2(.14f,.16f),new Vector2(.94f,.79f));
+            var bg=badge.gameObject.AddComponent<Image>();bg.color=new Color32(28,25,31,165);bg.raycastTarget=false;
+
+            var skipText=Label("Label",badge,Vector2.zero,Vector2.one,PandaServices.Translate("Skip"),20);
             PandaSkin.Outline(skipText);
             skip.SetActive(false);
         }
@@ -231,7 +283,8 @@ namespace CatPanda
         void OnDestroy()
         {
             shot?.Kill();fading?.Kill();
-            foreach(var mesh in previewMeshes)if(mesh)Destroy(mesh);
+            StopQuake();
+
         }
     }
 }

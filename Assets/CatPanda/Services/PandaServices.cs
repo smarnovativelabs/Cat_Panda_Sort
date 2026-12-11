@@ -38,6 +38,7 @@ namespace CatPanda
         {
             if(!player || balance==null || grant==null)throw new ArgumentNullException();
             var self=Instance;
+
             if(!self)self=new GameObject("Cat Panda Services").AddComponent<PandaServices>();
             if(self.Player)Unbind(self.Player);
             self.Player=player;self.balance=balance;self.grant=grant;
@@ -45,7 +46,7 @@ namespace CatPanda
             player.Translate=Translate;player.SettingsRequested=self.OpenSettings;
             player.CatalogueRequested=()=>self.OpenExtraPage(Page.Catalogue);
             player.CapacityRequested=()=>self.OpenExtraPage(Page.Capacity);
-            player.StoreRequested=()=>self.OpenExtraPage(Page.Store);
+            player.StoreRequested=reason=>{self.storeReason=reason;self.OpenExtraPage(Page.Store);};
             player.RefillRequested=kind=>{self.refillKind=kind;self.OpenExtraPage(Page.Refill);};
             player.ExternalMenuOpen=()=>self.menu||self.closedFrame==Time.frameCount;
             player.RefreshPreferences();
@@ -68,7 +69,7 @@ namespace CatPanda
         {
             if(!Instance||Instance.Player!=player)return;
             var self=Instance;
-            if(player){player.Feedback-=self.OnFeedback;player.SettingsRequested=null;player.CatalogueRequested=null;player.CapacityRequested=null;player.StoreRequested=null;player.RefillRequested=null;player.ExternalMenuOpen=null;player.Translate=null;if(self.menu)player.SetMenu(false);}
+            if(player){player.Train(Lesson.None);player.Feedback-=self.OnFeedback;player.SettingsRequested=null;player.CatalogueRequested=null;player.CapacityRequested=null;player.StoreRequested=null;player.RefillRequested=null;player.ExternalMenuOpen=null;player.Translate=null;if(self.menu)player.SetMenu(false);}
             self.Player=null;self.balance=null;self.grant=null;self.menu=false;self.choosingLanguage=false;self.reviewOnDismiss=false;
             self.DestroyPanel();self.ClearGuidance();
         }

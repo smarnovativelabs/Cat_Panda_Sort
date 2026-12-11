@@ -13,17 +13,10 @@ namespace CatPanda.Editor
         const string LayoutPath = "Assets/CatPanda/Resources/CatPanda/Floor1.bytes";
         static readonly int[] ExpectedStock =
         {
-            81,80,156,960,480,81,840,90,64,64,81,832,120,
-            120,120,108,40,108,969,108,864,54,54,54,72
+            96,84,160,1008,480,96,840,90,64,64,96,840,128,
+            128,128,120,40,120,1008,128,870,64,64,64,80
         };
-        static readonly int[][] ExpectedRackUses =
-        {
-            new[]{0,1,0},new[]{1,0,0},new[]{0,0,3},new[]{3,0,3},new[]{3,0,0},
-            new[]{0,1,0},new[]{5,0,0},new[]{1,0,0},new[]{0,0,2},new[]{0,0,2},
-            new[]{0,1,0},new[]{4,0,0},new[]{1,0,0},new[]{1,0,0},new[]{1,0,0},
-            new[]{1,0,0},new[]{0,0,1},new[]{0,1,0},new[]{3,1,3},new[]{0,0,3},
-            new[]{4,0,0},new[]{0,1,0},new[]{0,1,0},new[]{0,1,0},new[]{1,0,0}
-        };
+        static readonly int[] ExpectedRackUses = {3,7,5,14,12,4,21,9,2,2,3,35,8,8,8,3,1,3,21,4,29,4,4,4,5};
 
         [MenuItem("Tools/Cat Panda/Verify floor, save and boosters")]
         public static void Run()
@@ -39,14 +32,17 @@ namespace CatPanda.Editor
             try
             {
                 CheckGroundPiles(bytes);
+                CheckPickupSpace(bytes,Path.Combine(folder,"pickup-space.bin"));
+                CheckPileDrop(bytes,Path.Combine(folder,"pile-drop.bin"));
                 CheckRackLimit(bytes,Path.Combine(folder,"rack-limit.bin"));
                 CheckRackBoosters(bytes,Path.Combine(folder,"rack-boosters.bin"));
-                CheckPriorFloorDrop(bytes,Path.Combine(folder,"old-floor-drop.bin"));
+                CheckPriorFloorDrop(bytes,Path.Combine(folder,"old-floor-drop.bin"),0xcf);
+                CheckPriorFloorDrop(bytes,Path.Combine(folder,"pre-mix-drop.bin"),0xef);
                 SortAll(bytes,sortJournal,20261210);
                 SortAll(bytes,null,161803);
                 CheckBoosterRecovery(bytes,rewardJournal);
                 CheckStore(bytes,storeJournal);
-                Debug.Log("PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6600 unique toys and rack slots | 54 fixtures and 25 quotas | completed-floor reload | truncated last transaction recovered | search 6/magnet 30 | three cash bundles, prorated slot cap and duplicate grants verified");
+                Debug.Log("PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6860 unique toys and rack slots | 219 vertical shelves and 25 quotas | completed-floor reload | truncated last transaction recovered | search 6/magnet 30 | three cash bundles, prorated slot cap and duplicate grants verified");
             }
             finally
             {
@@ -56,6 +52,61 @@ namespace CatPanda.Editor
                 if(Directory.GetFileSystemEntries(folder).Length==0)Directory.Delete(folder);
             }
         }
+        static void CheckPickupSpace(byte[] layout,string path)
+        {
+            const int first=0,blocker=1;
+            try
+            {
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(floor.Pick(first) && floor.CanReturnToPickup(first),"First pickup lost its floor space.");
+                    Require(floor.Pick(blocker) && floor.Drop(blocker,floor.DisplayCenter(first),floor.DisplayRotation(first)),
+                        "Cannot stage an occupied pickup spot.");
+                    Require(!floor.CanReturnToPickup(first),"A different toy now occupies the pickup spot.");
+                }
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(!floor.CanReturnToPickup(first) && floor.Pick(blocker),"Occupied pickup spot not restored.");
+                    Require(floor.CanReturnToPickup(first) && floor.Drop(first,floor.DisplayCenter(first),floor.DisplayRotation(first)),
+                        "Vacating the pickup spot should allow return.");
+                    Require(floor.PlacedCount==0 && floor.InventoryCount==1,"Floor Drop changed rack progress.");
+                }
+                Debug.Log("PANDA_PICKUP_SPACE_PASS | occupied spot, journal reload, cleared spot, independent held items");
+            }
+            finally{if(File.Exists(path))File.Delete(path);}
+        }
+        static void CheckPileDrop(byte[] layout,string path)
+        {
+            const int support=0,child=1;
+            Vector3 landing,settled;
+            try
+            {
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    // Stage both toys on clear floor so only this panda can support the child.
+                    var baseCenter=new Vector3(-6f,floor.RestCenter(support).y,.5f);
+                    landing=baseCenter+Vector3.up*(baseCenter.y+floor.RestCenter(child).y);
+                    Require(floor.Pick(support) && floor.Drop(support,baseCenter,Quaternion.identity) &&
+                        floor.Pick(child) && floor.Drop(child,landing,Quaternion.identity,support),"Could not stage a supported drop.");
+                    Require(floor.PileSupport(child)==support && floor.SupportsPileToy(support),"Missing pile support.");
+                }
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(floor.PileSupport(child)==support && floor.DisplayCenter(child)==landing,"Dropped pile changed on reload.");
+                    Require(floor.Pick(support),"Could not remove the underlying panda.");
+                    settled=floor.DisplayCenter(child);
+                    Require(floor.PileSupport(child)<0 && settled.y<landing.y &&
+                        Mathf.Abs(settled.y-(landing.y-2*floor.DisplayCenter(support).y))<.001f,"Child did not settle on the floor.");
+                }
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(floor.DisplayCenter(child)==settled && floor.Pick(child) && floor.InventoryCount==2 &&
+                        floor.PlacedCount==0,"Settled toy state or ownership changed on reload.");
+                }
+                Debug.Log("PANDA_PILE_DROP_PASS | supported release, save reload, removal of support, settled toy re-pick");
+            }
+            finally{if(File.Exists(path))File.Delete(path);}
+        }
         static void CheckRackLimit(byte[] layout,string path)
         {
             int fourth=-1,fifth=-1,held=-1;
@@ -63,7 +114,7 @@ namespace CatPanda.Editor
             {
                 using(var floor=new PandaFloor(layout,path))
                 {
-                    int type=Array.FindIndex(ExpectedRackUses,q=>q[0]==4 && q[1]==0 && q[2]==0);
+                    int type=Array.IndexOf(ExpectedRackUses,4);
                     var claimed=new HashSet<int>();
                     for(int id=0;id<floor.ToyCount;id++)
                     {
@@ -73,14 +124,14 @@ namespace CatPanda.Editor
                         int rack=floor.ChooseRack(id,Vector3.zero);
                         if(claimed.Count==1 && floor.RackFilled(rack)==1)
                         {
-                            int other=0;while(other==rack||floor.IsTallShelf(other)||floor.IsIslandBin(other))other++;
+                            int other=0;while(other==rack)other++;
                             Require(floor.Placement(id,other)==PandaPlacement.FinishRack,"Partial rack should be filled first.");
                         }
                         Require(floor.Place(id,rack,out _),"Could not fill an eligible rack.");
                         claimed.Add(rack);
                         if(claimed.Count==4)fourth=rack;
                     }
-                    for(int r=0;r<floor.RackCount;r++)if(!floor.IsTallShelf(r)&&!floor.IsIslandBin(r)&&floor.RackType(r)<0){fifth=r;break;}
+                    for(int r=0;r<floor.RackCount;r++)if(floor.RackType(r)<0){fifth=r;break;}
                     Require(held>=0&&fifth>=0&&floor.RackFilled(fourth)==1,"Four-rack case missing.");
                 }
                 using(var restored=new PandaFloor(layout,path))
@@ -94,7 +145,7 @@ namespace CatPanda.Editor
             }
             finally {if(File.Exists(path))File.Delete(path);}
         }
-        static void CheckPriorFloorDrop(byte[] layout,string path)
+        static void CheckPriorFloorDrop(byte[] layout,string path,byte historyMask)
         {
             try
             {
@@ -105,12 +156,12 @@ namespace CatPanda.Editor
                     var occupied=f.RestCenter(1);
                     Require(f.Pick(0)&&f.Drop(0,occupied,Quaternion.identity),"Failed to author the drop fixture.");
                 }
-                // Exercise the previous flat-floor format with a now-occupied destination.
+                // Retain the flags of the historical layout, with a now-occupied destination.
                 var old=File.ReadAllBytes(path);
                 for(int start=4;start<old.Length;)
                 {
                     int size=BitConverter.ToUInt16(old,start),payload=start+6;
-                    old[payload]&=0xdf;
+                    old[payload]&=historyMask;
                     uint sum=2166136261;
                     for(int k=0;k<size;k++)sum=unchecked((sum^old[payload+k])*16777619);
                     Array.Copy(BitConverter.GetBytes(sum),0,old,start+2,4);
@@ -187,6 +238,7 @@ namespace CatPanda.Editor
                     if(delta.z>.35f && delta.z<3.5f && Mathf.Abs(delta.x)<1.25f)inFrontOfPlayer++;
                 }
                 Require(inFrontOfPlayer>=3,"Starting view needs a cluster of reachable toys.");
+                CheckGroundMix(floor);
                 Require(sideCount>=1600&&sideCount<=3200&&leanCount>=35&&leanCount<=150,"Check the mix of side-resting, leaning and upright toys.");
                 int partner=floor.PileSupport(firstLeaner);bool notified=false;
                 floor.ToyChanged+=id=>{if(id==firstLeaner)notified=true;};
@@ -195,13 +247,40 @@ namespace CatPanda.Editor
                 Debug.Log($"PANDA_GROUND_POSES sides={sideCount} leans={leanCount} ground/contact/settle verified");
             }
         }
+        static void CheckGroundMix(PandaFloor floor)
+        {
+            const float radius=PandaPilePoseBaker.GroundPairRadius;
+            var families=new string[floor.VariantCount];
+            for(int t=0;t<families.Length;t++)families[t]=PandaPilePoseBaker.GroundFamily(floor.DisplayName(t));
+            var grid=new Dictionary<(string family,int x,int z),List<int>>();
+            var paired=new HashSet<int>();
+            for(int i=0;i<floor.ToyCount;i++)
+            {
+                var p=floor.DisplayCenter(i);
+                string family=families[floor.ToyType(i)];
+                int x=Mathf.FloorToInt(p.x/radius),z=Mathf.FloorToInt(p.z/radius);
+                for(int u=x-1;u<=x+1;u++)for(int v=z-1;v<=z+1;v++)
+                {
+                    if(!grid.TryGetValue((family,u,v),out var neighbors))continue;
+                    foreach(int j in neighbors)
+                    {
+                        var delta=p-floor.DisplayCenter(j);delta.y=0;
+                        if(delta.sqrMagnitude>=radius*radius)continue;
+                        Require(paired.Add(i)&&paired.Add(j),"Ground toys form a same-family chain near toy "+i);
+                    }
+                }
+                if(!grid.TryGetValue((family,x,z),out var cell))grid[(family,x,z)]=cell=new List<int>();
+                cell.Add(i);
+            }
+            Debug.Log($"PANDA_GROUND_MIX_PASS | {floor.ToyCount} toy positions, {paired.Count/2} pairs, no same-family triples within {radius} m");
+        }
         static void SortAll(byte[] layout,string journal,int seed)
         {
             var rng=new System.Random(seed);
-            int[] assignedRacks=new int[6600];
+            int[] assignedRacks=new int[6860];
             using(var floor=new PandaFloor(layout,journal))
             {
-                Require(floor.ToyCount==6600 && floor.RackCount==54,"Unexpected stock/fixture count.");
+                Require(floor.ToyCount==6860 && floor.RackCount==219,"Unexpected stock/fixture count.");
                 var count=new int[25];var ids=new int[floor.ToyCount];var choices=new List<int>(floor.RackCount);
                 for(int id=0;id<ids.Length;id++)
                 {
@@ -214,6 +293,8 @@ namespace CatPanda.Editor
                     int j=rng.Next(i+1);int tmp=ids[i];ids[i]=ids[j];ids[j]=tmp;
                 }
                 var positions=new HashSet<Vector3>();
+                var lastSlot=new Vector3[floor.RackCount];
+                var art=PandaArt.Load();
                 int completions=0;
                 foreach(int id in ids)
                 {
@@ -226,31 +307,44 @@ namespace CatPanda.Editor
                     if(!floor.CanPlace(id,wrong))Require(!floor.Place(id,wrong,out _) && floor.SelectedId==id,"Invalid rack consumed held toy.");
                     Require(floor.Place(id,selected,out bool done) && floor.ItemRack(id)==selected,"Valid place failed.");
                     Require(floor.RackType(selected)==floor.ToyType(id),"Mixed rack.");
+                    var rotation=floor.RackRotation(selected);
+                    var slot=Quaternion.Inverse(rotation)*(floor.DisplayCenter(id)-floor.RackBase(selected));
+                    var size=art.toys[floor.ToyType(id)].size;
+                    Require(Quaternion.Angle(rotation,floor.DisplayRotation(id))<.01f &&
+                        Mathf.Abs(slot.x-.00355f)+size.x/2<=1.3695f/2 && Mathf.Abs(slot.z-.03375f)+size.z/2<=.4915f/2,
+                        "Toy does not face forward inside its shelf.");
+                    if(floor.RackFilled(selected)>1)
+                    {
+                        var prev=lastSlot[selected];
+                        bool sameDeck=Mathf.Abs(slot.y-prev.y)<.0001f;
+                        bool sameRow=Mathf.Abs(slot.z-prev.z)<.0001f;
+                        Require(slot.y<prev.y-.0001f || sameDeck &&
+                            (slot.z>prev.z+.0001f || sameRow && slot.x<prev.x-.0001f),"Shelf fill order changed.");
+                    }
+                    lastSlot[selected]=slot;
                     Require(positions.Add(floor.DisplayCenter(id)),"Duplicate logical display position.");
                     assignedRacks[id]=selected;
                     if(done)completions++;
                 }
-                Require(completions==floor.RackCount && floor.PlacedCount==6600 && floor.InventoryCount==0,"Floor completion mismatch.");
-                Require(floor.SupplyBalance("Cash")==802,"Short goals, rack or milestone payouts differ from the full-floor budget.");
-                var used=new int[25,3];var totals=new int[3];var fixtures=new int[3];
+                Require(completions==floor.RackCount && floor.PlacedCount==6860 && floor.InventoryCount==0,"Floor completion mismatch.");
+                Require(floor.SupplyBalance("Cash")==989,"Short goals, rack or milestone payouts differ from the full-floor budget.");
+                var used=new int[25];
                 for(int r=0;r<floor.RackCount;r++)
                 {
-                    // Island pairs are the final eight fixtures in the approved Floor 1 bake.
-                    int profile=floor.IsTallShelf(r)?2:r>=floor.RackCount-8?1:0;
-                    Require(floor.RackFilled(r)==floor.RackSlots(r) && floor.RackSlots(r)>0,"Unfinished rack "+r);
-                    used[floor.RackType(r),profile]++;totals[profile]+=floor.RackFilled(r);fixtures[profile]++;
+                    int type=floor.RackType(r);
+                    Require(floor.IsTallShelf(r)&&!floor.IsIslandBin(r),"Horizontal fixture "+r);
+                    Require(floor.RackFilled(r)==floor.RackSlots(r) && floor.RackSlots(r)==ExpectedStock[type]/ExpectedRackUses[type],
+                        "Unfinished shelf or incorrect capacity "+r);
+                    used[type]++;
                 }
-                for(int t=0;t<count.Length;t++)
-                    for(int p=0;p<3;p++)Require(used[t,p]==ExpectedRackUses[t][p],"Profile quota mismatch: "+t+"/"+p);
-                Require(totals[0]==5190 && totals[1]==654 && totals[2]==756,"Wrong slot totals.");
-                Require(fixtures[0]==29 && fixtures[1]==8 && fixtures[2]==17,"Wrong fixture profile counts.");
+                for(int t=0;t<count.Length;t++)Require(used[t]==ExpectedRackUses[t],"Shelf quota mismatch: "+t);
             }
             if(journal==null)return;
             using(var restored=new PandaFloor(layout,journal))
             {
-                Require(restored.Restored && restored.PlacedCount==6600,"Completed floor not restored.");
-                Require(restored.SupplyBalance("Cash")==802,"Replaying placement bonuses changed the wallet.");
-                for(int id=0;id<6600;id++)
+                Require(restored.Restored && restored.PlacedCount==6860,"Completed floor not restored.");
+                Require(restored.SupplyBalance("Cash")==989,"Replaying placement bonuses changed the wallet.");
+                for(int id=0;id<6860;id++)
                     Require(restored.ToyState(id)==PandaDisplayState.Placed && restored.ItemRack(id)==assignedRacks[id],"Restored owner mismatch "+id);
             }
         }

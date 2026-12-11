@@ -481,3 +481,7 @@ Rack limit reached	Лимит полок исчерпан
 Fill its rack first	Заполни её полку
 Use a matching rack	Выбери нужную полку
 Aim at a stocked rack	Наведи прицел на полку с игрушками
+
+Move with the joystick.	Двигайся джойстиком.
+Swipe right side to look.	Веди пальцем справа, чтобы осмотреться.
+Run to rack	Бегом к полке

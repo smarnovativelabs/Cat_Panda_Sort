@@ -479,3 +479,7 @@ Rack limit reached	Limite de estantes
 Fill its rack first	Encha a estante atual
 Use a matching rack	Use a estante certa
 Aim at a stocked rack	Mire numa estante com brinquedos
+
+Move with the joystick.	Use o joystick para andar.
+Swipe right side to look.	Deslize no lado direito para olhar.
+Run to rack	Correr à estante

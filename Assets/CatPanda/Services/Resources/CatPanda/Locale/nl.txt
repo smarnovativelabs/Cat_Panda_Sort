@@ -468,3 +468,7 @@ Rack limit reached	Reklimiet bereikt
 Fill its rack first	Vul eerst zijn rek
 Use a matching rack	Kies het juiste rek
 Aim at a stocked rack	Richt op een rek met knuffels
+
+Move with the joystick.	Loop met de joystick.
+Swipe right side to look.	Veeg rechts om rond te kijken.
+Run to rack	Ren naar het rek

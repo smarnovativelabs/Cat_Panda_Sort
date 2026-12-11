@@ -8,7 +8,8 @@ Shader "CatPanda/FarToys"
  #pragma multi_compile_fog
  #include "UnityCG.cginc"
  sampler2D _MainTex; float _SearchType; float4 _PileStep, _PilePrevStep; float _PileClock;
- struct Vertex {float4 vertex:POSITION;float2 uv:TEXCOORD0;float2 corner:TEXCOORD1;float type:TEXCOORD2;float3 up:TEXCOORD3;};
+ float4 _ToyRhythm, _HoverIds;
+ struct Vertex {float4 vertex:POSITION;float2 uv:TEXCOORD0;float2 corner:TEXCOORD1;float2 typeId:TEXCOORD2;float3 up:TEXCOORD3;};
  struct Varying {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;half selected:TEXCOORD1;UNITY_FOG_COORDS(2)};
  float4 pulseAt(float2 pos,float4 step) {
     float age=_PileClock-step.w;
@@ -21,10 +22,16 @@ Shader "CatPanda/FarToys"
  Varying vert(Vertex v) {
     Varying o;
     float4 a=pulseAt(v.vertex.xz,_PileStep), b=pulseAt(v.vertex.xz,_PilePrevStep);
-    float4 w=v.type<0?float4(0,0,0,0):(a.w>=b.w?a:b);
+    float4 w=v.typeId.x<0?float4(0,0,0,0):(a.w>=b.w?a:b);
     v.vertex.y*=1-w.w;v.vertex.xyz+=w.xyz;
     float3 centre=UnityObjectToViewPos(v.vertex);
     float2 corner=v.corner;
+    float phase=frac(v.typeId.y*73.0/256.0)*6.283185;
+    float breath=.016*dot(_ToyRhythm.xy,float2(cos(phase),sin(phase)))*_ToyRhythm.z;
+    float pop=.06*(_HoverIds.z*(abs(v.typeId.y-_HoverIds.x)<.4)+_HoverIds.w*(abs(v.typeId.y-_HoverIds.y)<.4))*_ToyRhythm.z;
+    corner.x*=1+pop-.35*breath;
+    corner.x+=(abs(v.corner.y)+v.corner.y)*.016*(_ToyRhythm.y*cos(phase)-_ToyRhythm.x*sin(phase))*_ToyRhythm.z;
+    corner.y+=(abs(corner.y)+corner.y)*(pop+breath);
     if(dot(v.up,v.up)>.5){
         float2 projected=mul((float3x3)UNITY_MATRIX_V,v.up).xy;
         float len=length(projected);
@@ -33,7 +40,7 @@ Shader "CatPanda/FarToys"
     }
     corner.y*=1-w.w;
     o.pos=mul(UNITY_MATRIX_P,float4(centre.xy+corner,centre.z,1));
-    o.uv=v.uv; o.selected=1-step(.4,abs(_SearchType-v.type));
+    o.uv=v.uv; o.selected=1-step(.4,abs(_SearchType-v.typeId.x));
     UNITY_TRANSFER_FOG(o,o.pos);return o;
  }
  fixed4 frag(Varying i):SV_Target {

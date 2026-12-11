@@ -478,3 +478,7 @@ Rack limit reached	棚の上限です
 Fill its rack first	今の棚を埋めよう
 Use a matching rack	合う棚を選ぼう
 Aim at a stocked rack	おもちゃのある棚を狙おう
+
+Move with the joystick.	スティックで移動しよう。
+Swipe right side to look.	画面右側をスワイプして見回そう。
+Run to rack	棚まで走る

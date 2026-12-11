@@ -7,6 +7,8 @@ namespace CatPanda
     [DefaultExecutionOrder(-400)]
     public sealed class PandaFloorEntry : MonoBehaviour
     {
+        // The 40 x 38 m L-shaped floor has a 55 m diagonal. Allow room for the outer walls.
+        public const float ShopFarClip = 60f;
         public bool Ready { get; private set; }
         public bool Playable { get; private set; }
         public Camera View { get; private set; }
@@ -57,14 +59,14 @@ namespace CatPanda
             var actor=new GameObject("Sorting Player");actor.transform.SetParent(transform,false);
             actor.transform.SetPositionAndRotation(Floor.PlayerPosition,Quaternion.Euler(0,Floor.PlayerLook.x,0));
             View.transform.SetParent(actor.transform,false);
-            View.transform.localPosition=new Vector3(0,1.55f,0);
+            View.transform.localPosition=Vector3.up*PandaPlayer.EyeHeight;
             View.transform.localRotation=Quaternion.Euler(Floor.PlayerLook.y,0,0);
             View.orthographic=false;View.fieldOfView=65;View.nearClipPlane=.04f;
-            View.farClipPlane=80;View.cullingMask=~0;
+            View.farClipPlane=ShopFarClip;View.useOcclusionCulling=true;View.cullingMask=~0;
             EnsureFloorColliders();
             Player=actor.AddComponent<PandaPlayer>();Player.enabled=false;
             World=gameObject.AddComponent<PandaWorld>();World.enabled=false;
-            var firstView=Floor.PlayerPosition+Vector3.up*1.55f;
+            var firstView=Floor.PlayerPosition+Vector3.up*PandaPlayer.EyeHeight;
             if(PandaBoot.Active)yield return World.PrepareFirstView(Floor,firstView);
             else World.Begin(Floor,firstView);
             Player.Begin(Floor,World,View);
@@ -111,7 +113,7 @@ namespace CatPanda
         void SavePose()
         {
             if(!Playable||Floor==null||!Player||!View)return;
-            Floor.RememberPlayer(Player.transform.position,new Vector2(Player.transform.eulerAngles.y,Mathf.DeltaAngle(0,View.transform.localEulerAngles.x)));
+            Floor.RememberPlayer(Player.transform.position,Player.LookAngles);
         }
         void OnApplicationPause(bool paused){if(paused)SavePose();}
         void OnApplicationQuit(){SavePose();}

@@ -5,11 +5,10 @@ namespace CatPanda
 {
     public sealed partial class PandaServices
     {
-        enum Lesson { Move, Look, Pick, Place, Search, Magnet, Capacity }
         const string LessonKey="CatPanda.TutorialStep", DoneKey="CatPanda.TutorialViewed";
         static readonly string[] lessonText={
-            "Use the left joystick to move. Drag the right side to look around.",
-            "Drag on the right side of the screen to look around.",
+            "Move with the joystick.",
+            "Swipe right side to look.",
             "Tap PICK to grab the item you are aiming at.",
             "Tap PLACE. The first item on a rack decides what that rack holds.",
             "SEARCH finds matches. Empty hands? Aim at a stocked rack.",
@@ -39,13 +38,18 @@ namespace CatPanda
         }
         void EnterLesson(Lesson next)
         {
+            if(next==Lesson.Pick && Player.Stock.InventoryCount>=Player.Stock.InventoryCapacity)next=Lesson.Place;
+            if(next==Lesson.Pick && Player.Stock.PlacedCount+Player.Stock.InventoryCount>=Player.Stock.ToyCount)
+                next=Player.Stock.InventoryCount>0?Lesson.Place:Lesson.Search;
             lesson=next;gestureTotal=0;
+            Player.Train(next);
             previousPosition=Player.transform.position;previousYaw=Player.transform.eulerAngles.y;
             PlayerPrefs.SetInt(LessonKey,(int)next);PlayerPrefs.Save();
             var data=GameplayData();data.tutorialStep=next.ToString().ToLowerInvariant();
             TrackGameplay("tutorial_step",data);
             RemoveWidget(ref lessonPanel);
             EnsureOverlay();
+            CreateSpotlight();
             lessonPanel=PandaPlayerHud.Dock(Box("Guided tutorial",safe,0,0,0,0,Color.white).rectTransform,1,1,-199,-157,364,124);
             var background=lessonPanel.GetComponent<Image>();PandaSkin.Decorate(background,"Panel");background.raycastTarget=false;
             var cat=Box("Tutorial cat",lessonPanel,.70f,.40f,.91f,.90f,Color.white);
@@ -56,11 +60,11 @@ namespace CatPanda
                 ()=>{if(tools)AdvanceTools();else EndTutorial(false);},parent:lessonPanel);
             RefreshLessonText();
             lessonPanel.gameObject.SetActive(!menu);
+            RefreshSpotlight(!menu && !choosingLanguage);
         }
         void RefreshLessonText()
         {
             string key=lessonText[(int)lesson];
-            if(!Input.touchSupported && (lesson==Lesson.Move||lesson==Lesson.Look))key="WASD move / drag right to look";
             lessonLabel.text=((int)lesson+1)+" / "+lessonText.Length+"   "+Translate(key);
         }
         void AdvanceTools()
@@ -76,7 +80,7 @@ namespace CatPanda
             var data=GameplayData();data.tutorialStep=lesson.ToString().ToLowerInvariant();
             TrackGameplay(completed?"tutorial_complete":"tutorial_skip",data);
             PlayerPrefs.SetInt(DoneKey,1);PlayerPrefs.DeleteKey(LessonKey);PlayerPrefs.Save();
-            TutorialActive=false;RemoveWidget(ref lessonPanel);
+            TutorialActive=false;Player.Train(Lesson.None);CloseSpotlight();RemoveWidget(ref lessonPanel);
             if(completed)Player.Notify("Tutorial complete!");
         }
         void TutorialAction(string action)
@@ -92,7 +96,8 @@ namespace CatPanda
             if(tutorialPending && visible)BeginTutorial(false);
             if(TutorialActive)
             {
-                bool showLesson=visible && !Player.ShowingMessage && Player.GuidedRack<0;
+                RefreshSpotlight(visible);
+                bool showLesson=visible;
                 if(lessonPanel.gameObject.activeSelf!=showLesson)
                 {
                     lessonPanel.gameObject.SetActive(showLesson);
@@ -109,7 +114,7 @@ namespace CatPanda
                 }
             }
             Player.ShowTask(!TutorialActive);
-            bool showConnection=visible && internet.ConnectionProblem;
+            bool showConnection=visible && !TutorialActive && internet.ConnectionProblem;
             if(showConnection && !connectionPanel)
             {
                 EnsureOverlay();
@@ -141,7 +146,7 @@ namespace CatPanda
         void ClearGuidance()
         {
             TutorialActive=tutorialPending=false;lastConnectionKey=null;
-            RemoveWidget(ref lessonPanel);RemoveWidget(ref connectionPanel);
+            CloseSpotlight();RemoveWidget(ref lessonPanel);RemoveWidget(ref connectionPanel);
         }
         void RemoveWidget(ref RectTransform widget)
         {

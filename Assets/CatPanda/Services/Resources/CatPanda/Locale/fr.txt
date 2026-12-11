@@ -473,3 +473,7 @@ Rack limit reached	Limite atteinte
 Fill its rack first	Remplis son bac
 Use a matching rack	Choisis le bon bac
 Aim at a stocked rack	Vise un bac garni
+
+Move with the joystick.	Bouge avec le joystick.
+Swipe right side to look.	Glisse sur la droite pour regarder.
+Run to rack	Courir au rayon

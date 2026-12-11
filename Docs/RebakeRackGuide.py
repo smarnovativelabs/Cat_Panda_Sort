@@ -8,14 +8,14 @@ from pathlib import Path
 
 # World X/Z footprints sampled from the authored shop at controller height.
 # Update these bounds and the L-shaped perimeter if the shop geometry changes.
-STATIC_FOOTPRINTS = [['Collider_1 (7)', -27.4608972, 37.65032, 15.3808972, 40.14968],
+STATIC_FOOTPRINTS = [['Collider_1 (7)', -27.4608972, 37.69032, 15.3808972, 40.18968],
  ['Collider_1 (11)', -27.0696635, 23.1230802, -24.5703365, 24.4969198],
  ['Collider_1 (5)', -13.3915299, -1.139637, -11.9416701, 1.183237],
  ['Collider_1 (2)', 13.8140828, 7.1479447, 13.9999172, 7.7406553],
- ['Collider_1 (4)', -14.0363972, -1.74968, 28.8053972, 0.74968],
+ ['Collider_1 (4)', -14.0363972, -2.35968, 28.8053972, 0.13968],
  ['Collider_1 (12)', -13.4769186, 36.6003371, -12.1030814, 39.0996629],
  ['Collider_1 (8)', -28.5696787, 17.478948, -26.0703213, 38.167252],
- ['Collider_1', -26.7423585, -0.610717, -14.1576415, 19.130717],
+ ['Collider_1', -26.7773585, -0.705717, -14.1926415, 19.035717],
  ['Collider_1 (1)', 13.9878376, -0.610075, 16.4871624, 37.481675],
  ['Collider_1 (10)', -27.0696635, 32.1599802, -24.5703365, 33.5338198],
  ['Collider_1 (6)', 11.5350701, -1.141437, 12.9849299, 1.181437],
@@ -59,7 +59,7 @@ STATIC_FOOTPRINTS = [['Collider_1 (7)', -27.4608972, 37.65032, 15.3808972, 40.14
 def rack_footprints(floor):
     stream = BytesIO(floor)
     magic, types, rack_count, toys = struct.unpack('<4siii', stream.read(16))
-    if magic != b'CPS1' or types != 25 or not 0 < rack_count <= 255 or toys != 6600:
+    if magic != b'CPS1' or types != 25 or not 0 < rack_count <= 255 or not 6600 <= toys <= 7000:
         raise ValueError('Expected the Floor 1 CPS1 layout.')
     for _ in range(types):
         name_length = stream.read(1)[0]

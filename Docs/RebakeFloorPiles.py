@@ -1,15 +1,15 @@
-"""Rebuild the 6,600 loose toys on Floor 1 without changing rack data or toy identities.
+"""Rebuild the loose toys on Floor 1 without changing rack data or toy identities.
 
 From the Unity project root, run the following with Python 3 and NumPy 2.3.5:
 
     python Docs/RebakeFloorPiles.py
     python Docs/RebakeFloorPiles.py --floor Assets/CatPanda/Resources/CatPanda/Floor1.bytes --output Floor1-rebuilt.bytes
 
+Use --mix-existing to mix the current baked spills in place and retain valid singles and pairs.
 The first command reads the floor and prints its rebuilt checksum. Only --output
 writes a file. NumPy is used for offline collision resolution during this bake.
 Unity loads the baked Floor1.bytes directly.
 
-Reference SHA-256: 4d4e9812ede2a65fdec03e3b40c871274706fac1a61fe8cb063bd85c4a498db8
 """
 import argparse
 from collections import defaultdict
@@ -28,70 +28,15 @@ except ImportError:
 
 # Measured world-space footprints of fixtures, solid colliders and low wall trim.
 # Fronts of doors and racks are available everywhere outside the physical geometry.
-# Current rack bounds for direct make_piles(dims, counts, order) authoring calls.
-CURRENT_RACK_BODIES = [(-5.5965, 0.9, -2.8035, 2.165),
- (-2.6465, 0.9, 0.1465, 2.165),
- (0.3035, 0.9, 3.0965, 2.165),
- (3.2535, 0.9, 6.0465, 2.165),
- (6.2035, 0.9, 8.9965, 2.165),
- (9.1395, 1.22, 10.7405, 1.851),
- (10.8595, 1.22, 12.4605, 1.851),
- (-12.4705, 1.22, -10.8695, 1.851),
- (12.585, 2.6835, 13.85, 5.4765),
- (13.219, 11.08, 13.85, 12.681),
- (13.219, 12.747, 13.85, 14.348),
- (13.219, 14.414, 13.85, 16.015),
- (12.585, 16.081, 13.85, 18.874),
- (12.585, 18.94, 13.85, 21.733),
- (12.585, 21.799, 13.85, 24.592),
- (13.219, 24.658, 13.85, 26.259),
- (13.219, 26.325, 13.85, 27.926),
- (12.585, 27.992, 13.85, 30.785),
- (12.585, 30.851, 13.85, 33.644),
- (12.585, 33.71, 13.85, 36.503),
- (-25.3, 36.869, -23.699, 37.5),
- (-23.644, 36.869, -22.043, 37.5),
- (-21.988, 36.235, -19.195, 37.5),
- (-19.14, 36.235, -16.347, 37.5),
- (-16.292, 36.235, -13.499, 37.5),
- (-11.98, 36.235, -9.187, 37.5),
- (-9.077, 36.235, -6.284, 37.5),
- (-6.174, 36.235, -3.381, 37.5),
- (-3.271, 36.869, -1.67, 37.5),
- (-1.56, 36.869, 0.041, 37.5),
- (0.151, 36.869, 1.752, 37.5),
- (1.862, 36.235, 4.655, 37.5),
- (4.765, 36.235, 7.558, 37.5),
- (7.668, 36.235, 10.461, 37.5),
- (-14.0, 1.9035, -12.735, 4.6965),
- (-14.0, 4.8535, -12.735, 7.6465),
- (-14.0, 7.8035, -12.735, 10.5965),
- (-14.0, 10.7535, -12.735, 13.5465),
- (-14.0, 13.7035, -12.735, 16.4965),
- (-14.0, 16.6995, -13.369, 18.3005),
- (-25.3, 19.28, -22.507, 20.545),
- (-22.337, 19.28, -19.544, 20.545),
- (-19.374, 19.28, -16.581, 20.545),
- (-16.411, 19.28, -14.81, 19.911),
- (-25.955, 21.1295, -25.324, 22.7305),
- (-25.955, 34.2595, -25.324, 35.8605),
- (-8.763, 12.3675, -5.97, 13.6325),
- (-5.83, 12.3675, -3.037, 13.6325),
- (2.737, 14.2675, 5.53, 15.5325),
- (5.67, 14.2675, 8.463, 15.5325),
- (-9.763, 27.7675, -6.97, 29.0325),
- (-6.83, 27.7675, -4.037, 29.0325),
- (1.137, 31.2675, 3.93, 32.5325),
- (4.07, 31.2675, 6.863, 32.5325)]
-SOLIDS = [(-27.4609, 37.65032, 15.3809, 40.14968),
+SOLIDS = [(-27.4609, 37.69032, 15.3809, 40.18968),
     (-27.06966, 23.12308, -24.57034, 24.49692),
     (-26.74207, 38.08744, 14.22747, 38.65256),
     (-13.39153, -1.13964, -11.94167, 1.18324),
     (13.81408, 7.14794, 13.99992, 7.74066),
-    (-14.0364, -1.74968, 28.8054, 0.74968),
+    (-14.0364, -2.35968, 28.8054, 0.13968),
     (-13.47692, 36.60034, -12.10308, 39.09966),
     (-28.56968, 17.47895, -26.07032, 38.16725),
-    (-26.74236, -0.61072, -14.15764, 19.13072),
+    (-26.77736, -0.70572, -14.19264, 19.03572),
     (13.98784, -0.61007, 16.48716, 37.48167),
     (-27.06966, 32.15998, -24.57034, 33.53382),
     (11.53507, -1.14144, 12.98493, 1.18144),
@@ -311,6 +256,27 @@ def _ground_clear(available, toy_id, x, z, u, v, hx, hz, ex, ez):
     return not (toy_id and abs(x + 6.73) < ex + 0.035 and z + ez > 32.58 and z - ez < 33.0)
 
 
+def overlaps(a, b):
+    x, z, u, v, hx, hz, ex, ez = a
+    bx, bz, bu, bv, bhx, bhz, bex, bez = b
+    dx, dz = (bx - x, bz - z)
+    if abs(dx) >= ex + bex or abs(dz) >= ez + bez:
+        return False
+    ca = abs(u * bu + v * bv)
+    sa = abs(v * bu - u * bv)
+    return (
+        abs(dx * u + dz * v) < hx + bhx * ca + bhz * sa
+        and abs(-dx * v + dz * u) < hz + bhx * sa + bhz * ca
+        and abs(dx * bu + dz * bv) < bhx + hx * ca + hz * sa
+        and abs(-dx * bv + dz * bu) < bhz + hx * sa + hz * ca
+    )
+
+def _footprint(x, z, yaw, hx, hz):
+    angle = math.radians(yaw)
+    u, v = math.cos(angle), -math.sin(angle)
+    return x, z, u, v, hx, hz, abs(u)*hx + abs(v)*hz, abs(v)*hx + abs(u)*hz
+
+
 def make_piles(dims, counts, order, rack_bodies=None):
     """Return (variant, support ID, x, z, yaw) for every toy in the supplied stock order.
 
@@ -318,13 +284,25 @@ def make_piles(dims, counts, order, rack_bodies=None):
     rendered at scale 1.5. A separate support ID for each record puts every toy
     directly on the floor. Geometry and clearance distances use Unity world metres.
     """
-    rack_bodies = CURRENT_RACK_BODIES if rack_bodies is None else rack_bodies
+    if rack_bodies is None:
+        from RebakeRackLayout import fixtures, WIDTH, DEPTH
+        rack_bodies = []
+        for _, x, z, yaw in fixtures():
+            width, depth = (DEPTH, WIDTH) if yaw % 180 else (WIDTH, DEPTH)
+            rack_bodies.append((x-width/2, z-depth/2, x+width/2, z+depth/2))
     available = partial(_available, _index_obstacles(rack_bodies))
-    ground_clear = partial(_ground_clear, available)
+    # Leave some aisle space for correcting wedged toys late in a dense bake.
+    reserve = [(-10, 6.1, -4, 7.0), (2, 14.5, 9, 15.4), (-22, 27.2, -15, 28.1),
+               (-10, 10.4, -4, 11.3), (2, 18.7, 9, 19.6), (-21, 31.3, -15, 32.2)]
+
+    def ground_clear(i, x, z, u, v, hx, hz, ex, ez):
+        if any(x-ex < c and x+ex > a and z-ez < d and z+ez > b for a, b, c, d in reserve):
+            return False
+        return _ground_clear(available, i, x, z, u, v, hx, hz, ex, ez)
     if np is None:
         raise RuntimeError('The offline rebaker needs NumPy. Install it with: python -m pip install numpy==2.3.5')
     rng = random.Random(263171)
-    if len(order) != 6600 or order[0] != 7 or [order.count(t) for t in range(len(counts))] != list(counts):
+    if not 6600 <= len(order) <= 7000 or order[0] != 7 or [order.count(t) for t in range(len(counts))] != list(counts):
         raise ValueError('Incompatible toy identities')
     sizes = [(w * 0.75, h * 1.5, d * 0.75) for w, h, d in dims]
     poses = [None] * len(order)
@@ -381,28 +359,9 @@ def make_piles(dims, counts, order, rack_bodies=None):
         roll=((toy_id*2654435761)&0xffffffff)/4294967296
         return roll < min(1,.055+field[ix,iz]*6.8)*gaps[ix,iz]
 
-    def overlaps(a, b):
-        x, z, u, v, hx, hz, ex, ez = a
-        bx, bz, bu, bv, bhx, bhz, bex, bez = b
-        dx, dz = (bx - x, bz - z)
-        if abs(dx) >= ex + bex or abs(dz) >= ez + bez:
-            return False
-        ca = abs(u * bu + v * bv)
-        sa = abs(v * bu - u * bv)
-        return (
-            abs(dx * u + dz * v) < hx + bhx * ca + bhz * sa
-            and abs(-dx * v + dz * u) < hz + bhx * sa + bhz * ca
-            and abs(dx * bu + dz * bv) < bhx + hx * ca + hz * sa
-            and abs(-dx * bv + dz * bu) < bhz + hx * sa + hz * ca
-        )
-
     def box(t, x, z, angle):
         w, _, d = sizes[t]
-        u = math.cos(math.radians(angle))
-        v = -math.sin(math.radians(angle))
-        w += 0.0035
-        d += 0.0035
-        return (x, z, u, v, w, d, abs(u) * w + abs(v) * d, abs(v) * w + abs(u) * d)
+        return _footprint(x, z, angle, w + .0035, d + .0035)
 
     def cells(b):
         x, z, _, _, _, _, ex, ez = b
@@ -544,7 +503,9 @@ def make_piles(dims, counts, order, rack_bodies=None):
                 break
         if candidate is None or not place(toy_id, *candidate, force=True):
             raise RuntimeError('Cannot seed the loose-toy floor.')
-    _separate_ground(poses, sizes, ground_clear)
+    if not _separate_ground(poses, sizes, ground_clear, reserve):
+        _repair_spills(poses, sizes, box, cells, overlaps, ground_clear)
+        return poses
     # A tipped box leaves singles and pairs beyond the main mass. Roll a few
     # neighbours into each exposed patch, keeping every original stock ID.
     settled = [box(t,x,z,yaw) for t,_,x,z,yaw in poses]
@@ -583,7 +544,7 @@ def make_piles(dims, counts, order, rack_bodies=None):
     return poses
 
 
-def _separate_ground(poses, sizes, ground_clear):
+def _separate_ground(poses, sizes, ground_clear, reserve):
     """Project collisions apart along their shortest separating axes, keeping each toy on the floor."""
     count = len(poses)
     x = np.array([p[2] for p in poses])
@@ -615,8 +576,58 @@ def _separate_ground(poses, sizes, ground_clear):
                             right.append(j)
             cells[ix, iz].append(i)
         return (np.asarray(left), np.asarray(right))
-    for step in range(1500):
-        if step % 20 == 0:
+    def reseat_wedged(pairs):
+        # Order 10 cm floor samples by distance to the nearest toy. Check actual
+        # oriented footprints before committing an individual move.
+        xs = np.arange(ROOM[0], ROOM[2], .10)
+        zs = np.arange(ROOM[1], ROOM[3], .10)
+        clearance = np.full((len(zs), len(xs)), .8)
+        for iz, zz in enumerate(zs):
+            for ix, xx in enumerate(xs):
+                if not ground_clear(1, xx, zz, 1, 0, 0, 0, 0, 0):
+                    clearance[iz, ix] = 0
+
+        def reserve_footprint(i):
+            margin = max(ex[i], ez[i]) + .8
+            ix = slice(*np.searchsorted(xs, [x[i]-margin, x[i]+margin]))
+            iz = slice(*np.searchsorted(zs, [z[i]-margin, z[i]+margin]))
+            dx, dz = xs[ix][None, :] - x[i], zs[iz][:, None] - z[i]
+            across = np.maximum(0, abs(dx*u[i] + dz*v[i]) - hx[i])
+            along = np.maximum(0, abs(-dx*v[i] + dz*u[i]) - hz[i])
+            np.minimum(clearance[iz, ix], np.hypot(across, along), out=clearance[iz, ix])
+
+        for i in range(count):
+            reserve_footprint(i)
+        moved = set()
+        for left, right in pairs:
+            if left in moved or right in moved:
+                continue
+            i = right if left == 0 or hx[right]*hz[right] < hx[left]*hz[left] else left
+            possible = np.flatnonzero(clearance >= min(hx[i], hz[i]))
+            for cell in possible[np.argsort(-clearance.flat[possible], kind='stable')]:
+                iz, ix = divmod(int(cell), len(xs))
+                xx, zz = xs[ix], zs[iz]
+                if not legal(i, xx, zz):
+                    continue
+                dx, dz = x - xx, z - zz
+                near = np.flatnonzero((abs(dx) < ex + ex[i]) & (abs(dz) < ez + ez[i]))
+                c = abs(u[near]*u[i] + v[near]*v[i])
+                s = abs(v[near]*u[i] - u[near]*v[i])
+                dx, dz = dx[near], dz[near]
+                if np.any((abs(dx*u[i] + dz*v[i]) < hx[i] + hx[near]*c + hz[near]*s) &
+                          (abs(-dx*v[i] + dz*u[i]) < hz[i] + hx[near]*s + hz[near]*c) &
+                          (abs(dx*u[near] + dz*v[near]) < hx[near] + hx[i]*c + hz[i]*s) &
+                          (abs(-dx*v[near] + dz*u[near]) < hz[near] + hx[i]*s + hz[i]*c)):
+                    continue
+                x[i], z[i] = xx, zz
+                reserve_footprint(i)
+                moved.add(i)
+                break
+
+    reseated = False
+    for step in range(2200):
+        if step % 20 == 0 or reseated:
+            reseated = False
             left_ids, right_ids = neighbours()
             cosine = np.abs(u[left_ids] * u[right_ids] + v[left_ids] * v[right_ids])
             sine = np.abs(v[left_ids] * u[right_ids] - u[left_ids] * v[right_ids])
@@ -632,13 +643,20 @@ def _separate_ground(poses, sizes, ground_clear):
         pen = radii - np.abs(delta)
         depth = np.min(pen, axis=0)
         worst = depth.max()
+        if step in (400, 800, 1200, 1600, 2000):
+            if step == 1200:
+                reserve.clear()
+            stuck = np.flatnonzero(depth >= .004)
+            reseat_wedged(zip(left_ids[stuck], right_ids[stuck]))
+            reseated = True
+            continue
         if worst < 0.004:
             # Rebuild the complete set once at this pose before accepting convergence.
             if step % 20:
                 continue
             for i, (t, c, _, _, yaw) in enumerate(poses):
                 poses[i] = (t, c, float(x[i]), float(z[i]), yaw)
-            return
+            return True
         hits = np.where(depth > 0.0008)[0]
         axis = np.argmin(pen[:, hits], axis=0)
         amount = (depth[hits] + 0.0006) * np.where(delta[axis, hits] < 0, -1.0, 1.0) * 0.63
@@ -665,22 +683,299 @@ def _separate_ground(poses, sizes, ground_clear):
                 x[i] = nx
             elif legal(i, ox, nz):
                 z[i] = nz
-    raise RuntimeError('Ground separation did not converge: ' + str(float(worst)))
+    for i, (t, col, _, _, yaw) in enumerate(poses):
+        poses[i] = (t, col, float(x[i]), float(z[i]), yaw)
+    return False
 
 
-def rebuild(source):
+PACKING_AISLES = [(-10.75, 5.28, 9.85, 7.92), (-10.75, 13.68, 9.85, 16.32),
+              (-22.60, 26.28, -4.20, 28.90), (-10.75, 10.05, 9.85, 12.12),
+              (-22.60, 30.48, -9.95, 33.12)]
+
+
+def _repair_spills(poses, sizes, box, cells, overlaps, ground_clear):
+    # Repack only the spills needed to clear residual contacts. These strips
+    # lie in the open aisles between the back-to-back shelf banks.
+    aisles = PACKING_AISLES
+    shapes = []
+    index = defaultdict(list)
+    pending = set()
+    for i, (variant, _, x, z, yaw) in enumerate(poses):
+        # Narrow phase uses the actual toy size with 0.1 mm clearance. The
+        # broader padded bounds keep neighbouring toys clear of a repacked aisle.
+        x, z, u, v, _, _, ex, ez = box(variant, x, z, yaw)
+        hx, _, hz = sizes[variant]
+        shape = x, z, u, v, hx + .0001, hz + .0001, ex, ez
+        shapes.append(shape)
+        if any(overlaps(shape, shapes[j]) for key in cells(shape) for j in index[key]):
+            pending.add(i)
+        else:
+            for key in cells(shape):
+                index[key].append(i)
+    if not pending:
+        return
+    for aisle_count, (left, back, right, front) in enumerate(aisles, 1):
+        for i, (x, z, _, _, _, _, ex, ez) in enumerate(shapes):
+            if x-ex < right and x+ex > left and z-ez < front and z+ez > back:
+                pending.add(i)
+        if 0 in pending:
+            raise ValueError("A packing aisle covers the starter toy.")
+        for spread in (8, 3, 0):
+            rng = random.Random(17401)
+            items = []
+            for i in sorted(pending):
+                variant, _, _, _, original_yaw = poses[i]
+                yaw = (round(original_yaw / 90) * 90 + rng.uniform(-spread, spread)) % 360
+                *_, ex, ez = box(variant, 0, 0, yaw)
+                items.append((2 * ez, 2 * ex, i, yaw))
+            items.sort(reverse=True)
+            placed = {}
+            for left, back, right, front in aisles[:aisle_count]:
+                while items:
+                    row_depth = items[0][0]
+                    if back + row_depth > front:
+                        break
+                    x = left
+                    next_row = []
+                    for depth, width, i, yaw in items:
+                        if x + width > right:
+                            next_row.append((depth, width, i, yaw))
+                            continue
+                        variant, column, _, _, _ = poses[i]
+                        cx = x + width / 2
+                        cz = back + depth / 2 + rng.random() * (row_depth - depth)
+                        if not ground_clear(i, *box(variant, cx, cz, yaw)):
+                            next_row.append((depth, width, i, yaw))
+                            continue
+                        placed[i] = (variant, column, cx, cz, yaw)
+                        x += width + .002
+                    back += row_depth + .002
+                    items = next_row
+            if not items:
+                for i, pose in placed.items():
+                    poses[i] = pose
+                return
+    raise RuntimeError('Insufficient aisle space for the remaining ground contacts.')
+
+
+def _repack_rows(poses, dims, rack_bodies, families):
+    """Replace type-sorted packing rows with staggered, size-aware footprints."""
+    half = [(w*.75, d*.75) for w, _, d in dims]
+    plots = []
+    for a, b, c, d in PACKING_AISLES:
+        inside = [(t,x,z) for t,_,x,z,_ in poses if a < x < c and b < z < d]
+        # A sorted repair band has many matching pairs on the same horizontal line.
+        # A naturally mixed spill can contain an occasional aligned pair.
+        aligned = sum(t == u and 0 < x-px < .55 and abs(z-pz) < .024
+                      for t,x,z in inside for u,px,pz in inside)
+        if aligned > .20 * len(inside):
+            plots.append((a,b,c,d))
+    if not plots:
+        return poses
+
+    ids = []
+    for i, (t, _, x, z, yaw) in enumerate(poses):
+        *_, ex, ez = _footprint(x,z,yaw,*half[t])
+        if any(x+ex > a and x-ex < c and z+ez > b and z-ez < d for a,b,c,d in plots):
+            ids.append(i)
+    if 0 in ids:
+        raise ValueError('A packing strip covers the starter toy.')
+    available = partial(_available, _index_obstacles(rack_bodies))
+    outside = set(range(len(poses))) - set(ids)
+    for tilt in (10,6,3,0):
+        rng = random.Random(93317)
+        free = list(plots)
+        near = defaultdict(list)
+        radius = .72
+
+        def key(family,x,z):
+            return family, math.floor(x/radius), math.floor(z/radius)
+
+        def nearby_matches(family,x,z):
+            _, cx, cz = key(family,x,z)
+            return sum((x-u)**2+(z-v)**2 < radius**2 for ix in range(cx-1,cx+2)
+                       for iz in range(cz-1,cz+2) for u,v in near.get((family,ix,iz),()))
+
+        for i in sorted(outside):
+            t, _, x, z, _ = poses[i]
+            near[key(families[t],x,z)].append((x,z))
+        queue = sorted(ids,key=lambda i: -math.prod(half[poses[i][0]])*rng.uniform(.65,1.4))
+        result = {}
+        for i in queue:
+            t, support = poses[i][:2]
+            w, depth = half[t]
+            jitter, flip = rng.uniform(-tilt,tilt), 180*rng.randrange(2)
+            candidates = []
+            for turn in (0,90):
+                yaw = (flip+turn+jitter) % 360
+                *_, ex, ez = _footprint(0,0,yaw,w+.001,depth+.001)
+                for a,b,c,d in free:
+                    sx, sz = c-a-2*ex-.001, d-b-2*ez-.001
+                    if min(sx,sz) < 0:
+                        continue
+                    x = a+ex+.0005 if rng.randrange(2) else c-ex-.0005
+                    z = b+ez+.0005 if rng.randrange(2) else d-ez-.0005
+                    candidates.append((min(sx,sz)+rng.uniform(0,.004), max(sx,sz), x,z,yaw,ex,ez))
+            # Favour close fits, then penalize neighbours of the same family.
+            candidates = sorted(candidates)[:64]
+            candidates.sort(key=lambda v: v[0]+.115*nearby_matches(families[t],v[2],v[3]))
+            for _, _, x,z,yaw,ex,ez in candidates:
+                if _ground_clear(available,i,*_footprint(x,z,yaw,w+.001,depth+.001)):
+                    break
+            else:
+                break
+            near[key(families[t],x,z)].append((x,z))
+            result[i] = t,support,x,z,yaw
+            x0,z0,x1,z1 = x-ex-.0005,z-ez-.0005,x+ex+.0005,z+ez+.0005
+            kept, splits = [], []
+            for a,b,c,d in free:
+                if c <= x0 or a >= x1 or d <= z0 or b >= z1:
+                    kept.append((a,b,c,d))
+                    continue
+                if x0 > a: splits.append((a,b,x0,d))
+                if x1 < c: splits.append((x1,b,c,d))
+                if z0 > b: splits.append((a,b,c,z0))
+                if z1 < d: splits.append((a,z1,c,d))
+            # Prune contained rectangles and strips narrower than the smallest toy.
+            splits = [r for r in splits if min(r[2]-r[0],r[3]-r[1]) >= .18]
+            splits.sort(key=lambda r: -(r[2]-r[0])*(r[3]-r[1]))
+            for a,b,c,d in splits:
+                if not any(e <= a and f <= b and g >= c and h >= d for e,f,g,h in kept):
+                    kept.append((a,b,c,d))
+            free = kept
+        if len(result) == len(ids):
+            for i, pose in result.items():
+                poses[i] = pose
+            return poses
+    raise RuntimeError('Cannot stagger the packed aisles.')
+
+
+def _mix_ground(poses, dims, rack_bodies, families, radius):
+    """Break up same-family chains while retaining toy IDs and the starter pickup."""
+    widths = [d[0] * .75 for d in dims]
+    depths = [d[2] * .75 for d in dims]
+    family = [families[p[0]] for p in poses]
+    pitch = max(radius, max(math.hypot(w, d) for w, d in zip(widths, depths)) * 2 + .002)
+    bins = defaultdict(list)
+
+    def cell(x, z):
+        return math.floor(x / pitch), math.floor(z / pitch)
+
+    def neighbors(x, z):
+        a, b = cell(x, z)
+        for u in range(a - 1, a + 2):
+            for v in range(b - 1, b + 2):
+                yield from bins.get((u, v), ())
+
+    available = partial(_available, _index_obstacles(rack_bodies))
+    rng = random.Random(631709)
+    adjacent = [[] for _ in poses]
+    for i, (_, _, x, z, _) in enumerate(poses):
+        for j in neighbors(x, z):
+            if family[i] == family[j] and (x-poses[j][2])**2 + (z-poses[j][3])**2 < radius**2:
+                adjacent[i].append(j)
+                adjacent[j].append(i)
+        bins[cell(x, z)].append(i)
+    # Free the most crowded positions first, leaving harmless singles and pairs in place.
+    moving = set()
+    degree = list(map(len, adjacent))
+    for level in range(max(degree, default=0), 1, -1):
+        for i in range(1, len(poses)):
+            if degree[i] != level:
+                continue
+            moving.add(i)
+            degree[i] = 0
+            for j in adjacent[i]:
+                degree[j] -= 1
+    if degree[0] > 1:
+        moving.update([j for j in adjacent[0] if j not in moving][1:])
+    if not moving:
+        return poses
+
+    bins.clear()
+    paired = set()
+    shapes = [None] * len(poses)
+    for i, (t, _, x, z, yaw) in enumerate(poses):
+        if i in moving:
+            continue
+        shapes[i] = _footprint(x, z, yaw, widths[t], depths[t])
+        bins[cell(x, z)].append(i)
+        if any(j not in moving for j in adjacent[i]):
+            paired.add(i)
+    ids = sorted(moving)
+    vacancies = [poses[i] for i in ids]
+    # Larger shapes get an earlier choice of holes, with random tie-breaking across the whole shop.
+    ids.sort(key=lambda i: -(widths[poses[i][0]] * depths[poses[i][0]]) * rng.uniform(.85, 1.15))
+    for i in ids:
+        t, support = poses[i][:2]
+        for attempt in range(50000):
+            former, _, x, z, yaw = rng.choice(vacancies)
+            if attempt < 120 and families[former] == family[i]:
+                continue
+            # Start inside an existing spill. Widen the search into the surrounding aisle as it fills.
+            spread = .035 if attempt < 120 else .65 if attempt < 1200 else 2.5
+            x += rng.uniform(-spread, spread)
+            z += rng.uniform(-spread, spread)
+            if attempt >= 2000:
+                x = rng.uniform(ROOM[0], ROOM[2])
+                z = rng.uniform(ROOM[1], ROOM[3])
+            yaw = (yaw + rng.uniform(-16, 16)) % 360 if attempt < 120 else rng.uniform(0, 360)
+            if attempt >= 120 and attempt % 2:
+                anchor = rng.randrange(len(poses))
+                other = shapes[anchor]
+                if other is None:
+                    continue
+                ax, az, u, v, hx, hz, _, _ = other
+                if rng.randrange(2):
+                    u, v, hx, hz = -v, u, hz, hx
+                turn = rng.randrange(4) * 90 + rng.uniform(-8, 8)
+                yaw = (math.degrees(math.atan2(-v, u)) + turn) % 360
+                a = math.radians(turn)
+                gap = hx + widths[t]*abs(math.cos(a)) + depths[t]*abs(math.sin(a)) + .0015
+                if rng.randrange(2):
+                    gap = -gap
+                slide = rng.uniform(-hz, hz)
+                x, z = ax + u*gap - v*slide, az + v*gap + u*slide
+            shape = _footprint(x, z, yaw, widths[t] + .0003, depths[t] + .0003)
+            if not _ground_clear(available, i, *shape):
+                continue
+            match = None
+            for j in neighbors(x, z):
+                other = shapes[j]
+                if overlaps(shape, other):
+                    break
+                if family[j] == family[i] and (x-other[0])**2 + (z-other[1])**2 < radius**2:
+                    if match is not None or j in paired:
+                        break
+                    match = j
+            else:
+                if match is not None:
+                    paired.update((i, match))
+                poses[i] = t, support, x, z, yaw
+                shapes[i] = shape
+                bins[cell(x, z)].append(i)
+                break
+        else:
+            raise RuntimeError(f'Could not find a clear mixed ground position for toy {i}.')
+    return poses
+
+
+def rebuild(source, *, mix_existing=False):
     header = struct.Struct('<4siii')
     toy = struct.Struct('<BHfff')
     if len(source) < header.size:
         raise ValueError('Missing CPS1 floor header.')
     magic, variants, rack_count, stock_count = header.unpack_from(source)
-    if magic != b'CPS1' or variants != 25 or not 0 < rack_count <= 255 or stock_count != 6600:
-        raise ValueError('Expected Floor 1 with 25 variants and 6,600 toy records.')
+    if magic != b'CPS1' or variants != 25 or not 0 < rack_count <= 255 or not 6600 <= stock_count <= 7000:
+        raise ValueError('Expected Floor 1 with 25 variants and 6,600 to 7,000 toy records.')
     position = header.size
     dims = []
+    names = []
     try:
         for _ in range(25):
-            position += 1 + source[position]
+            length = source[position]
+            names.append(source[position+1:position+1+length].decode('utf-8'))
+            position += 1 + length
             dims.append(struct.unpack_from('<3f', source, position))
             position += 12
             for _ in range(3):
@@ -697,12 +992,23 @@ def rebuild(source):
         hx = (abs(math.cos(angle)) * w + abs(math.sin(angle)) * d) / 2
         hz = (abs(math.sin(angle)) * w + abs(math.cos(angle)) * d) / 2
         rack_bodies.append(tuple(round(v, 5) for v in (x-hx, z-hz, x+hx, z+hz)))
-    if len(source) != position + 6600 * toy.size:
+    if len(source) != position + stock_count * toy.size:
         raise ValueError('Unexpected CPS1 record length.')
     order = source[position::toy.size]
     if any(kind >= 25 for kind in order):
         raise ValueError('Toy record references an unknown variant.')
-    poses = make_piles(dims, [order.count(t) for t in range(25)], order, rack_bodies)
+    if mix_existing:
+        poses = list(toy.iter_unpack(source[position:]))
+        if any(p[1] != i for i, p in enumerate(poses)):
+            raise ValueError('Mixing in place requires a baked single-layer floor.')
+    else:
+        poses = make_piles(dims, [order.count(t) for t in range(25)], order, rack_bodies)
+    families = [n.split()[-1] if n.endswith((' Ruby', ' Starberry', ' Truffle')) else n for n in names]
+    poses = _repack_rows(poses, dims, rack_bodies, families)
+    # Use the same precision as the Unity floor when checking consecutive spacing passes.
+    for radius in (.60, .68):
+        poses = [toy.unpack(toy.pack(*pose)) for pose in poses]
+        poses = _mix_ground(poses, dims, rack_bodies, families, radius)
     return source[:position] + b''.join(toy.pack(*pose) for pose in poses)
 
 
@@ -711,11 +1017,12 @@ def main():
     default_floor = Path(__file__).resolve().parents[1] / 'Assets/CatPanda/Resources/CatPanda/Floor1.bytes'
     parser.add_argument('--floor', type=Path, default=default_floor, help='Source CPS1 Floor1.bytes')
     parser.add_argument('--output', type=Path, help='Write the rebuilt bytes to this path. Omit it for a read-only check.')
+    parser.add_argument('--mix-existing', action='store_true', help='Redistribute groups in an existing ground bake.')
     args = parser.parse_args()
     temporary = None
     try:
         source = args.floor.read_bytes()
-        rebuilt = rebuild(source)
+        rebuilt = rebuild(source, mix_existing=args.mix_existing)
         if args.output is not None:
             with tempfile.NamedTemporaryFile(dir=args.output.parent, prefix=args.output.name + '.', delete=False) as stream:
                 temporary = Path(stream.name)

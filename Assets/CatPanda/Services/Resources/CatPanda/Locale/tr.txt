@@ -480,3 +480,7 @@ Rack limit reached	Raf sınırına ulaşıldı
 Fill its rack first	Önce rafını doldur
 Use a matching rack	Uygun rafı kullan
 Aim at a stocked rack	Oyuncaklı bir rafa nişan al
+
+Move with the joystick.	Kumanda koluyla yürü.
+Swipe right side to look.	Etrafa bakmak için sağ tarafta kaydır.
+Run to rack	Rafa koş

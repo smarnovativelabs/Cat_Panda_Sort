@@ -13,17 +13,18 @@ Shader "CatPanda/Slot Ghost"
         CGINCLUDE
         #include "UnityCG.cginc"
         struct Input {float4 vertex:POSITION;float3 normal:NORMAL;};
-        struct Output {float4 pos:SV_POSITION;half3 normal:TEXCOORD0;float3 toEye:TEXCOORD1;};
+        struct Output {float4 pos:SV_POSITION;half3 normal:TEXCOORD0;float3 toEye:TEXCOORD1;float3 world:TEXCOORD2;};
         Output vert(Input v)
         {
             Output o;o.pos=UnityObjectToClipPos(v.vertex);
-            o.normal=UnityObjectToWorldNormal(v.normal);
+            o.world=mul(unity_ObjectToWorld,v.vertex).xyz;o.normal=UnityObjectToWorldNormal(v.normal);
             o.toEye=WorldSpaceViewDir(v.vertex);
             return o;
         }
         fixed4 _Mint,_Rim;
         float4 _CenterWS;
-        half _Shine;
+        float _Shine,_SweepH;
+        float3 _SweepDir;
         Output expand(Input v)
         {
             Output o=vert(v);
@@ -38,8 +39,10 @@ Shader "CatPanda/Slot Ghost"
         {
             half facing=abs(dot(normalize(i.normal),normalize(i.toEye)));
             half rim=1-smoothstep(.08,.43,facing);
-            half glint=_Shine*saturate(normalize(i.normal).y)*.35;
-            return fixed4(lerp(_Mint.rgb,_Rim.rgb,saturate(rim+glint)),lerp(.25,.98,rim)+glint*.16);
+            float3 d=i.world-_CenterWS.xyz;
+            float lane=dot(d,_SweepDir)+d.y*_SweepH*.55;
+            half glint=(1-smoothstep(.045,.20,abs(lane-lerp(-1,1,_Shine))))*.90;
+            return fixed4(lerp(_Mint.rgb,_Rim.rgb,saturate(rim+glint)),saturate(lerp(.25,.98,rim)+glint*.66));
         }
         ENDCG
         // Only the frontmost surface of the actual plush contributes translucent colour.

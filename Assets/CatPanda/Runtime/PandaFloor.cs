@@ -21,6 +21,7 @@ namespace CatPanda
         struct Toy
         {
             public int type, column, rack;
+            public bool groundPickup;
             public PandaDisplayState state;
             public Vector3 center;
             public Quaternion rotation;
@@ -35,12 +36,16 @@ namespace CatPanda
             public Vector2 HalfFootprint=>profile==2?new Vector2(.800207f,.315079f):new Vector2(1.39624f,.632051f);
         }
         readonly Variant[] variants;
+        internal float LargestLooseRadius {get; private set;}
         readonly Rack[] racks;
         readonly Toy[] toys;
         readonly PandaPilePoses pilePoses;
         readonly List<int>[] columns;
         readonly int[] partial;
         readonly List<int> hand=new List<int>(15);
+        readonly Dictionary<int,int> landedOn=new Dictionary<int,int>();
+        readonly Dictionary<int,List<int>> aboveToy=new Dictionary<int,List<int>>();
+        readonly Dictionary<int,HashSet<int>> pickupBlockers=new Dictionary<int,HashSet<int>>();
         readonly HashSet<string> delivered=new HashSet<string>(StringComparer.Ordinal);
         readonly PandaJournal journal;
         // Pre-revision journals used the original 46-rack plan and had no layout tag.
@@ -71,9 +76,9 @@ namespace CatPanda
         public Vector3 PlayerPosition {get; private set;}=Spawn;
         public Vector2 PlayerLook {get; private set;}=new Vector2(3.7f,25f);
         const byte PickOp=1, PlaceOp=2, DropOp=3, SelectOp=4, SearchOp=5, MagnetOp=6, GrantOp=7, PoseOp=8, BundleOp=9, RewardedPlaceOp=10;
-        const byte RackSearchOp=11, RackMagnetOp=12;
-        const byte SpillFloorTransaction=32, RackPlanBoundary=64, FlatFloorTransaction=128;
-        public const int SearchPrice=6, MagnetPrice=30, MaximumCapacity=60;
+        const byte RackSearchOp=11, RackMagnetOp=12, PileDropOp=13, RackRideOp=14;
+        const byte MixedGroundTransaction=16, SpillFloorTransaction=32, RackPlanBoundary=64, FlatFloorTransaction=128;
+        public const int RackRidePrice=10, SearchPrice=6, MagnetPrice=30, MaximumCapacity=60;
 
         public PandaFloor(byte[] bytes,string saveFile=null)
         {
@@ -88,6 +93,7 @@ namespace CatPanda
                 {
                     var v=variants[t]=new Variant();partial[t]=-1;
                     v.name=Encoding.UTF8.GetString(reader.ReadBytes(reader.ReadByte()));v.size=ReadVector(reader);
+                    LargestLooseRadius=Mathf.Max(LargestLooseRadius,v.size.magnitude*.75f);
                     for(int p=0;p<3;p++)
                     {
                         // Quotas and slot counts determine which old assignments remain legal.
@@ -162,7 +168,7 @@ namespace CatPanda
         void Record(byte op,Action<BinaryWriter> payload)
         {
             if(replaying||journal==null)return;
-            if(columns==null)op|=FlatFloorTransaction|SpillFloorTransaction;
+            if(columns==null)op|=FlatFloorTransaction|SpillFloorTransaction|MixedGroundTransaction;
             if(recordedRackPlan==rackPlan){journal.Append(op,payload);return;}
             // Write the revision and the first new action together under the same checksum.
             // Simply opening or closing an older save leaves its bytes untouched.
@@ -173,8 +179,8 @@ namespace CatPanda
         public PandaDisplayState ToyState(int id)=>toys[id].state;
         public Vector3 DisplayCenter(int id)=>pilePoses!=null&&pilePoses.TryGet(id,out var p)?p.center:toys[id].center;
         public Quaternion DisplayRotation(int id)=>pilePoses!=null&&pilePoses.TryGet(id,out var p)?p.rotation:toys[id].rotation;
-        public int PileSupport(int id)=>pilePoses?.Support(id)??-1;
-        public bool SupportsPileToy(int id)=>pilePoses!=null&&pilePoses.IsSupport(id);
+        public int PileSupport(int id)=>landedOn.TryGetValue(id,out int support)?support:pilePoses?.Support(id)??-1;
+        public bool SupportsPileToy(int id)=>aboveToy.ContainsKey(id)||(pilePoses!=null&&pilePoses.IsSupport(id));
         public Vector3 RestCenter(int id)=>toys[id].center;
         public Quaternion RestRotation(int id)=>toys[id].rotation;
         public Vector3 RackBase(int r)=>racks[r].position;
@@ -257,9 +263,16 @@ namespace CatPanda
         }
         void Collect(int id)
         {
+            foreach(int held in hand)
+                if(pickupBlockers.TryGetValue(held,out var blockers) && blockers.Remove(id) && blockers.Count==0)
+                    pickupBlockers.Remove(held);
             int formerSupport=PileSupport(id);
+            SetSupport(id,-1);
             int settled=pilePoses?.Remove(id)??-1;
             ref var toy=ref toys[id];var col=toy.column;
+            // The certified upright footprint survives pickup, including replayed pickups.
+            // Legacy stacked columns can settle into the vacated space.
+            toy.groundPickup=col<0 && Mathf.Abs(toy.center.y-variants[toy.type].size.y*.75f)<.005f;
             if(col>=0)
             {
                 var group=columns[col];int level=group.IndexOf(id);group.RemoveAt(level);
@@ -272,10 +285,12 @@ namespace CatPanda
             toy.column=-1;toy.state=PandaDisplayState.Carried;hand.Add(id);selected=id;ToyChanged?.Invoke(id);
             if(settled>=0)ToyChanged?.Invoke(settled);
             if(formerSupport>=0)ToyChanged?.Invoke(formerSupport);
+            SettleAbove(id);
+            if(settled>=0)SettleAbove(settled);
         }
         void RemoveHand(int id)
         {
-            hand.Remove(id);if(selected==id)selected=hand.Count>0?hand[hand.Count-1]:-1;
+            pickupBlockers.Remove(id);hand.Remove(id);if(selected==id)selected=hand.Count>0?hand[hand.Count-1]:-1;
         }
         public bool TryPlacementPose(int id,int r,out Pose pose)
         {
@@ -306,7 +321,7 @@ namespace CatPanda
             LastMilestone=sorted==ToyCount?"floor_complete":sorted==(ToyCount+1)/2?"half_floor":
                 firstCategory?"first_category":sorted==10?"first_ten":null;
             LastGoalBonus=replaying?0:bonus;
-            cash+=LastGoalBonus;
+            ChangeCash(LastGoalBonus);
             if(b.type<0){b.type=t;b.firstToy=id;variants[t].quota[b.profile]--;partial[t]=r;}
             b.filled++;
             toy.state=PandaDisplayState.Placed;toy.rack=r;
@@ -315,12 +330,100 @@ namespace CatPanda
             if(completeRack){partial[t]=-1;rackComplete=true;}
             RemoveHand(id);PlacedCount++;ToyChanged?.Invoke(id);RackChanged?.Invoke(r);return true;
         }
-        public bool Drop(int id,Vector3 center,Quaternion rot)
+        public bool CanReturnToPickup(int id)=>ValidId(id) && toys[id].state==PandaDisplayState.Carried && toys[id].groundPickup && !pickupBlockers.ContainsKey(id);
+        // The journal records only the released toy. Removing a support replays the same settling.
+        int SurfaceBelow(int id,Vector3 point,Quaternion rotation,float ceiling,out float height,List<int> nearby=null)
+        {
+            var size=variants[toys[id].type].size*1.5f;
+            float radius=size.magnitude*.5f;
+            height=0;int support=-1;
+            int count=nearby?.Count??toys.Length;
+            for(int index=0;index<count;index++)
+            {
+                int i=nearby==null?index:nearby[index];
+                if(i==id || toys[i].state!=PandaDisplayState.Loose)continue;
+                var otherSize=variants[toys[i].type].size*1.5f;
+                var delta=DisplayCenter(i)-point;float range=radius+otherSize.magnitude*.5f;
+                if(delta.x*delta.x+delta.z*delta.z>range*range)continue;
+                var q=DisplayRotation(i);var vertical=Quaternion.Inverse(q)*Vector3.up;
+                float top=point.y+delta.y+.5f*(Mathf.Abs(vertical.x)*otherSize.x+
+                    Mathf.Abs(vertical.y)*otherSize.y+Mathf.Abs(vertical.z)*otherSize.z);
+                if(top<height || (top==height && i>=support) || point.y+delta.y>=ceiling)continue;
+                delta.y=0;
+                if(!PandaWorld.GroundFootprintsOverlap(delta,size,rotation,otherSize,q))continue;
+                height=top;support=i;
+            }
+            return support;
+        }
+        internal bool TryPileLanding(int id,Vector3 point,Quaternion rotation,List<int> nearby,out Pose pose,out int support)
+        {
+            support=SurfaceBelow(id,point,rotation,float.PositiveInfinity,out float top,nearby);
+            pose=default;
+            if(support<0 || top>1.20f)return false;
+            // The centre of gravity must be over the supporting toy, even if a
+            // neighbouring plush shoulder is the highest point underneath this footprint.
+            var offset=DisplayCenter(support)-point;offset.y=0;
+            var supportSize=variants[toys[support].type].size;
+            float stableRadius=.42f*Mathf.Min(supportSize.x,supportSize.z);
+            if(offset.sqrMagnitude>stableRadius*stableRadius)return false;
+            point.y=top+variants[toys[id].type].size.y*.75f;
+            pose=new Pose(point,rotation);return true;
+        }
+        void SetSupport(int child,int next)
+        {
+            if(landedOn.TryGetValue(child,out int former))
+            {
+                var old=aboveToy[former];old.Remove(child);
+                if(old.Count==0)aboveToy.Remove(former);
+                landedOn.Remove(child);ToyChanged?.Invoke(former);
+            }
+            if(next<0)return;
+            if(!aboveToy.TryGetValue(next,out var children))aboveToy.Add(next,children=new List<int>(1));
+            children.Add(child);landedOn.Add(child,next);ToyChanged?.Invoke(next);
+        }
+        void SettleAbove(int support)
+        {
+            if(!aboveToy.TryGetValue(support,out var children))return;
+            foreach(int child in children.ToArray())
+            {
+                ref var toy=ref toys[child];float half=variants[toy.type].size.y*.75f;
+                int next=SurfaceBelow(child,toy.center,toy.rotation,toy.center.y-.001f,out float height);
+                SetSupport(child,next);
+                toy.center.y=height+half;UpdatePickupBlockers(child);ToyChanged?.Invoke(child);
+                SettleAbove(child);
+            }
+        }
+        public bool Drop(int id,Vector3 center,Quaternion rot,int support=-1)
         {
             if(!ValidId(id)||toys[id].state!=PandaDisplayState.Carried||!Finite(center.x)||!Finite(center.y)||!Finite(center.z)||!Finite(rot.eulerAngles.y))return false;
-            float yaw=rot.eulerAngles.y;Record(DropOp,w=>{w.Write((ushort)id);WriteVector(w,center);w.Write(yaw);});
+            if(support>=0 && (!ValidId(support)||ToyState(support)!=PandaDisplayState.Loose||center.y<=DisplayCenter(support).y))return false;
+            float yaw=rot.eulerAngles.y;
+            Record(support>=0?PileDropOp:DropOp,w=>{
+                w.Write((ushort)id);WriteVector(w,center);w.Write(yaw);
+                if(support>=0)w.Write((ushort)support);
+            });
+            if(support>=0)SetSupport(id,support);
             ref var toy=ref toys[id];toy.state=PandaDisplayState.Loose;toy.center=center;toy.rotation=Quaternion.Euler(0,yaw,0);
-            RemoveHand(id);ToyChanged?.Invoke(id);return true;
+            RemoveHand(id);
+            UpdatePickupBlockers(id);
+            ToyChanged?.Invoke(id);return true;
+        }
+        void UpdatePickupBlockers(int id)
+        {
+            ref var toy=ref toys[id];var size=variants[toy.type].size*1.5f;
+            foreach(int held in hand)
+            {
+                ref var other=ref toys[held];var otherSize=variants[other.type].size*1.5f;
+                bool overlaps=other.groundPickup && toy.center.y-size.y*.5f<other.center.y+otherSize.y*.5f &&
+                    PandaWorld.GroundFootprintsOverlap(toy.center-other.center,size,toy.rotation,otherSize,other.rotation);
+                pickupBlockers.TryGetValue(held,out var blockers);
+                if(overlaps)
+                {
+                    if(blockers==null)pickupBlockers.Add(held,blockers=new HashSet<int>());
+                    blockers.Add(id);
+                }
+                else if(blockers!=null && blockers.Remove(id) && blockers.Count==0)pickupBlockers.Remove(held);
+            }
         }
         internal int HeldAt(int index)=>hand[index];
         internal void SelectHeld(int id)
@@ -354,7 +457,7 @@ namespace CatPanda
             if(variant<0||BoosterVariant(aimedRack)!=variant||NearestLoose(variant,PlayerPosition)<0||(searchCredits==0&&cash<SearchPrice))return false;
             if(selected>=0)Record(SearchOp,w=>w.Write((byte)variant));
             else Record(RackSearchOp,w=>w.Write((ushort)racks[aimedRack].firstToy));
-            if(searchCredits>0)searchCredits--;else cash-=SearchPrice;return true;
+            if(searchCredits>0)searchCredits--;else ChangeCash(-SearchPrice);return true;
         }
         public bool UseMagnet(int variant,List<PandaMagnetPickup> results,int aimedRack=-1)
         {
@@ -372,7 +475,20 @@ namespace CatPanda
                 w.Write((byte)results.Count);foreach(var a in results)w.Write((ushort)a.id);
             });
             foreach(var a in results)Collect(a.id);
-            if(magnetCredits>0)magnetCredits--;else cash-=MagnetPrice;return true;
+            if(magnetCredits>0)magnetCredits--;else ChangeCash(-MagnetPrice);return true;
+        }
+        internal event Action<int> CashChanged;
+        void ChangeCash(int delta)
+        {
+            cash=checked(cash+delta);
+            if(!replaying && delta!=0)CashChanged?.Invoke(delta);
+        }
+        internal bool PayRackRide()
+        {
+            if(cash<RackRidePrice)return false;
+            Record(RackRideOp,w=>w.Write(RackRidePrice));
+            ChangeCash(-RackRidePrice);
+            return true;
         }
         public int SupplyBalance(string k)
         {
@@ -384,7 +500,7 @@ namespace CatPanda
         {
             int amount=BundleAmount(kind),price=BundleCost(kind);
             if(amount<=0||cash<price)return false;
-            Record(BundleOp,w=>w.Write(kind));cash-=price;
+            Record(BundleOp,w=>w.Write(kind));ChangeCash(-price);
             if(kind=="Slot")capacity+=amount;
             else if(kind=="Search")searchCredits+=amount;
             else magnetCredits+=amount;
@@ -401,7 +517,7 @@ namespace CatPanda
                 case "Slot":if(quantity>MaximumCapacity-capacity)return false;break;default:return false;
             }
             Record(GrantOp,w=>{w.Write(kind);w.Write(quantity);w.Write(transaction);});delivered.Add(transaction);
-            switch(kind){case "Cash":cash+=quantity;break;case "Search":searchCredits+=quantity;break;case "Magnet":magnetCredits+=quantity;break;case "Slot":capacity+=quantity;break;}
+            switch(kind){case "Cash":ChangeCash(quantity);break;case "Search":searchCredits+=quantity;break;case "Magnet":magnetCredits+=quantity;break;case "Slot":capacity+=quantity;break;}
             return true;
         }
         public void RememberPlayer(Vector3 pos,Vector2 look)
@@ -565,8 +681,9 @@ namespace CatPanda
             bool movedRacks=recordedRackPlan!=rackPlan;
             bool flat=(op&FlatFloorTransaction)!=0;
             bool spill=(op&SpillFloorTransaction)!=0;
-            op=(byte)(op&~(FlatFloorTransaction|SpillFloorTransaction));
-            if(spill&&!movedRacks)FinishLegacyLayout();
+            bool mixed=(op&MixedGroundTransaction)!=0;
+            op=(byte)(op&~(FlatFloorTransaction|SpillFloorTransaction|MixedGroundTransaction));
+            if(mixed&&spill&&!movedRacks)FinishLegacyLayout();
             switch(op)
             {
                 case PickOp:ok=Pick(rd.ReadUInt16());break;
@@ -576,9 +693,12 @@ namespace CatPanda
                       int savedBonus=rd.ReadByte();
                       if(ok)cash=checked(cash+savedBonus);
                       break;
+                case PileDropOp:
+                    int child=rd.ReadUInt16();var landing=ReadVector(rd);float facing=rd.ReadSingle();
+                    ok=Drop(child,landing,Quaternion.Euler(0,facing,0),rd.ReadUInt16());break;
                 case DropOp:
                     int dropped=rd.ReadUInt16();ok=Drop(dropped,ReadVector(rd),Quaternion.Euler(0,rd.ReadSingle(),0));
-                    if(ok&&(!flat||!spill||movedRacks)&&columns==null)
+                    if(ok&&(!flat||!spill||!mixed||movedRacks)&&columns==null)
                     {
                         if(legacyDrops==null)legacyDrops=new HashSet<int>();
                         legacyDrops.Add(dropped);
@@ -599,6 +719,11 @@ namespace CatPanda
                 case PoseOp:
                     RememberPlayer(ReadVector(rd),new Vector2(rd.ReadSingle(),rd.ReadSingle()));
                     if(movedRacks)checkLegacyPlayerPosition=true;
+                    break;
+                case RackRideOp:
+                    int fare=rd.ReadInt32();
+                    ok=fare>0 && cash>=fare;
+                    if(ok)cash-=fare;
                     break;
                 case BundleOp:ok=BuyBundle(rd.ReadString());break;
                 default:throw new InvalidDataException("Unsupported floor transaction.");

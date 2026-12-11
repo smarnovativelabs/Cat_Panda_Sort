@@ -481,3 +481,7 @@ Rack limit reached	선반 한도에 도달했어요
 Fill its rack first	쓰던 선반부터 채워요
 Use a matching rack	맞는 선반을 골라요
 Aim at a stocked rack	장난감이 있는 선반을 겨눠요
+
+Move with the joystick.	조이스틱으로 이동하세요.
+Swipe right side to look.	오른쪽 화면을 밀어 둘러보세요.
+Run to rack	진열대로 달리기

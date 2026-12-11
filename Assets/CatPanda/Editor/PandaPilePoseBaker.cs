@@ -12,6 +12,14 @@ namespace CatPanda.Editor
     // Offline geometry work. No toy mesh is made CPU-readable in the player.
     public static class PandaPilePoseBaker
     {
+        internal const float GroundPairRadius=.68f;
+        internal static string GroundFamily(string name)
+        {
+            foreach(string ending in new[]{" Ruby"," Starberry"," Truffle"})
+                if(name.EndsWith(ending,StringComparison.Ordinal))return ending;
+            return name;
+        }
+
         const string ResourceFolder="Assets/CatPanda/Resources/CatPanda/";
         const int SideTarget=2850, LeanTarget=110;
         internal static Vector3[] MeshPoints(PandaModel model)
@@ -117,6 +125,8 @@ namespace CatPanda.Editor
         {
             readonly PandaArt art;
             readonly Body[] bodies;
+            readonly string[] families;
+            readonly Vector2[] displayed;
             readonly Vector3[][] points;
             readonly List<Quaternion>[] sides;
             readonly Bounds[] fixtures;
@@ -150,9 +160,12 @@ namespace CatPanda.Editor
                 for(int i=0;i<fixtures.Length;i++)
                     fixtures[i]=Box(floor.RackBase(i),floor.RackRotation(i),(floor.IsTallShelf(i)?art.shelf:art.bin).size);
                 bodies=new Body[floor.ToyCount];
+                families=Enumerable.Range(0,floor.VariantCount).Select(t=>GroundFamily(floor.DisplayName(t))).ToArray();
+                displayed=new Vector2[bodies.Length];
                 for(int i=0;i<bodies.Length;i++)
                 {
                     var c=floor.RestCenter(i);var q=floor.RestRotation(i);int t=floor.ToyType(i);
+                    displayed[i]=new Vector2(c.x,c.z);
                     bodies[i]=new Body{center=c,yaw=q,type=t,hull=TransformHull(upright[t],q,c),rest=Box(c,q,art.toys[t].size*1.5f)};
                     var cell=Cell(c);
                     if(!grid.TryGetValue(cell,out var list))grid[cell]=list=new List<int>();
@@ -213,6 +226,21 @@ namespace CatPanda.Editor
             {
                 shape.center+=center;
                 if(!Clear(id,support,shape,hull))return false;
+                if(support>=0)
+                {
+                    var at=new Vector2(center.x,center.z);
+                    float radius2=GroundPairRadius*GroundPairRadius;
+                    // A lean can return upright after a pickup. Preserve the baked neighbour
+                    // pairs in either pose, including a neighbouring toy that has already leaned.
+                    for(int j=0;j<bodies.Length;j++)
+                    {
+                        if(j==id||families[bodies[j].type]!=families[bodies[id].type])continue;
+                        var home=new Vector2(bodies[j].center.x,bodies[j].center.z);
+                        if((displayed[id]-home).sqrMagnitude<radius2)continue;
+                        if((at-home).sqrMagnitude<radius2||(at-displayed[j]).sqrMagnitude<radius2)return false;
+                    }
+                    displayed[id]=at;
+                }
                 poses.Add((id,new PandaPilePoses.Pose{support=support,center=center,rotation=rotation}));
                 present.Add(id,shape);hulls.Add(id,hull);locked.Add(id);if(support>=0)locked.Add(support);
                 return true;

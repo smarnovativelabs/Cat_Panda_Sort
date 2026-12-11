@@ -479,3 +479,7 @@ Rack limit reached	Osiągnięto limit regałów
 Fill its rack first	Najpierw zapełnij jej regał
 Use a matching rack	Wybierz pasujący regał
 Aim at a stocked rack	Wskaż regał z zabawkami
+
+Move with the joystick.	Poruszaj się joystickiem.
+Swipe right side to look.	Przesuń palcem po prawej, aby się rozejrzeć.
+Run to rack	Biegnij do regału

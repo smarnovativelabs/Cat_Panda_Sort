@@ -11,7 +11,7 @@ namespace CatPanda
         readonly float x0,z0,pitch;
         readonly byte[] walk;
         readonly int[] next,rack,steps,queue;
-        int variant=-1,placed=-1;
+        int variant=-1,placed=-1,destination=-1;
 
         internal PandaRackRoutes(byte[] bytes)
         {
@@ -29,19 +29,19 @@ namespace CatPanda
         Vector3 Point(int i)=>new Vector3(x0+i%width*pitch,0,z0+(i/width)*pitch);
         static float Distance(Vector3 a,Vector3 b)=>new Vector2(a.x-b.x,a.z-b.z).magnitude;
 
-        internal void Prepare(IPandaPlayerFloor floor,int id)
+        internal void Prepare(IPandaPlayerFloor floor,int id,int onlyRack=-1)
         {
             int type=floor.ToyType(id);
-            if(type==variant && placed==floor.PlacedCount)return;
-            variant=type;placed=floor.PlacedCount;
+            if(type==variant && placed==floor.PlacedCount && destination==onlyRack)return;
+            variant=type;placed=floor.PlacedCount;destination=onlyRack;
             System.Array.Fill(next,-1);
             int count=0;
             for(int target=0;target<floor.RackCount;target++)
             {
-                if(!floor.CanPlace(id,target))continue;
+                if((onlyRack>=0 && target!=onlyRack) || !floor.CanPlace(id,target))continue;
                 var normal=floor.RackRotation(target)*Vector3.forward;
                 float approach=floor.IsTallShelf(target)?1.22f:1.55f;
-                for(int side=-1;side<=1;side+=2)
+                for(int side=floor.IsIslandBin(target)?-1:1;side<=1;side+=2)
                 {
                     int cell=At(floor.RackBase(target)+side*approach*normal);
                     if(!Walks(cell)||next[cell]>=0)continue;

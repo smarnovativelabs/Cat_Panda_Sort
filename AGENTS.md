@@ -1,0 +1,19 @@
+# Cat Panda shop rendering
+
+Floor 1 contains 6,860 toys across 25 models and 219 copies of the tall shelf. The opening uses a separate showcase with ten animated shelf frames. Apply the settings to the materials referenced by the gameplay catalogue and the opening prefab. The source FBX materials have different asset references.
+
+| When adding or changing | What to do |
+| --- | --- |
+| A collectible toy or rack type | Use the existing catalogue and run **Cat Panda → Build toy and rack artwork**. Share the mesh and material among copies. The builder enables instancing on the Plush shader. All six gameplay toy atlases and the gameplay rack material use it. Keep cast shadows, receive shadows and probes off on the model renderer. Use the same settings on manual draws and carried copies. |
+| Opening merchandise or rocking shelves | Use **Tools → Cat Panda → Rebuild opening shelves**. The builder enables instancing for the repeated cloth and frame materials. Keep the rocking frame, attached signs and falling merchandise movable. The floor-contact ellipses share one generated mesh per bay. |
+| Distant toys, rack labels or the opening backdrop | Preserve the existing combined meshes. Distant toys use one mesh per visible cell, rack boards share one changing mesh, and the opening bakes architecture by material and lightmap. Keep the hardware fallback for the opening cards. |
+| Fixed room geometry | The shop bake prepares the showroom FBX for static batching and occlusion. Use the solid walls and pillars as occluders. Keep holes in the hanging signs, lights and pipes visible. Preserve the room's lightmaps. For additional fixed props, put them under a scene root named `Fixed environment`. Mark genuinely solid opaque blockers as **Occluder Static** in the Inspector. The bake sets batching and occludee flags on the fixed props. |
+| A repeated movable decoration | Reuse the same mesh and material asset. Enable GPU instancing on the shared material when its shader supports it, and confirm the instanced draw in the Frame Debugger. For unlit decoration, turn off real-time shadows, light probes and reflection probes. |
+| A moving or interactive object | Keep the player, pickups, sign height adjustments, animated parents and slot previews outside the fixed environment hierarchy. Gameplay shelf bodies keep a fixed transform after spawning. Their labels and contents update independently. |
+
+## When the shop layout changes
+
+1. Open `Assets/Scenes/Panda_Sort.unity` by itself. Adjust the front and rear camera volumes to cover the accessible aisles, including the low camera position during placement. Run **Tools → Cat Panda → Bake shop occlusion**. Save the scene and its generated `OcclusionCullingData.asset` together.
+2. Check the farthest diagonal and shelf-placement views. The shop's 60 m far clip includes its roughly 55 m floor diagonal and the wall thickness. Adjust `PandaFloorEntry.ShopFarClip` if the playable footprint grows, then rerun the bake menu to update the scene camera. The opening has its own lens.
+3. If racks, walls or blocking props moved, update their footprints in `Docs/RebakeRackGuide.py` as needed. Run `python Docs/RebakeRackGuide.py` to compare the generated walk grid with the installed grid. To replace a stale grid, add `--output Assets/CatPanda/Resources/CatPanda/Floor1Guide.bytes`. The rack arrow and arrival pin use this grid and the current placement rules.
+4. Test the opening, pickup, route arrow, arrival pin and placement in Play Mode. The project's batch entry point is `CatPanda.Editor.PandaPlayAcceptance.Run` (omit `-quit`). For performance, compare the same camera poses on a target phone with instancing or occlusion toggled individually. Use the Frame Debugger for instanced draws and the Profiler for CPU/GPU frame times. Include a long aisle, the inner corner of the L and a low shelf. Procedural toy draws have their own cell and distance culling.

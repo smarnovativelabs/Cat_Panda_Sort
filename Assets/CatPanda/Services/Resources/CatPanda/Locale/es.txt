@@ -478,3 +478,7 @@ Rack limit reached	Límite de estantes
 Fill its rack first	Llena su estante
 Use a matching rack	Usa el estante correcto
 Aim at a stocked rack	Apunta a un estante con juguetes
+
+Move with the joystick.	Muévete con el joystick.
+Swipe right side to look.	Desliza en el lado derecho para mirar.
+Run to rack	Ir al estante

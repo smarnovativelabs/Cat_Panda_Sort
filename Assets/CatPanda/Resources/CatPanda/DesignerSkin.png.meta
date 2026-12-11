@@ -92,6 +92,12 @@ TextureImporter:
   - first:
       213: 883201420000000003
     second: NoAds
+  - first:
+      213: 883201420000000004
+    second: Pinch
+  - first:
+      213: 883201420000000005
+    second: Throw
   externalObjects: {}
   serializedVersion: 12
   mipmaps:
@@ -347,6 +353,48 @@ TextureImporter:
       bones: []
       spriteID: 440c05257a2a54d8bfa910d847d3098e
       internalID: 883201420000000002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pinch
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 108
+        width: 112
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b24ee5e7cc044adb19e9774bf5a76c4
+      internalID: 883201420000000004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Throw
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 104
+        width: 112
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fde6765b7d14fc2a8ce5a365fcc0178
+      internalID: 883201420000000005
       vertices: []
       indices:
       edges: []
@@ -896,6 +944,8 @@ TextureImporter:
       Round: 883201420000000001
       Mascot: 883201420000000002
       NoAds: 883201420000000003
+      Pinch: 883201420000000004
+      Throw: 883201420000000005
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

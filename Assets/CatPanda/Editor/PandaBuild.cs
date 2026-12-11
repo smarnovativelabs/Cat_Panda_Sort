@@ -61,30 +61,108 @@ namespace CatPanda.Editor
             var parent=path.Substring(0,path.LastIndexOf('/'));Folder(parent);
             AssetDatabase.CreateFolder(parent,Path.GetFileName(path));
         }
-        static void BuildPreview()
+        [MenuItem("Tools/Cat Panda/Rebuild opening shelves")]
+        public static void BuildPreview()
         {
             var art=AssetDatabase.LoadAssetAtPath<PandaArt>("Assets/CatPanda/Resources/CatPanda/Art.asset");
             if(!art||!art.paw)throw new InvalidDataException("Build the Cat Panda portrait and mesh catalogue first.");
-            var stage=new GameObject("Two rack preview");
+            var stage=new GameObject("Toy shop opening");
             try
             {
-                var moving=new GameObject("Falling toys").transform;moving.SetParent(stage.transform,false);
-                var walls=Material("Wall",new Color32(250,222,171,255));
-                var trim=Material("Trim",new Color32(169,109,81,255));
-                var deck=Material("Floor",new Color32(232,200,158,255));
-                Solid("Shop wall",stage.transform,new Vector3(0,1,1.2f),new Vector3(11,5,.15f),walls);
-                Solid("Skirting",stage.transform,new Vector3(0,.075f,1.08f),new Vector3(11,.15f,.1f),trim);
-                var lower=Material("Wall panelling",new Color32(229,184,137,255));
-                Solid("Lower wall",stage.transform,new Vector3(0,.59f,1.11f),new Vector3(11,1.02f,.07f),lower);
-                Solid("Chair rail",stage.transform,new Vector3(0,1.12f,1.06f),new Vector3(11,.052f,.075f),trim);
-                Solid("Floor",stage.transform,new Vector3(0,-.10f,0),new Vector3(11,.2f,12),deck);
-                BuildFixture(stage.transform,moving,art,false,7,"Mochi Panda",90,-1.05f);
-                BuildFixture(stage.transform,moving,art,true,16,"Blue Starberry",40,1.36f);
+                BakeShowroom(stage.transform);
+                using(var floor=new PandaFloor(Resources.Load<TextAsset>("CatPanda/Floor1").bytes))
+                {
+                    // Eight wall bays and two island bays leave the camera a clear path down the aisle.
+                    int[] assortment={10,0,16,15,16,10,0,15,0,10};
+                    var displays=new Dictionary<int,Transform>();
+                    for(int i=0;i<assortment.Length;i++)
+                    {
+                        float x=i<8?(i-3.5f)*1.85f:4.65f+(i-8)*1.85f;
+                        float z=i<8?0:-4.10f;
+                        int variant=assortment[i];
+                        Transform bay;
+                        if(displays.TryGetValue(variant,out var template))
+                        {
+                            bay=Object.Instantiate(template,stage.transform,false);bay.name=template.name;
+                        }
+                        else
+                        {
+                            bay=BuildFixture(stage.transform,art,floor,i,variant);displays.Add(variant,bay);
+                        }
+                        bay.localPosition=new Vector3(x,0,z);
+                        bay.GetComponentInChildren<PandaOpeningStock>().waveDelay=Mathf.Abs(x+1)*.055f+Mathf.Abs(z)*.04f;
+                    }
+                }
                 var prefab=PrefabUtility.SaveAsPrefabAsset(stage,PrefabDir+"/Showcase.prefab");
-                if(!prefab)throw new IOException("Could not bake two-rack preview.");
+                if(!prefab)throw new IOException("Could not bake opening aisle.");
+                AssetDatabase.SaveAssets();
             }
             finally{Object.DestroyImmediate(stage);}
         }
+        static void BakeShowroom(Transform stage)
+        {
+            // Copy visible architecture from the playable shop, including its authored baked lighting.
+            // The intro does not instantiate the gameplay scene, its controllers or its loose stock.
+            var scene=SceneManager.GetSceneByPath(PandaBoot.ShopScene);
+            bool opened=!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(PandaBoot.ShopScene,OpenSceneMode.Additive);
+            try
+            {
+                var anchor=new Vector3(-3.72f,0,37.35f);
+                var inShot=new Bounds(anchor+new Vector3(0,3,-5),new Vector3(38,11,23));
+                var batches=new Dictionary<(Material,Texture2D),List<CombineInstance>>();
+                foreach(var root in scene.GetRootGameObjects())
+                foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>())
+                {
+                    var filter=renderer.GetComponent<MeshFilter>();
+                    if(!renderer.enabled || !filter || !filter.sharedMesh || !inShot.Intersects(renderer.bounds) ||
+                        AssetDatabase.GetAssetPath(filter.sharedMesh)!="Assets/Art/FBX/Panda_Sort_Env.fbx")continue;
+                    var maps=LightmapSettings.lightmaps;int index=renderer.lightmapIndex;
+                    var light=index>=0 && index<maps.Length?maps[index].lightmapColor:null;
+                    var materials=renderer.sharedMaterials;
+                    for(int sub=0;sub<Mathf.Min(materials.Length,filter.sharedMesh.subMeshCount);sub++)
+                    {
+                        var material=materials[sub];
+                        if(!material)continue;
+                        var key=(material,light);
+                        if(!batches.TryGetValue(key,out var parts))batches.Add(key,parts=new List<CombineInstance>());
+                        parts.Add(new CombineInstance{mesh=filter.sharedMesh,subMeshIndex=sub,
+                            transform=Matrix4x4.Translate(-anchor)*filter.transform.localToWorldMatrix,
+                            lightmapScaleOffset=renderer.lightmapScaleOffset});
+                    }
+                }
+                if(batches.Count==0)throw new InvalidDataException("Opening aisle has no showroom geometry.");
+                var textures=new Dictionary<Texture,Texture2D>();
+                foreach(var batch in batches)
+                {
+                    var original=batch.Key.Item1;var light=batch.Key.Item2;
+                    string key="Room "+original.name+(light?" lit":"");
+                    var texture=original.mainTexture;
+                    Texture2D small=null;
+                    if(texture && !textures.TryGetValue(texture,out small))
+                    {
+                        small=Sample("Room "+texture.name,texture,null,1024,1024,false);
+                        textures.Add(texture,small);
+                    }
+                    var mat=Material(key,Color.white);
+                    mat.shader=Shader.Find("CatPanda/Opening showroom");mat.mainTexture=small;
+                    mat.SetTexture("_BakedLight",light);mat.SetFloat("_HasBake",light?1:0);
+                    mat.SetColor("_Color",original.HasProperty("_Color")?original.color:Color.white);
+                    EditorUtility.SetDirty(mat);
+                    var path=AssetsDir+"/"+key+".asset";var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                    if(!mesh){mesh=new Mesh();AssetDatabase.CreateAsset(mesh,path);}else mesh.Clear();
+                    mesh.name=key;mesh.indexFormat=IndexFormat.UInt32;
+                    mesh.CombineMeshes(batch.Value.ToArray(),true,true,light!=null);EditorUtility.SetDirty(mesh);
+                    var part=new GameObject(key,typeof(MeshFilter),typeof(MeshRenderer));
+                    part.transform.SetParent(stage,false);part.GetComponent<MeshFilter>().sharedMesh=mesh;
+                    var r=part.GetComponent<MeshRenderer>();r.sharedMaterial=mat;r.shadowCastingMode=ShadowCastingMode.Off;
+                    r.receiveShadows=false;
+                    r.lightProbeUsage=LightProbeUsage.Off;r.reflectionProbeUsage=ReflectionProbeUsage.Off;
+                }
+            }
+            finally{if(opened)EditorSceneManager.CloseScene(scene,true);}
+        }
+
         static Material Material(string key,Color color,Texture2D texture=null,bool cutout=false)
         {
             string path=AssetsDir+"/"+key+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -103,6 +181,7 @@ namespace CatPanda.Editor
             go.transform.localPosition=pos;go.transform.localScale=scale;
             Object.DestroyImmediate(go.GetComponent<Collider>());var r=go.GetComponent<MeshRenderer>();
             r.sharedMaterial=mat;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
+            r.lightProbeUsage=LightProbeUsage.Off;r.reflectionProbeUsage=ReflectionProbeUsage.Off;
         }
         static Texture2D Sample(string name,Texture original,Rect? sourceRect,int width,int height,bool asSprite)
         {
@@ -128,11 +207,16 @@ namespace CatPanda.Editor
             importer.wrapMode=TextureWrapMode.Clamp;importer.maxTextureSize=Mathf.Max(width,height);importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
-        static void BuildFixture(Transform stage,Transform moving,PandaArt art,bool tall,int index,string name,int count,float x)
+        static Transform BuildFixture(Transform stage,PandaArt art,PandaFloor floor,int rack,int index)
         {
-            string key=tall?"Shelf":"Bin";var model=tall?art.shelf:art.bin;
-            var form=model.InstantiateVisual(key,stage,false);
-            form.transform.localPosition=new Vector3(x,0,0);form.transform.localRotation=Quaternion.Euler(0,180,0);
+            const string key="Shelf";var model=art.shelf;
+            string name=floor.DisplayName(index);
+            var baseFrame=new GameObject(name+" bay").transform;
+            baseFrame.SetParent(stage,false);
+            var fixture=new GameObject("Rocking rack").transform;
+            fixture.SetParent(baseFrame,false);
+            var form=model.InstantiateVisual(key,fixture,false);
+            form.transform.localRotation=Quaternion.Euler(0,180,0);
             var filter=form.GetComponentInChildren<MeshFilter>();
             var meshPath=AssetsDir+"/"+key+".asset";var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
             if(!mesh){mesh=Object.Instantiate(filter.sharedMesh);AssetDatabase.CreateAsset(mesh,meshPath);}
@@ -143,50 +227,54 @@ namespace CatPanda.Editor
                 var original=model.materials[n].mainTexture;string skey="Rack-"+original.name;
                 var tex=Sample(skey,original,null,512,512,false);
                 materials[n]=Material(skey,Color.white,tex);
+                materials[n].shader=Shader.Find("CatPanda/Plush");materials[n].mainTexture=tex;
+                materials[n].enableInstancing=true;
+                EditorUtility.SetDirty(materials[n]);
             }
             renderer.sharedMaterials=materials;
             var portrait=art.portraits[index];
             var icon=Sample(name,portrait.texture,portrait.rect,128,128,true);
             var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GetAssetPath(icon));
             var plush=Material(name,Color.white,icon,true);
-            int nx=tall?5:10,nz=tall?2:5,ny=tall?4:2;
             var vertices=new List<Vector3>();var uv=new List<Vector2>();var tri=new List<int>();
-            var centers=new List<Vector3>(count);
+            var centers=new List<Vector3>();
             var toy=art.toys[index];
             float w=toy.size.x,h=toy.size.y;
-            var shelfHeight=new[]{.241f,.588f,.949f,1.291f};
-            for(int layer=0;layer<ny;layer++)for(int depth=0;depth<nz;depth++)for(int col=0;col<nx;col++)
+            for(int id=0;id<floor.ToyCount;id++)
             {
-                if(!tall && layer==1 && (col==0 || col==nx-1))continue;
-                float y=tall?shelfHeight[layer]+h/2:.67f+h*(.5f+.82f*layer);
-                float dx=(col-(nx-1)*.5f)*(tall?.267f:.246f);
-                if(!tall && layer==1)dx+=.035f*(depth%2==0?1:-1);
-                var center=new Vector3(x+dx,y,(depth-(nz-1)*.5f)*(tall?.22f:.192f));
-                centers.Add(center);
-                if(layer==ny-1&&depth==0&&(col==1||col==nx-2))
-                {
-                    var go=new GameObject("Falling "+name,typeof(SpriteRenderer));go.transform.SetParent(moving,false);
-                    go.transform.localPosition=center;go.transform.localScale=new Vector3(w/sprite.bounds.size.x,h/sprite.bounds.size.y,1);
-                    go.GetComponent<SpriteRenderer>().sprite=sprite;continue;
-                }
+                if(floor.ToyType(id)!=index)continue;
+                if(!floor.Pick(id)||!floor.Place(id,rack,out bool full))
+                    throw new InvalidOperationException("Cannot fill opening shelf for "+name);
+                var local=Quaternion.Inverse(floor.RackRotation(rack))*(floor.DisplayCenter(id)-floor.RackBase(rack));
+                centers.Add(form.transform.localRotation*local);
+                if(full)break;
+            }
+            int count=floor.RackSlots(rack);
+            for(int i=0;i<centers.Count;i++)
+            {
+                var center=centers[i];
                 int k=vertices.Count;
                 vertices.Add(center+new Vector3(-w/2,-h/2,0));vertices.Add(center+new Vector3(-w/2,h/2,0));
                 vertices.Add(center+new Vector3(w/2,h/2,0));vertices.Add(center+new Vector3(w/2,-h/2,0));
                 uv.AddRange(new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right});tri.AddRange(new[]{k,k+1,k+2,k,k+2,k+3});
             }
-            var batchPath=AssetsDir+"/"+key+" stock.asset";var batch=AssetDatabase.LoadAssetAtPath<Mesh>(batchPath);
+            var batchPath=AssetsDir+"/"+name+" stock.asset";var batch=AssetDatabase.LoadAssetAtPath<Mesh>(batchPath);
             if(!batch){batch=new Mesh();AssetDatabase.CreateAsset(batch,batchPath);}else batch.Clear();
+            batch.name=name+" stock";
             batch.SetVertices(vertices);batch.SetUVs(0,uv);batch.SetTriangles(tri,0);batch.RecalculateBounds();EditorUtility.SetDirty(batch);
-            var stock=new GameObject(name+" stocked",typeof(MeshFilter),typeof(MeshRenderer));stock.transform.SetParent(stage,false);
+            var stock=new GameObject(name+" stocked",typeof(MeshFilter),typeof(MeshRenderer));stock.transform.SetParent(baseFrame,false);
             stock.GetComponent<MeshFilter>().sharedMesh=batch;var stockR=stock.GetComponent<MeshRenderer>();
             stockR.sharedMaterial=plush;stockR.shadowCastingMode=ShadowCastingMode.Off;stockR.receiveShadows=false;
+            stockR.lightProbeUsage=LightProbeUsage.Off;stockR.reflectionProbeUsage=ReflectionProbeUsage.Off;
             if(centers.Count!=count)throw new InvalidOperationException("Preview slot count does not match "+name);
             var metal=Material("Sign rail",new Color32(111,83,66,255));
-            float signY=tall?2.11f:1.48f;
-            Solid("Price rail",stage,new Vector3(x,signY-.13f,.23f),new Vector3(.84f,.065f,.16f),metal);
+            metal.shader=Shader.Find("CatPanda/Instanced Color");
+            metal.enableInstancing=true;
+            const float signY=2.17f;
+            Solid("Price rail",fixture,new Vector3(0,signY-.13f,.23f),new Vector3(.84f,.065f,.16f),metal);
             foreach(float offset in new[]{-.30f,.30f})
-                Solid("Sign support",stage,new Vector3(x+offset,signY-.30f,.24f),new Vector3(.04f,.52f,.05f),metal);
-            var label=MakeSign(stage,x,signY,name,count,sprite);
+                Solid("Sign support",fixture,new Vector3(offset,signY-.30f,.24f),new Vector3(.04f,.52f,.05f),metal);
+            var label=MakeSign(fixture,0,signY,name,count,sprite);
             var physical=stock.AddComponent<PandaOpeningStock>();
             var toyPath=AssetsDir+"/"+name+" model.asset";
             physical.toy=AssetDatabase.LoadAssetAtPath<Mesh>(toyPath);
@@ -196,14 +284,20 @@ namespace CatPanda.Editor
             physical.surface.shader=Shader.Find("CatPanda/Plush");physical.surface.mainTexture=atlas;physical.surface.enableInstancing=true;
             EditorUtility.SetDirty(physical.surface);
             physical.centers=centers.ToArray();physical.meshOffset=toy.meshOffset;physical.meshRotation=toy.meshRotation;
-            physical.meshScale=toy.meshScale;physical.halfHeight=h*.5f;physical.quantity=label;
+            physical.meshScale=toy.meshScale;physical.toySize=toy.size;physical.quantity=label;
+            physical.fixture=fixture;
+            physical.shadowMaterial=Material("Contact shadow",Color.white);
+            physical.shadowMaterial.shader=Shader.Find("Sprites/Default");
+            EditorUtility.SetDirty(physical.shadowMaterial);
+            return baseFrame;
         }
         static Text MakeSign(Transform stage,float x,float y,string name,int count,Sprite sprite)
         {
             var sign=new GameObject(name+" sign",typeof(RectTransform),typeof(Canvas));var rect=(RectTransform)sign.transform;
             rect.SetParent(stage,false);rect.sizeDelta=new Vector2(316,72);rect.localPosition=new Vector3(x,y,.105f);
             rect.localScale=Vector3.one*.0049f;sign.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;
-            var back=sign.AddComponent<Image>();back.color=new Color32(97,30,36,255);back.raycastTarget=false;
+            var back=sign.AddComponent<Image>();back.color=new Color32(25,67,63,255);back.raycastTarget=false;
+            back.sprite=AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");back.type=Image.Type.Sliced;
             var pic=Visual<Image>("Front portrait",rect,0,.04f,.24f,.96f);pic.sprite=sprite;pic.preserveAspect=true;
             var title=Visual<Text>("Toy name",rect,.24f,.39f,.99f,.97f);
             var qty=Visual<Text>("Stock count",rect,.24f,.02f,.99f,.42f);
@@ -212,7 +306,7 @@ namespace CatPanda.Editor
                 t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontStyle=FontStyle.Bold;t.color=new Color32(255,247,207,255);
                 t.alignment=TextAnchor.MiddleLeft;t.resizeTextForBestFit=true;t.resizeTextMinSize=14;t.resizeTextMaxSize=32;t.fontSize=32;
             }
-            title.text=name;qty.text=count+" / "+count;return qty;
+            qty.color=new Color32(255,216,139,255);title.text=name;qty.text=count+" / "+count;return qty;
         }
         static T Visual<T>(string name,RectTransform parent,float x0,float y0,float x1,float y1) where T:Graphic
         {

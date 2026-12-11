@@ -22,7 +22,7 @@ namespace CatPanda
             {
                 if(!clip||clips.ContainsKey(clip))continue;
                 var player=CreatePlayer(bank,clip.name);
-                var sound=new MMF_Sound{Sfx=clip,PlayMethod=MMF_Sound.PlayMethods.Cached,SpatialBlend=0f,MinPitch=.99f,MaxPitch=1.01f};
+                var sound=new MMF_Sound{Sfx=clip,PlayMethod=MMF_Sound.PlayMethods.Cached,SpatialBlend=0f,MinPitch=.99f,MaxPitch=1.01f,StopSoundOnFeedbackStop=true};
                 player.AddFeedback(sound);player.Initialization();
                 clips.Add(clip,new SoundCue{player=player,sound=sound});
             }
@@ -46,6 +46,10 @@ namespace CatPanda
             cue.player.PlayFeedbacks();
         }
         public void Tap()=>haptic.PlayFeedbacks();
+        public void StopSounds()
+        {
+            foreach(var cue in clips.Values)cue.player.StopFeedbacks();
+        }
         static void TapDevice()
         {
 #if UNITY_ANDROID || UNITY_IOS

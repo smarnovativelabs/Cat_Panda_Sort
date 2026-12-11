@@ -5,6 +5,8 @@ Shader "CatPanda/Hover Outline"
         _Rim ("Raspberry", Color) = (1,.388,.608,1)
         _Edge ("Dark edge", Color) = (.227,.094,.173,1)
         _Opacity ("Opacity", Range(0,1)) = 1
+        _OuterWidth ("Outer width", Float) = 3.5
+        _InnerWidth ("Inner width", Float) = 2.15
     }
     SubShader
     {
@@ -14,7 +16,7 @@ Shader "CatPanda/Hover Outline"
         CGINCLUDE
         #include "UnityCG.cginc"
         fixed4 _Rim, _Edge;
-        float _Opacity;
+        float _Opacity, _OuterWidth, _InnerWidth;
         float4 _CenterWS;
         struct Input { float4 vertex:POSITION; float3 normal:NORMAL; };
         float4 expand(Input v,float pixels)
@@ -29,8 +31,8 @@ Shader "CatPanda/Hover Outline"
             p.xy+=direction/max(length(direction),.001)*pixels*2.0/_ScreenParams.xy*p.w;
             return p;
         }
-        float4 outer(Input v):SV_POSITION {return expand(v,3.5);}
-        float4 inner(Input v):SV_POSITION {return expand(v,2.15);}
+        float4 outer(Input v):SV_POSITION {return expand(v,_OuterWidth);}
+        float4 inner(Input v):SV_POSITION {return expand(v,_InnerWidth);}
         float4 original(Input v):SV_POSITION {return UnityObjectToClipPos(v.vertex);}
         fixed4 edge():SV_Target {return fixed4(_Edge.rgb,_Opacity);}
         fixed4 rim():SV_Target {return fixed4(_Rim.rgb,_Opacity);}

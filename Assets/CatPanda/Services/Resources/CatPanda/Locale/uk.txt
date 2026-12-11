@@ -480,3 +480,7 @@ Rack limit reached	Ліміт полиць вичерпано
 Fill its rack first	Заповни її полицю
 Use a matching rack	Обери потрібну полицю
 Aim at a stocked rack	Наведи приціл на полицю з іграшками
+
+Move with the joystick.	Рухайся джойстиком.
+Swipe right side to look.	Проведи пальцем справа, щоб озирнутися.
+Run to rack	Бігти до полиці

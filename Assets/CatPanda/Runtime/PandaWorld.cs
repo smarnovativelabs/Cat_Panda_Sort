@@ -9,12 +9,12 @@ namespace CatPanda
 {
     // Spatial rendering, hit testing and signs all read the same authoritative ID.
     // There is no MonoBehaviour, Collider or Rigidbody on an ordinary pile copy.
-    public sealed class PandaWorld : MonoBehaviour
+    public sealed partial class PandaWorld : MonoBehaviour
     {
         const float CellSize=4f;
         const int InstanceLimit=1023;
         static readonly long StartupSliceTicks=Math.Max(1L,Stopwatch.Frequency/500); // 2 ms
-        static readonly Vector3 FirstView = new Vector3(-6.9f,1.55f,30.35f);
+        static readonly Vector3 FirstView = PandaFloor.Spawn+Vector3.up*PandaPlayer.EyeHeight;
         sealed class Cell
         {
             public readonly List<int> ids = new List<int>();
@@ -25,9 +25,10 @@ namespace CatPanda
         }
         struct Entry
         {
-            public int type, index;
+            public int type, index,rack;
             public PandaDisplayState state;
             public Vector3 center, size;
+            public Vector2 leanAxis;
             public Quaternion rotation;
             public Matrix4x4 meshMatrix;
             public Cell cell;
@@ -42,6 +43,9 @@ namespace CatPanda
             public float minimumSignY;
             public GameObject body;
             public PandaRackSign sign;
+            public List<int> placed;
+            public bool celebrating,confettiEmitted;
+            public float waveStart;
         }
         PandaArt art;
         IPandaWorldFloor floor;
@@ -59,7 +63,7 @@ namespace CatPanda
         int fadingFocus=-1,ghostToy=-1,ghostRack=-1,ghostSlot=-1;
         float focusChanged,focusStart,fadingStart,ghostSince;
         Matrix4x4 ghostMatrix;
-        bool ghostShine;
+
         static readonly int Opacity=Shader.PropertyToID("_Opacity"), Shine=Shader.PropertyToID("_Shine"),
             CenterWS=Shader.PropertyToID("_CenterWS");
         readonly Matrix4x4[] searchedMatrices=new Matrix4x4[InstanceLimit];
@@ -67,8 +71,8 @@ namespace CatPanda
         int nextRack, focus=-1, guided=-1, search=-1;
         Vector3 priorityOrigin;
         Vector4 step, previousStep;
-        float stride, soundDistance, nextContactSound;
-        int contactCount;
+        float stride;
+        bool touchingLooseToys;
         bool prioritizeCells=true;
         Comparison<Cell> compareDistance;
 
@@ -109,7 +113,9 @@ namespace CatPanda
             focusProps=new MaterialPropertyBlock();ghostProps=new MaterialPropertyBlock();
             hoverMaterial=new Material(Resources.Load<Shader>("CatPanda/HoverOutline"));
             ghostMaterial=new Material(Resources.Load<Shader>("CatPanda/SlotGhost"));
+            PrepareToyEffects();
             searchProps=new MaterialPropertyBlock();searchProps.SetColor("_Color",new Color(1f,.68f,.1f));
+            fixtures=new Fixture[floor.RackCount];
             entries=new Entry[floor.ToyCount];
             for(int start=0;start<entries.Length;start+=32)
             {
@@ -121,7 +127,6 @@ namespace CatPanda
                     slice.Restart();
                 }
             }
-            fixtures=new Fixture[floor.RackCount];
             boards=PandaRackBoards.Create(transform,art.paw.texture);
             if(labelFont)boards.SetFont(labelFont);
             for(int i=0;i<fixtures.Length;i++)
@@ -182,11 +187,14 @@ namespace CatPanda
             ref var e=ref entries[id];
             if(e.cell!=null)
             {
+                if(e.rack>=0)fixtures[e.rack].placed.Remove(id);
                 if(e.realAtDistance)e.cell.meshOnlyIds.Remove(id);
                 var ids=e.cell.ids;var last=ids[ids.Count-1];
                 ids[e.index]=last;entries[last].index=e.index;ids.RemoveAt(ids.Count-1);e.cell.dirty=true;e.cell=null;
             }
             e.type=floor.ToyType(id); e.state=floor.ToyState(id); e.center=floor.DisplayCenter(id); e.rotation=floor.DisplayRotation(id);
+            e.rack=e.state==PandaDisplayState.Placed && floor is IPandaPlayerFloor playerFloor?playerFloor.ItemRack(id):-1;
+            if(e.rack>=0)(fixtures[e.rack].placed??=new List<int>()).Add(id);
             if(e.state==PandaDisplayState.Carried)return;
             float scale=e.state==PandaDisplayState.Loose?1.5f:1f;
             e.tipped=e.state==PandaDisplayState.Loose && Vector3.Dot(e.rotation*Vector3.up,Vector3.up)<.995f;
@@ -199,6 +207,9 @@ namespace CatPanda
                 if(support>=0)e.waveCenter=layout.DisplayCenter(support);
             }
             var model=art.toys[e.type];e.size=model.size*scale;
+            Vector3 right=e.rotation*Vector3.right;
+            float lean=.023f*Mathf.Clamp(model.size.y/Mathf.Max(.05f,model.size.x),.65f,1.3f);
+            e.leanAxis=new Vector2(right.x,right.z)*lean;
             e.meshMatrix=Matrix4x4.TRS(e.center,e.rotation,Vector3.one*scale)*model.MeshMatrix;
             e.cell=CellFor(e.center);e.index=e.cell.ids.Count;e.cell.ids.Add(id);e.cell.dirty=true;
             if(e.realAtDistance)e.cell.meshOnlyIds.Add(id);
@@ -268,25 +279,30 @@ namespace CatPanda
             if(toy<0)return;
             ghostMatrix=Matrix4x4.TRS(pose.position,pose.rotation,Vector3.one)*art.toys[floor.ToyType(toy)].MeshMatrix;
             ghostProps.SetVector(CenterWS,pose.position);
-            ghostSince=Time.unscaledTime;ghostShine=!PandaSkin.ReducedMotion;
+            var size=art.toys[floor.ToyType(toy)].size;
+            ghostProps.SetVector("_SweepDir",floor.RackRotation(rack)*Vector3.right/Mathf.Max(.1f,size.x));
+            ghostProps.SetFloat("_SweepH",1f/Mathf.Max(.1f,size.y));
+            ghostSince=Time.unscaledTime;
         }
         float FocusBlend=>Mathf.SmoothStep(0,1,(Time.unscaledTime-focusChanged)/.12f);
         public void CelebrateRack(int rack)
         {
-            if(rack>=0 && rack<fixtures.Length && fixtures[rack].sign)fixtures[rack].sign.Celebrate();
+            if((uint)rack>=fixtures.Length || PandaSkin.ReducedMotion)return;
+            if(fixtures[rack].sign)fixtures[rack].sign.Celebrate();
+            StartRackWave(rack);
         }
         public Bounds GetRackBounds(int rack)=>fixtures[rack].bounds;
 
 #if UNITY_EDITOR
         public int EditorGhostRack=>ghostRack;
         public Matrix4x4 EditorGhostMatrix=>ghostMatrix;
-        public bool TryEditorDisplayMatrix(int id,out Matrix4x4 matrix)
+        public bool TryEditorDisplayMatrix(int id,out Matrix4x4 matrix,bool animate=true)
         {
             matrix=Matrix4x4.identity;
             if(!FirstViewReady||(uint)id>=(uint)entries.Length)return false;
             ref var entry=ref entries[id];
             if(entry.hidden||entry.state==PandaDisplayState.Carried)return false;
-            matrix=entry.meshMatrix;
+            matrix=animate?ToyPose(id):entry.meshMatrix;
             if(entry.state==PandaDisplayState.Loose)ApplyWave(ref matrix,entry.waveCenter);
             return true;
         }
@@ -297,6 +313,7 @@ namespace CatPanda
             if(!FirstViewReady)return;
             if(!view||!view.isActiveAndEnabled)view=Camera.main;
             if(!view)return;
+            UpdateToyRhythm();
             for(int i=0;i<2&&nextRack<rackQueue.Count;i++)BuildRack(rackQueue[nextRack++]);
             Vector3 eye=view.transform.position;
             farProps.SetVector("_PileStep",step);
@@ -326,7 +343,7 @@ namespace CatPanda
                     foreach(int id in cell.ids)
                     {
                         ref var e=ref entries[id]; if(e.hidden)continue;
-                        var m=e.meshMatrix;
+                        var m=ToyPose(id);
                         if(e.state==PandaDisplayState.Loose&&distance<6.25f)ApplyWave(ref m,e.waveCenter);
                         near[e.type][counts[e.type]++]=m;
                         if(counts[e.type]==InstanceLimit){DrawNear(e.type);counts[e.type]=0;}
@@ -343,7 +360,7 @@ namespace CatPanda
                     foreach(int id in cell.meshOnlyIds)
                     {
                         ref var e=ref entries[id];if(e.hidden)continue;
-                        var m=e.meshMatrix;ApplyWave(ref m,e.waveCenter);
+                        var m=ToyPose(id);ApplyWave(ref m,e.waveCenter);
                         if(instanced)
                         {
                             near[e.type][counts[e.type]++]=m;
@@ -371,13 +388,14 @@ namespace CatPanda
             }
             for(int i=0;i<counts.Length;i++) if(counts[i]>0)DrawNear(i);
             if(searchedCount>0)DrawSearch(searchedCount);
+            DrawRackWaves();
             float blend=FocusBlend;
             DrawFocus(fadingFocus,fadingStart*(1f-blend));
             DrawFocus(focus,Mathf.Lerp(focusStart,1f,blend));
             if(ghostToy>=0)
             {
-                float t=Mathf.Clamp01((Time.unscaledTime-ghostSince)/.20f);
-                ghostProps.SetFloat(Shine,ghostShine?Mathf.Sin(t*Mathf.PI):0f);
+                float t=Mathf.Repeat(Time.unscaledTime-ghostSince,2.2f)/.50f;
+                ghostProps.SetFloat(Shine,motionEnabled?t:3f);
                 DrawCue(floor.ToyType(ghostToy),ghostMatrix,ghostMaterial,ghostProps);
             }
         }
@@ -385,8 +403,8 @@ namespace CatPanda
         {
             if(id<0||opacity<=.001f)return;
             ref var e=ref entries[id];
-            if(e.state!=PandaDisplayState.Loose||e.hidden)return;
-            var matrix=e.meshMatrix;ApplyWave(ref matrix,e.waveCenter);
+            if(e.state==PandaDisplayState.Carried||e.hidden)return;
+            var matrix=ToyPose(id);if(e.state==PandaDisplayState.Loose)ApplyWave(ref matrix,e.waveCenter);
             focusProps.SetFloat(Opacity,opacity);
             focusProps.SetVector(CenterWS,matrix.MultiplyPoint3x4(art.toys[e.type].mesh.bounds.center));
             DrawCue(e.type,matrix,hoverMaterial,focusProps);
@@ -412,8 +430,9 @@ namespace CatPanda
         public float WalkThrough(Vector3 from,Vector3 to,float dt)
         {
             var travel=to-from;travel.y=0;float distance=travel.magnitude;
-            if(!FirstViewReady || distance<.0005f || dt<=0f || distance>1.2f)return 0;
-            stride+=distance;soundDistance+=distance;
+            if(distance>1.2f){touchingLooseToys=false;return 0;}
+            if(!FirstViewReady || distance<.0005f || dt<=0f)return 0;
+            stride+=distance;
             if(stride<.45f || Time.time-step.w<.15f)return 0;
             stride=0;
             var low=Key(to-Vector3.one*.85f);var high=Key(to+Vector3.one*.85f);
@@ -431,14 +450,13 @@ namespace CatPanda
                     if(dx*dx+dz*dz<=radius*radius){contact=true;break;}
                 }
             }
+            bool entered=contact&&!touchingLooseToys;
+            touchingLooseToys=contact;
             if(!contact)return 0;
             previousStep=step;
             float strength=Mathf.InverseLerp(.08f,3f,distance/dt);
-            step=new Vector4(to.x,to.z,Mathf.Lerp(.30f,1f,strength),Time.time);contactCount++;
-            if(Time.time<nextContactSound||soundDistance<1.25f)return 0;
-            soundDistance=0;
-            nextContactSound=Time.time+.82f+.43f*Mathf.Repeat(contactCount*.618034f,1f);
-            return Mathf.Lerp(.13f,.25f,strength);
+            step=new Vector4(to.x,to.z,Mathf.Lerp(.30f,1f,strength),Time.time);
+            return entered?Mathf.Lerp(.13f,.25f,strength):0;
         }
         static Vector4 PulseAt(Vector3 pos,Vector4 impulse,float now)
         {
@@ -485,7 +503,7 @@ namespace CatPanda
                     vertices.Add(e.center);upAxes.Add(e.tipped?e.rotation*Vector3.up:Vector3.zero);
                     uvs.Add(new Vector2((j&1)==0?x0:x1,(j&2)==0?y0:y1));
                     corners.Add(new Vector2((j&1)==0?-half:half,(j&2)==0?-half:half));
-                    types.Add(new Vector2(e.state==PandaDisplayState.Loose?e.type:-2,0));
+                      types.Add(new Vector2(e.state==PandaDisplayState.Loose?e.type:-2,id));
                 }
                 triangles.Add(start);triangles.Add(start+2);triangles.Add(start+1);triangles.Add(start+1);triangles.Add(start+2);triangles.Add(start+3);
             }
@@ -515,6 +533,24 @@ namespace CatPanda
             }
             return best;
         }
+        internal bool IsRackBody(int rack,Transform hit)=>rack>=0 && fixtures[rack].body && hit.IsChildOf(fixtures[rack].body.transform);
+        internal int AimStock(Ray ray,float reach,int rack)
+        {
+            if(!FirstViewReady || rack<0 || fixtures[rack].placed==null)return -1;
+            var front=floor.RackRotation(rack)*Vector3.forward;
+            if(Vector3.Dot(ray.origin-floor.RackBase(rack),front)<=0)return -1;
+            int best=-1;
+            foreach(int id in fixtures[rack].placed)
+            {
+                ref var e=ref entries[id];
+                if(e.hidden)continue;
+                var inv=Quaternion.Inverse(e.rotation);
+                var local=new Ray(inv*(ray.origin-e.center),inv*ray.direction);
+                if(new Bounds(Vector3.zero,e.size).IntersectRay(local,out var d) && d<reach)
+                {reach=d;best=id;}
+            }
+            return best;
+        }
         public int AimRack(Ray ray,float reach)=>AimRack(ray,reach,out _);
         public int AimRack(Ray ray,float reach,out float closest)
         {
@@ -534,12 +570,9 @@ namespace CatPanda
         public bool TryDropPoint(Vector3 proposedXZ,Vector3 size,Quaternion rotation,out Vector3 centre)
         {
             centre=default;if(!FirstViewReady)return false;
+            centre=new Vector3(proposedXZ.x,size.y*.5f,proposedXZ.z);
             Vector3 extent=RotatedBounds(Vector3.zero,rotation,size).extents;
-            float rx=extent.x+.055f,rz=extent.z+.055f;
-            float x=proposedXZ.x,z=proposedXZ.z;
-            if(x-rx < -25.9f||x+rx>13.6f||z-rz<1.0f||z+rz>37.2f||(x-rx< -13.9f&&z-rz<19.5f))return false;
-            var floorBox=new Bounds(new Vector3(x,1,z),new Vector3(rx*2,2,rz*2));
-            foreach(var f in fixtures)if(f.bounds.Intersects(floorBox))return false;
+            var floorBox=new Bounds(centre,new Vector3(extent.x*2+.11f,2f,extent.z*2+.11f));
             foreach(var c in orderedCells)
             {
                 if(!c.bounds.Intersects(floorBox))continue;
@@ -556,7 +589,41 @@ namespace CatPanda
                     }
                 }
             }
-            centre=new Vector3(x,size.y*.5f,z);
+            return DropRoomClear(centre,size,rotation);
+        }
+        internal void NearbyPileSupports(Vector3 feet,Vector3 forward,float overlapRadius,List<int> result,List<int> nearby)
+        {
+            result.Clear();nearby.Clear();
+            var wanted=feet+forward*.95f;
+            float width=2f*(1.60f+overlapRadius);
+            var area=new Bounds(feet+Vector3.up*.6f,new Vector3(width,3f,width));
+            foreach(var cell in orderedCells)
+            {
+                if(!cell.bounds.Intersects(area))continue;
+                foreach(int id in cell.ids)
+                {
+                    ref var e=ref entries[id];
+                    if(e.state!=PandaDisplayState.Loose)continue;
+                    nearby.Add(id);
+                    if(e.hidden)continue;
+                    var delta=e.center-feet;delta.y=0;
+                    if(Vector3.Dot(delta,forward)>.32f && delta.sqrMagnitude<=1.60f*1.60f)result.Add(id);
+                }
+            }
+            result.Sort((a,b)=>HorizontalDistance(entries[a].center,wanted).CompareTo(HorizontalDistance(entries[b].center,wanted)));
+        }
+        static float HorizontalDistance(Vector3 a,Vector3 b)
+        {
+            float x=a.x-b.x,z=a.z-b.z;return x*x+z*z;
+        }
+        internal bool DropRoomClear(Vector3 centre,Vector3 size,Quaternion rotation)
+        {
+            Vector3 extent=RotatedBounds(Vector3.zero,rotation,size).extents;
+            float rx=extent.x+.055f,rz=extent.z+.055f;
+            float x=centre.x,z=centre.z;
+            if(x-rx < -25.9f||x+rx>13.6f||z-rz<1.0f||z+rz>37.2f||(x-rx< -13.9f&&z-rz<19.5f))return false;
+            var floorBox=new Bounds(new Vector3(x,1,z),new Vector3(rx*2,2,rz*2));
+            foreach(var f in fixtures)if(f.bounds.Intersects(floorBox))return false;
             var half=Vector3.Max(size*.5f-Vector3.up*.008f,Vector3.one*.01f);
             return !Physics.CheckBox(centre,half,rotation,~0,QueryTriggerInteraction.Ignore);
         }
@@ -586,6 +653,7 @@ namespace CatPanda
         }
         void OnDestroy()
         {
+            ReleaseToyEffects();
             if(hoverMaterial)Destroy(hoverMaterial);
             if(ghostMaterial)Destroy(ghostMaterial);
             if(floor!=null){floor.ToyChanged-=Refresh;floor.RackChanged-=UpdateSign;}

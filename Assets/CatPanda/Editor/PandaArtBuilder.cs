@@ -164,7 +164,8 @@ namespace CatPanda.Editor
                 AssetDatabase.CreateAsset(mat,path);
             }
             mat.shader = shader;
-            mat.enableInstancing = true;
+            // Distant toys are already combined into a single mesh per visible cell.
+            mat.enableInstancing = shaderName != "CatPanda/FarToys";
             EditorUtility.SetDirty(mat);
             return mat;
         }

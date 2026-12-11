@@ -21,7 +21,15 @@ namespace CatPanda
         public static Font CurrentFont { get; private set; }
         public static event Action LanguageChanged;
         static string DeviceCode(SystemLanguage lang){int i=Array.IndexOf(Systems,lang);return i<0?"en":Codes[i];}
-        static string FontName(string code)=>code=="ar"?"Arabic":code=="ja"?"Japanese":code=="ko"?"Korean":"Latin";
+        static string FontName(string code) => code switch
+        {
+            "ar" => "Arabic",
+            "ja" => "Japanese",
+            "ko" => "Korean",
+            // This Lilita One file lacks Cyrillic and some Polish and Turkish letters.
+            "ru" or "uk" or "pl" or "tr" => "Latin",
+            _ => "LilitaOne/LilitaOne-Regular"
+        };
         static void LoadLanguage(string code)
         {
             Language=Array.IndexOf(Codes,code)<0?"en":code;

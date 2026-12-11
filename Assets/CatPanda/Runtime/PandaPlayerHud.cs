@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,9 +12,10 @@ namespace CatPanda
         internal readonly GameObject Root;
         internal readonly RectTransform Safe;
         internal readonly Text Target, Toast, Inventory, Progress, Direction, Hint;
-        internal readonly Image Portrait, PlaceFill;
-        internal readonly Text Primary, Search, Drop, Magnet, Guide, Settings, Empty;
-        internal readonly RectTransform Stick, Thumb;
+        internal readonly Image Portrait, PlaceFill, PrimaryIcon;
+        internal readonly Text Primary, Search, Drop, Magnet, Ride, Settings, Empty;
+        internal readonly RectTransform Stick, Thumb, TutorialSwipeArea;
+        internal readonly PandaTouchSurface WalkPad,LookPad;
         internal readonly GameObject SettingsPanel;
         internal readonly Text SettingsHeading, SoundSetting, HapticSetting, CloseSetting;
         internal Action OpenCatalogue, OpenStore;
@@ -21,14 +23,16 @@ namespace CatPanda
         internal readonly Text Store, Goal, SearchBalance, MagnetBalance;
         internal readonly Image GoalFill;
         internal readonly Text Wallet, Collected, Items, Capacity;
-        internal readonly RectTransform GoalCard, DropControl, GuideControl, SelectedCard;
+        internal readonly RectTransform GoalCard, DropControl, RideControl, SelectedCard;
+        readonly RectTransform[] sizedActions;
         internal Action OpenCapacity, ToggleInventory;
         RectTransform inventoryRows;
         int inventoryPage;
         RectTransform routeMarker;
         Image routeArrow,arrivalFace,arrivalToy;
         CanvasGroup pinGroup;
-        readonly Font font;
+        readonly Font fallbackFont;
+        readonly Action playButton;
         Rect screenSafe;
         int pixelW, pixelH;
         readonly Color navy = new Color32(26,49,52,236);
@@ -36,8 +40,9 @@ namespace CatPanda
         readonly Color cream = new Color32(250,247,235,255);
 
         internal PandaPlayerHud(Transform parent, Action interact, Action cycle, Action drop,
-            Action search, Action magnet, Action guide, Action settings, Action sound, Action haptics, Action close)
+            Action search, Action magnet, Action ride, Action settings, Action sound, Action haptics, Action close,Action<Vector2> tap,Action playButton)
         {
+            this.playButton=playButton;
             Root = new GameObject("Sorting HUD",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
             Root.transform.SetParent(parent,false);
             var canvas = Root.GetComponent<Canvas>();
@@ -49,11 +54,19 @@ namespace CatPanda
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             if (!EventSystem.current && !UnityEngine.Object.FindFirstObjectByType<EventSystem>())
                 new GameObject("Sorting UI Input",typeof(EventSystem),typeof(StandaloneInputModule)).transform.SetParent(parent,false);
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            fallbackFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Safe = RectNode("Safe area",Root.transform);
             FitSafe();
+            // The floor receives gestures underneath buttons and modal canvases.
+            LookPad=TouchZone("Look touchpad",1,1);
+            WalkPad=TouchZone("Movement zone",.36f,.78f);
+            LookPad.Tap=tap;
+            // The tutorial opens this part of the free-look surface between the HUD buttons.
+            TutorialSwipeArea=Area("Tutorial swipe area",LookPad.transform,.45f,.20f,.75f,.64f);
             Settings=Tool("Pause","Pause",0,1,45,-51,58,settings);
             Items=Tool("Floor progress • All items","Pile",0,1,126,-51,58,()=>OpenCatalogue?.Invoke());
+            Items.rectTransform.offsetMin=new Vector2(-22,-9);
+            Items.alignment=TextAnchor.UpperCenter;
             var inventory=Dock(Panel("Satchel",Safe,0,0,0,0,navy),0,1,146,-129,259,54);
             var satchel=ButtonArt(inventory,"Dark",()=>ToggleInventory?.Invoke());
             Collected=Label("Collected count",satchel,.09f,.13f,.91f,.87f,19,cream);
@@ -88,21 +101,38 @@ namespace CatPanda
             PandaSkin.Outline(Toast,true);
             Direction=Label("Destination",Safe,.30f,.63f,.70f,.69f,19,mint);
             PandaSkin.Outline(Direction,true);
-            Primary=Tool("Interact","Hand",1,0,-91,94,108,interact);
-            Drop=Tool("Drop","Drop",1,0,-207,196,77,drop);
+            Primary=Tool("Interact","Pinch",1,0,-92,83,110,interact,actionHasSound:true);
+            PrimaryIcon=ControlRoot(Primary).Find("Face/Icon").GetComponent<Image>();
+            Drop=Tool("Drop","Throw",1,0,-172,213,90,drop,actionHasSound:true);
             DropControl=ControlRoot(Drop);
-            Guide=Tool("Rack guide","Guide",1,0,-224,84,81,guide);GuideControl=ControlRoot(Guide);
-            Search=Tool("Search","Search",1,.5f,-72,54,72,search);
-            Magnet=Tool("Magnet","Magnet",1,.5f,-72,-58,72,magnet);
-            SearchBalance=Badge("Refill Search",-144,64,()=>OpenRefill?.Invoke("Search"));
-            MagnetBalance=Badge("Refill Magnet",-144,-48,()=>OpenRefill?.Invoke("Magnet"));
+            RideControl=Dock(Panel("Rack ride",Safe,0,0,0,0,Color.clear),1,.5f,-216,-26,144,84);
+            var rideFace=ButtonArt(RideControl,"Gold",ride);
+            PandaSkin.Decorate(Graphic("Panda runner",rideFace,.15f,.39f,.44f,.92f),"Mascot");
+            var timber=new Color32(126,65,36,255);
+            Panel("Shelf left",rideFace,.51f,.46f,.53f,.83f,timber);
+            Panel("Shelf right",rideFace,.65f,.46f,.67f,.83f,timber);
+            Panel("Top shelf",rideFace,.49f,.78f,.69f,.82f,timber);
+            Panel("Middle shelf",rideFace,.49f,.63f,.69f,.67f,timber);
+            Panel("Bottom shelf",rideFace,.49f,.49f,.69f,.53f,timber);
+            Panel("Mint parcel",rideFace,.54f,.67f,.60f,.75f,new Color32(52,179,162,255));
+            Panel("Berry parcel",rideFace,.585f,.53f,.645f,.60f,new Color32(199,73,102,255));
+            Ride=Label("Caption",rideFace,.065f,.08f,.935f,.41f,19,PandaSkin.Ink);
+            var fare=Dock(Panel("Ride fare",rideFace,0,0,0,0,navy),1,1,-18,-9,56,27);
+            PandaSkin.Decorate(fare.GetComponent<Image>(),"Dark");
+            PandaSkin.Decorate(Graphic("Cash",fare,.07f,.12f,.45f,.88f),"Cash");
+            Label("Fare",fare,.42f,.03f,.93f,.97f,17,cream).text=PandaFloor.RackRidePrice.ToString();
+            Search=Tool("Search","Search",1,.5f,-72,0,66,search,actionHasSound:true);
+            Magnet=Tool("Magnet","Magnet",1,.5f,-72,-105,66,magnet,actionHasSound:true);
+            SearchBalance=BoosterBadge(Search,"Search");
+            MagnetBalance=BoosterBadge(Magnet,"Magnet");
             Hint=Label("Desktop controls",Safe,.015f,.017f,.22f,.085f,14,cream,TextAnchor.LowerLeft);
             Hint.gameObject.SetActive(false);
-            Stick=Dock(Panel("Move pad",Safe,0,0,0,0,navy),0,0,103,103,145,145);
+            Stick=Dock(Panel("Move pad",WalkPad.transform,0,0,0,0,navy),0,0,100,100,145,145);
             PandaSkin.Decorate(Stick.GetComponent<Image>(),"Stick");
-            Thumb=Dock(Panel("Move thumb",Stick,0,0,0,0,cream),.5f,.5f,0,0,49,49);
+            Thumb=Dock(Panel("Move thumb",Stick,0,0,0,0,cream),.5f,.5f,0,0,56,56);
             PandaSkin.Decorate(Thumb.GetComponent<Image>(),"Thumb");
-            Stick.gameObject.SetActive(Input.touchSupported);
+            WalkPad.Stick=Stick;WalkPad.Thumb=Thumb;WalkPad.StickGroup=Stick.gameObject.AddComponent<CanvasGroup>();WalkPad.Rest();
+            sizedActions=new[]{ControlRoot(Primary),DropControl,RideControl,ControlRoot(Search),ControlRoot(Magnet)};
             SettingsPanel=Panel("Settings backdrop",Safe,0,0,1,1,new Color32(13,29,32,180)).gameObject;
             SettingsPanel.GetComponent<Image>().raycastTarget=true;
             var dialog=Panel("Settings card",SettingsPanel.transform,.24f,.22f,.76f,.80f,navy);
@@ -115,29 +145,60 @@ namespace CatPanda
             Empty=Label("Finish",Safe,.19f,.67f,.81f,.76f,26,cream);
             PandaSkin.Outline(Empty,true);
         }
+        PandaTouchSurface TouchZone(string name,float right,float top)
+        {
+            var image=Graphic(name,Safe,0,0,right,top);image.color=Color.clear;image.raycastTarget=true;
+            return image.gameObject.AddComponent<PandaTouchSurface>();
+        }
+        internal void BlockPads(bool block)
+        {
+            WalkPad.Blocked=LookPad.Blocked=block;WalkPad.ResetGesture();LookPad.ResetGesture();
+        }
+        internal void ApplySizes(float joystick,float action)
+        {
+            joystick=Mathf.Clamp(joystick,.85f,1.15f);action=Mathf.Clamp(action,.85f,1.15f);
+            Stick.sizeDelta=Vector2.one*145f*joystick;
+            Thumb.sizeDelta=Vector2.one*56f*joystick;
+            Stick.anchoredPosition=Vector2.one*(100f+(Stick.sizeDelta.x-145f)*.5f);
+            WalkPad.Rest();
+            foreach(var control in sizedActions)control.localScale=Vector3.one*action;
+        }
 
         internal static RectTransform Dock(RectTransform r,float ax,float ay,float x,float y,float width,float height)
         {
             r.anchorMin=r.anchorMax=new Vector2(ax,ay);r.anchoredPosition=new Vector2(x,y);r.sizeDelta=new Vector2(width,height);return r;
         }
-        static RectTransform ControlRoot(Text label)=>label.GetComponentInParent<Button>().GetComponent<RectTransform>();
-        Text Tool(string name,string icon,float ax,float ay,float x,float y,float size,Action action,bool caption=true)
+        internal static RectTransform ControlRoot(Text label)=>label.GetComponentInParent<Button>(true).GetComponent<RectTransform>();
+        Text Tool(string name,string icon,float ax,float ay,float x,float y,float size,Action action,bool caption=true,bool actionHasSound=false)
         {
             var hit=Dock(Panel(name,Safe,0,0,0,0,Color.clear),ax,ay,x,y,size,caption?size+24:size);
-            var face=ButtonArt(hit,icon=="Hand"||icon=="Pause"?icon:"Round",action);
+            var face=ButtonArt(hit,icon=="Hand"||icon=="Pause"?icon:"Round",action,actionHasSound);
             if(caption)face.offsetMin=new Vector2(0,24);
             if(icon!="Hand"&&icon!="Pause")PandaSkin.Decorate(Graphic("Icon",face,.19f,.19f,.81f,.81f),icon);
+            if(actionHasSound)
+            {
+                var plate=Dock(Panel("Caption plate",hit,0,0,0,0,navy),.5f,0,0,11,size+12,21);
+                PandaSkin.Decorate(plate.GetComponent<Image>(),"Dark");
+            }
             var label=Label("Caption",hit,0,0,1,0,16,cream);
-            label.rectTransform.offsetMin=new Vector2(-22,0);label.rectTransform.offsetMax=new Vector2(22,23);
+            float captionMargin=actionHasSound?3:22;
+            label.rectTransform.offsetMin=new Vector2(-captionMargin,0);label.rectTransform.offsetMax=new Vector2(captionMargin,23);
             PandaSkin.Outline(label,true);label.enabled=caption;
             return label;
         }
-        Text Badge(string name,float x,float y,Action action)
+        Text BoosterBadge(Text label,string kind)
         {
-            var hit=Dock(Panel(name,Safe,0,0,0,0,Color.clear),1,.5f,x,y,60,46);
-            var face=ButtonArt(hit,"Ivory",action);
-            face.offsetMin=new Vector2(0,6);face.offsetMax=new Vector2(0,-6);
-            return Label("Quantity",face,.14f,.15f,.86f,.85f,16,PandaSkin.Ink);
+            var root=ControlRoot(label);
+            var count=Dock(Panel(kind+" stock",root,0,0,0,0,navy),0,1,8,-8,30,30);
+            var hit=Dock(Panel("Refill "+kind,root,0,0,0,0,Color.clear),1,1,-1,-6,40,40);
+            var face=ButtonArt(hit,"Round",()=>OpenRefill?.Invoke(kind));
+            Label("Refill",face,0,0,1,1,25,PandaSkin.Ink).text="+";
+            return Label("Quantity",count,.08f,.1f,.92f,.90f,16,PandaSkin.Ink);
+        }
+        internal void SetBoosterCount(Text count,int uses)
+        {
+            count.text=uses.ToString();
+            PandaSkin.Decorate(count.transform.parent.GetComponent<Image>(),uses>0?"Round":"Thumb");
         }
         internal void HideInventory()
         {
@@ -173,7 +234,7 @@ namespace CatPanda
                 var face=ButtonArt(row,id==stock.SelectedId?"Gold":"Ivory",()=>{HideInventory();select(id);});
                 var toy=Graphic("Toy",face,.08f,.12f,.24f,.88f);toy.sprite=portrait(type);toy.preserveAspect=true;
                 var label=Label("Toy name",face,.25f,.10f,.91f,.90f,16,PandaSkin.Ink);
-                label.text=translate(stock.DisplayName(type))+" ×"+counts[type];if(PandaServices.CurrentFont)label.font=PandaServices.CurrentFont;
+                label.text=translate(stock.DisplayName(type))+" ×"+counts[type];
             }
             if(pages>1)
             {
@@ -193,6 +254,71 @@ namespace CatPanda
             Safe.offsetMin=Safe.offsetMax=Vector2.zero;
         }
 
+        int earned,spent;
+        RectTransform cashLayer;
+        Text credit,debit;
+        Tween creditFade,debitFade;
+
+        internal void CashChanged(int delta)
+        {
+            if(delta>0)earned+=delta;
+            else spent-=delta;
+        }
+        internal void ShowCashChanges(int balance)
+        {
+            if(earned==0 && spent==0)return;
+            Wallet.text=balance.ToString("N0");
+            if(!cashLayer)
+            {
+                cashLayer=Area("Cash feedback",Safe,0,0,1,1);
+                var overlay=cashLayer.gameObject.AddComponent<Canvas>();
+                overlay.overrideSorting=true;overlay.sortingOrder=525;
+                credit=CashLabel("Cash earned",-177, new Color32(150,255,168,255));
+                debit=CashLabel("Cash spent",-76, new Color32(255,159,150,255));
+            }
+            if(earned>0)
+            {
+                ShowDelta(credit,"+"+earned.ToString("N0"),ref creditFade);
+                if(!PandaSkin.ReducedMotion)FlyCash();
+            }
+            if(spent>0)ShowDelta(debit,"−"+spent.ToString("N0"),ref debitFade);
+            PandaSkin.Pulse(Wallet.rectTransform);
+            earned=spent=0;
+        }
+        Text CashLabel(string name,float x,Color tint)
+        {
+            var label=Label(name,cashLayer,0,0,0,0,29,tint);
+            Dock(label.rectTransform,1,1,x,-81,100,33);
+            PandaSkin.Outline(label,true);
+            label.gameObject.SetActive(false);
+            return label;
+        }
+        static void ShowDelta(Text label,string amount,ref Tween fade)
+        {
+            fade?.Kill();
+            label.gameObject.SetActive(true);label.text=amount;
+            var c=label.color;c.a=1;label.color=c;
+            fade=label.DOFade(0,.24f).SetDelay(1.1f).SetUpdate(true).SetLink(label.gameObject)
+                .OnComplete(()=>label.gameObject.SetActive(false));
+        }
+        void FlyCash()
+        {
+            var end=(Vector2)cashLayer.InverseTransformPoint(Wallet.rectTransform.position);
+            for(int i=0;i<3;i++)
+            {
+                var note=Graphic("Earned cash",cashLayer,.5f,.5f,.5f,.5f);
+                PandaSkin.Decorate(note,"Cash");
+                var rect=note.rectTransform;rect.sizeDelta=new Vector2(41,33);
+                var start=new Vector2(i*22-22,-38+12*(i%2));
+                rect.anchoredPosition=start;rect.localRotation=Quaternion.Euler(0,0,12*(i-1));
+                DOTween.Sequence().SetUpdate(true).SetLink(note.gameObject)
+                    .AppendInterval(i*.085f)
+                    .Append(rect.DOAnchorPos(start+new Vector2(-10,32),.14f).SetEase(Ease.OutQuad))
+                    .Append(rect.DOAnchorPos(end,.48f).SetEase(Ease.InQuad))
+                    .Join(rect.DOScale(.52f,.48f))
+                    .OnComplete(()=>UnityEngine.Object.Destroy(note.gameObject));
+            }
+        }
         internal void Dispose()
         {
             OpenCatalogue=OpenStore=OpenCapacity=ToggleInventory=null;OpenRefill=null;
@@ -248,28 +374,34 @@ namespace CatPanda
         Text Label(string name,Transform parent,float x0,float y0,float x1,float y1,int size,Color color,TextAnchor align=TextAnchor.MiddleCenter)
         {
             var r=Area(name,parent,x0,y0,x1,y1);var txt=r.gameObject.AddComponent<Text>();
-            txt.font=font;txt.color=color;txt.fontSize=size;txt.alignment=align;txt.raycastTarget=false;
+            txt.font=PandaServices.CurrentFont ? PandaServices.CurrentFont : fallbackFont;
+            txt.color=color;txt.fontSize=size;txt.alignment=align;txt.raycastTarget=false;
             txt.resizeTextForBestFit=true;txt.resizeTextMinSize=10;txt.resizeTextMaxSize=size;
             return txt;
         }
-        RectTransform ButtonArt(RectTransform root,string skin,Action callback)
+        RectTransform ButtonArt(RectTransform root,string skin,Action callback,bool actionHasSound=false)
         {
             var hit=root.GetComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;
             var art=Graphic("Face",root,0,0,1,1);
             PandaSkin.Decorate(art,skin);
             var button=root.gameObject.AddComponent<Button>();button.targetGraphic=art;
             PandaSkin.PressFeedback(button,art.rectTransform);
-            button.onClick.AddListener(()=>callback?.Invoke());
+            button.onClick.AddListener(()=>
+            {
+                if(!button.IsInteractable())return;
+                if(!actionHasSound)playButton();
+                callback?.Invoke();
+            });
             return art.rectTransform;
         }
         Text Button(string name,Transform parent,float x0,float y0,float x1,float y1,Color bg,Color ink,Action callback)
         {
             string skin=name=="Interact"?"Gold":name=="Close"?"Green":name=="Drop"?"Red":"Blue";
-            string icon=name=="Interact"?"Hand":name=="Rack guide"?"Guide":name=="Store"?"Shop":
+            string icon=name=="Interact"?"Hand":name=="Store"?"Shop":
                 name.StartsWith("Refill ")?name.Substring(7):name;
             var r=Panel(name,parent,x0,y0,x1,y1,bg);
             var art=ButtonArt(r,skin,callback);
-            if(name=="Search" || name=="Magnet" || name=="Rack guide" || name=="Store" || name.StartsWith("Refill "))
+            if(name=="Search" || name=="Magnet" || name=="Store" || name.StartsWith("Refill "))
                 PandaSkin.ExtendHitHeight(r,art,.14f);
             bool hasIcon=name!="Close" && PandaSkin.Get(icon);
             if(hasIcon)PandaSkin.Decorate(Graphic("Icon",art,.07f,.19f,.32f,.81f),icon);

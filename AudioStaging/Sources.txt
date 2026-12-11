@@ -1,0 +1,110 @@
+Cat Panda Sort - shop sound effects
+
+All source recordings are released under Creative Commons CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Player's choices used in gameplay
+
+Pick                 MoreShopSFX/PickBubblePop.wav
+Place, single toy    ShopSFX/ShelfPlace.wav
+Place, next toy      MoreShopSFX/ShelfPlaceFollowup.wav (the softer contact in ShelfPlaceThreeDemo.wav)
+Drop                 MoreShopSFX/DropSoftBounce.wav
+Button               MoreShopSFX/ButtonRoundPop.wav
+Wrong rack           MoreShopSFX/WrongRackWah.wav
+Rack complete        MoreShopSFX/RackComplete.wav
+Game complete        MoreShopSFX/GameComplete.wav
+Inventory full       MoreShopSFX/ActionUnavailable.wav
+Search               MoreShopSFX/SearchPing.wav
+Magnet               MoreShopSFX/MagnetFlyInPops.wav
+Toy press            ShopSFX/ToyPress.wav (quiet and occasional)
+
+Magnet recordings and placement preview
+
+MagnetGlideCatch.wav combines swish-9.wav from artisticdude's Swishes Sound Pack,
+cloth.wav from artisticdude's RPG Sound Pack, footstep_carpet_002.ogg from Kenney's
+Impact Sounds and a synthesized air swell. The first hand contact is at 0.70 s.
+MagnetFlyInPops.wav uses those sources plus swish-4.wav, swish-10.wav and swish-11.wav
+from the same swishes pack and the PickBubblePop layers credited below. Its staggered
+swishes and soft pops suggest several toys arriving in one magnet activation.
+https://opengameart.org/content/swishes-sound-pack
+https://opengameart.org/content/rpg-sound-pack
+https://kenney.nl/assets/impact-sounds
+
+ShelfPlaceFollowup.wav is one softer contact made from impactWood_light_003.ogg
+(Kenney, Impact Sounds) and cloth2.ogg (Kenney, RPG Audio). The first landing uses
+ShelfPlace. Each subsequent landing on the same rack within 1.25 seconds of the previous
+one uses the softer contact from the approved preview.
+ShelfPlaceThreeDemo.wav previews one ShelfPlace followed by two softer contacts.
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+
+PlushPick.wav
+A short fabric grab from cloth2.ogg in Kenney's RPG Audio.
+https://kenney.nl/assets/rpg-audio
+
+ShelfPlace.wav
+A light shelf tap from impactWood_light_000.ogg with a short settling rustle from cloth3.ogg.
+Both recordings are by Kenney.
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+
+PlushDrop.wav
+A cushioned landing from dropLeather.ogg with a soft impact from impactSoft_medium_000.ogg.
+Both recordings are by Kenney.
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/impact-sounds
+
+ButtonTap.wav
+A short, softened click from click_001.ogg in Kenney's Interface Sounds.
+https://kenney.nl/assets/interface-sounds
+
+ToyPress.wav
+One squeeze from "squeak toy - squeak2.wav" in Squeak toy sounds by bart.
+The pitch, upper frequencies and level were lowered. The release squeak was trimmed off.
+https://opengameart.org/content/squeak-toy-sounds
+
+ToyPress has a 5% chance when a walking player enters a group of loose toys.
+After playback there is a 12-second cooldown. Leaving the group re-arms the entry check.
+
+MoreShopSFX
+
+The eight action alternatives use separate recordings and mixes. ActionComparison.wav
+plays the pairs in the order listed below, with a longer pause between actions.
+The audition uses the same levels as the individual clips.
+
+Clip                 Original recordings
+PickFabricLift       cloth.wav (artisticdude, RPG Sound Pack)
+PickBubblePop        bubble.wav (artisticdude, RPG Sound Pack) and drop_002.ogg (Kenney, Interface Sounds)
+PlaceShelfSlide      card-slide-1.ogg (Kenney, Casino Audio) and bookPlace3.ogg (Kenney, RPG Audio)
+PlaceWoodNote        wood-small.wav (artisticdude, RPG Sound Pack) and jingles_PIZZI08.ogg (Kenney, Music Jingles)
+DropBeanbag          cloth-heavy.wav (artisticdude, RPG Sound Pack) and footstep_carpet_002.ogg (Kenney, Impact Sounds)
+DropSoftBounce       impactPunch_medium_002.ogg (Kenney, Impact Sounds) and drop_003.ogg (Kenney, Interface Sounds)
+ButtonSoftSwitch     switch10.ogg (Kenney, UI Audio)
+ButtonRoundPop       select_002.ogg and drop_001.ogg (Kenney, Interface Sounds)
+RackComplete         jingles_PIZZI08.ogg (Kenney, Music Jingles)
+GameComplete         jingles_PIZZI10.ogg and jingles_STEEL10.ogg (Kenney, Music Jingles)
+ActionUnavailable    tone1.ogg (Kenney, Digital Audio)
+WrongRackWah         jingles_SAX05.ogg (Kenney, Music Jingles)
+SearchPing           glass_001.ogg (Kenney, Interface Sounds)
+MagnetPull           phaserUp4.ogg (Kenney, Digital Audio), card-slide-1.ogg (Kenney, Casino Audio) and bubble.wav (artisticdude, RPG Sound Pack)
+
+The recordings were trimmed, filtered and levelled. Several cues combine or repitch
+short excerpts. GameComplete adds a closing chord made from the steel-pan recording.
+
+Sources for the additional clips (CC0)
+https://opengameart.org/content/rpg-sound-pack
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/casino-audio
+https://kenney.nl/assets/music-jingles
+https://kenney.nl/assets/ui-audio
+https://kenney.nl/assets/digital-audio
+
+RackComplete plays on the landing that fills an ordinary rack. GameComplete takes
+priority for the landing that finishes the floor.
+WrongRackWah is a two-note saxophone cue with a falling pitch bend on the second note.
+It plays when the player attempts to place a toy on the wrong rack.
+ActionUnavailable remains available for other rejections such as full inventory.
+SearchPing plays once per successful search. MagnetFlyInPops plays once per successful
+magnet activation, including when several toys fly together.

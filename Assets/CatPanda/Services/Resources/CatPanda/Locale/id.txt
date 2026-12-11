@@ -471,3 +471,7 @@ Rack limit reached	Batas rak tercapai
 Fill its rack first	Isi raknya dulu
 Use a matching rack	Pilih rak yang cocok
 Aim at a stocked rack	Bidik rak yang berisi mainan
+
+Move with the joystick.	Bergerak dengan joystick.
+Swipe right side to look.	Usap sisi kanan untuk melihat sekitar.
+Run to rack	Lari ke rak
