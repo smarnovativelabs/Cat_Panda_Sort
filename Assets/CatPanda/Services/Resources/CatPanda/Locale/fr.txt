@@ -477,3 +477,10 @@ Aim at a stocked rack	Vise un bac garni
 Move with the joystick.	Bouge avec le joystick.
 Swipe right side to look.	Glisse sur la droite pour regarder.
 Run to rack	Courir au rayon
+WELCOME	BIENVENUE
+Welcome to Cat Panda Sort!	Bienvenue dans Cat Panda Sort !
+Pick up the scattered toys and put matching toys together on each shelf.	Ramasse les jouets éparpillés et range les jouets identiques sur la même étagère.
+Tap anywhere to continue	Touche l’écran pour continuer
+Run to rack takes you to the right shelf. Pay {0} cash on arrival.	« Aller au rayon » te conduit à la bonne étagère. Tu paies {0} à l’arrivée.
+More cash needed	Montant manquant
+Loading	Chargement

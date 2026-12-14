@@ -7,17 +7,18 @@ namespace CatPanda
 {
     public sealed partial class PandaServices
     {
-        enum Page { Pause, Settings, Languages, Store, Privacy, Catalogue, Capacity, Help, Complete, Refill, PurchaseWait }
+        enum Page { Pause, Settings, Languages, Store, Privacy, Catalogue, Capacity, Help, Complete, Refill, PurchaseWait, Welcome, Shortfall }
 #if CATPANDA_LIVE_SERVICES
         bool dismissedPurchase;
         GameObject resumePurchase;
 #endif
-        string refillKind,storeReason;
+        string refillKind;
+        RectTransform adBanner;
         int pendingLanguage;
         static readonly Color Ink=PandaSkin.Ink, Cream=PandaSkin.White;
         Canvas overlay;
         RectTransform safe,card,shade;
-        Text status,countdown,networkStatus;
+        Text status,countdown;
         Page page;
         Rect previousSafe;
         string lastStatus="";
@@ -51,7 +52,7 @@ namespace CatPanda
             var image=Box("Face",hit.transform,0,0,1,1,Color.white);
 
             image.raycastTarget=false;
-            if(key=="Close"){image.rectTransform.anchorMin=new Vector2(.13f,.13f);image.rectTransform.anchorMax=new Vector2(.87f,.87f);}
+            if(key=="Close"){image.rectTransform.anchorMin=new Vector2(.06f,.06f);image.rectTransform.anchorMax=new Vector2(.94f,.94f);}
             string skin=key=="Close"?"Close":key=="Resume"||key=="Store"||key.StartsWith("Buy ")||key.StartsWith("Watch ")?"Green":
                 key=="Capacity"||key=="Cash pack"?"Gold":key=="Retry"?"Ivory":"Blue";
             if(face!=null)skin=face;
@@ -61,15 +62,16 @@ namespace CatPanda
             if(click!=null)button.onClick.AddListener(()=>{if(Player)Player.UiTap();click();});
             if(key=="Close")return image;
             string icon=key=="Settings"?"Settings":key=="Graphics"?"GraphicQuality":key=="Store"?"Shop":key=="Capacity"?"Carry":
-                key.StartsWith("Watch ")?"Video":key=="Cash pack"?"Cash":key=="Sound"||key=="Language"||
-                key=="Privacy"||key=="Retry"?key:null;
+                key=="Watch Cash"?"Video":key=="Language"||key=="Privacy"?key:null;
+            bool centered=key=="Store"||key=="Settings"||key=="Watch Cash";
             if(icon!=null)
             {
-                var badge=Box(icon,image.transform,.07f,.18f,.25f,.82f,Color.white);
-                PandaSkin.Decorate(badge,icon);badge.raycastTarget=false;
+                Icon(icon,icon,image.transform,.085f,.205f,centered?.215f:.235f,.795f);
             }
             bool light=skin=="Gold"||skin=="Ivory";
-            var label=Label("Label",image.transform,icon!=null?.26f:.09f,.13f,.90f,.87f,title,26,light?Ink:Cream,font);
+            float left=icon==null?.09f:centered?.225f:.245f;
+            var label=Label("Label",image.transform,left,.13f,centered?1-left:.91f,.87f,title,26,light?Ink:Cream,font);
+            label.alignByGeometry=true;
             if(!light)PandaSkin.Outline(label);
             return image;
         }
@@ -100,27 +102,59 @@ namespace CatPanda
             Vector2 size;
             switch(page)
             {
+                case Page.Shortfall:size=new Vector2(554,370);break;
+                case Page.Welcome:size=new Vector2(760,470);break;
                 case Page.Pause:size=new Vector2(462,458);break;
                 case Page.PurchaseWait:size=new Vector2(535,350);break;
-                case Page.Store:size=new Vector2(1090,570);break;
+                case Page.Store:size=new Vector2(1090,622);break;
                 case Page.Languages:size=new Vector2(980,520);break;
                 case Page.Refill:case Page.Capacity:size=new Vector2(660,438);break;
-                case Page.Catalogue:size=new Vector2(694,594);break;
-                case Page.Settings:size=new Vector2(870,568);break;
+                case Page.Catalogue:size=new Vector2(694,640);break;
+                case Page.Settings:size=new Vector2(870,506);break;
                 default:size=new Vector2(728,490);break;
             }
             var area=safe.rect.size;
-            float fit=area.x<21f||area.y<21f?1f:Mathf.Min(1f,(area.x-20f)/size.x,(area.y-20f)/size.y);
+            float requiredHeight=page==Page.Welcome?size.y*1.26f:size.y;
+            float fit=area.x<21f||area.y<21f?1f:Mathf.Min(1f,(area.x-20f)/size.x,(area.y-20f)/requiredHeight);
             card.anchorMin=card.anchorMax=new Vector2(.5f,.5f);card.sizeDelta=size*Mathf.Max(.1f,fit);
-            card.anchoredPosition=Vector2.zero;
+            card.anchoredPosition=page==Page.Welcome?Vector2.down*card.sizeDelta.y*.13f:Vector2.zero;
         }
-        void OnStatus(string message){storeReason=null;lastStatus=message;if(status)status.text=Translate(message);}
-        void UpdateConnectionLabel(ConnectivityStatus value)
+        void OnStatus(string message){lastStatus=message;if(status)status.text=Translate(message);}
+        void DrawWelcome()
         {
-            if(!networkStatus)return;
-            string key=value==ConnectivityStatus.Online?"Online":value==ConnectivityStatus.Offline?"Offline":
-                value==ConnectivityStatus.NetworkAvailable?"Local network":"Checking connection…";
-            networkStatus.text=Translate(key);
+            var art=PandaArt.Load();
+            if(art.welcomeLogo)
+            {
+                var logo=Rect("Cat Panda Sort",card,.34f,.913f,.66f,1.26f).gameObject.AddComponent<RawImage>();
+                logo.texture=art.welcomeLogo;logo.raycastTarget=false;
+            }
+            var banner=Icon("Welcome banner","Red",card,.215f,.79f,.785f,.98f);
+            var title=Label("Welcome",banner.transform,.1f,.12f,.9f,.88f,Translate("WELCOME"),44,Cream);
+            title.alignByGeometry=true;PandaSkin.Outline(title);
+            Label("Greeting",card,.08f,.659f,.92f,.795f,Translate("Welcome to Cat Panda Sort!"),38,Ink);
+            Label("Goal",card,.113f,.473f,.887f,.66f,Translate("Pick up the scattered toys and put matching toys together on each shelf."),29,Ink);
+            var box=Icon("Box","Carry",card,.117f,.23f,.283f,.465f);
+            var pile=Icon("Toy box","Pile",card,.717f,.23f,.883f,.465f);
+            PandaSkin.Pop(box.rectTransform,.08f);
+            PandaSkin.Pop(pile.rectTransform,.20f);
+            void Portrait(string name,int id,float x)
+            {
+                var toy=Box(name,card,x-.09f,.23f,x+.09f,.465f,Color.white);
+                toy.sprite=art.portraits[id];toy.preserveAspect=true;toy.raycastTarget=false;
+                PandaSkin.Pop(toy.rectTransform,x<.5f?.12f:.16f);
+            }
+            Portrait("Mochi Panda",7,.4f);
+            Portrait("Rosie Bunny",11,.60f);
+            for(int side=-1;side<=1;side+=2)
+            {
+                float x=.5f+side*.383f;
+                var paw=Box("Paw",card,x-.044f,.075f,x+.044f,.189f,new Color32(233,38,47,255));
+                paw.sprite=art.paw;paw.preserveAspect=true;paw.raycastTarget=false;
+                paw.rectTransform.localRotation=Quaternion.Euler(0,0,-16*side);
+            }
+            var proceed=ButtonAt("Continue welcome",.255f,.048f,.745f,.216f,Translate("CONTINUE"),ClosePanel,face:"Green");
+            var caption=proceed.GetComponentInChildren<Text>();
+            caption.resizeTextMaxSize=36;caption.fontSize=36;caption.alignByGeometry=true;
         }
         void OpenSettings(){menu=true;if(Player)Player.SetMenu(true);ShowPage(choosingLanguage?Page.Languages:Page.Pause);}
         void ShowPage(Page target)
@@ -128,40 +162,61 @@ namespace CatPanda
             bool animate=!card || page!=target;
             if(target==Page.Languages&&animate)pendingLanguage=Mathf.Max(0,Array.IndexOf(Codes,Language));
             if(page==Page.Store && storeScroll)storePosition=storeScroll.horizontalNormalizedPosition;
-            if(target==Page.Store && page!=target)storePosition=0;
+            if(target==Page.Store && page!=target && page!=Page.PurchaseWait)storePosition=0;
             DestroyPanel();page=target;EnsureOverlay();
             shade=Box("Modal backdrop",safe,0,0,1,1,new Color32(32,20,18,181)).rectTransform;
             modalGroup=shade.gameObject.AddComponent<CanvasGroup>();
             var panel=Box("Panel",shade,.05f,.035f,.95f,.965f,Color.white);
             PandaSkin.Decorate(panel,"Panel");card=panel.rectTransform;FitCard();
-            string title=target==Page.Pause?"PAUSED":target==Page.Settings?"Settings":target==Page.Languages?"Choose language":
+            if(target==Page.Welcome)
+            {
+                DrawWelcome();
+                if(animate)panelMotion=PandaSkin.Open(card,modalGroup);
+                return;
+            }
+            string title=target==Page.Shortfall?"Not enough cash":target==Page.Pause?"PAUSED":target==Page.Settings?"Settings":target==Page.Languages?"Choose language":
                 target==Page.Privacy?"Privacy options":target==Page.Catalogue?"ALL ITEMS":
                 target==Page.Capacity?"CARRY CAPACITY":target==Page.Help?"HOW TO PLAY":
                 target==Page.Complete?"Floor complete":target==Page.Refill?refillKind:"Store";
-            var banner=Box("Title banner",card,.18f,.825f,.82f,.985f,Color.white);
-            PandaSkin.Decorate(banner,"Red");banner.raycastTarget=false;
-            string emblem=target==Page.Pause||target==Page.Complete?"Mascot":target==Page.Store?"Shop":
+            float inset=target==Page.Store?.31f:target==Page.Settings?.26f:target==Page.Pause?.20f:.18f;
+            bool tall=target==Page.Store||target==Page.Catalogue;
+            float top=tall?.965f:.947f;
+            float bottom=tall?.834f:target==Page.Pause?.793f:.802f;
+            var banner=Icon("Title banner","Red",card,inset,bottom,1-inset,top);
+            string emblem=target==Page.Shortfall?"Cash":target==Page.Pause?"Mascot":target==Page.Store?"Shop":
                 target==Page.Settings?"Settings":target==Page.Privacy?"Privacy":target==Page.Languages?"Language":
                 target==Page.Capacity?"Carry":target==Page.Refill?refillKind:target==Page.Help?"Mascot":target==Page.PurchaseWait?"Shop":"Pile";
-            Icon("Page icon",emblem,banner.transform,.075f,.19f,.25f,.81f);
-            PandaSkin.Outline(Label("Title",banner.transform,.26f,.13f,.91f,.86f,Translate(title),35,Cream));
-            if(!choosingLanguage && target!=Page.PurchaseWait)ButtonAt("Close",.87f,.82f,.98f,.985f,"×",ClosePanel);
+            var badge=Icon("Page icon",emblem,banner.transform,.083f,.19f,.216f,.81f);
+            var heading=Label("Title",banner.transform,.226f,.13f,.774f,.87f,Translate(title),35,Cream);
+            heading.alignByGeometry=true;
+            PandaSkin.Outline(heading);
+            if(!choosingLanguage && target!=Page.PurchaseWait)
+            {
+                float side=target==Page.Pause?58f:target==Page.Catalogue?72f:68f;
+                float y=target==Page.Catalogue?.918f:(top+bottom)*.5f;
+                var close=ButtonAt("Close",0,0,0,0,"×",ClosePanel);
+                PandaPlayerHud.Dock((RectTransform)close.transform.parent,1,y,-side*.5f-19,0,side,side);
+            }
             if(animate)panelMotion=PandaSkin.Open(card,modalGroup);
+            if(animate)PandaSkin.Pop(badge.rectTransform,.08f);
 #if CATPANDA_LIVE_SERVICES
             if(target==Page.PurchaseWait)
             {
-                Icon("Purchase icon","Shop",card,.37f,.49f,.63f,.79f);
-                Label("Purchase message",card,.10f,.32f,.90f,.49f,Translate("Connecting to store..."),24,Ink);
-                resumePurchase=ButtonAt("Continue playing",.23f,.10f,.77f,.29f,Translate("RESUME"),ClosePanel,face:"Green").transform.parent.gameObject;
+                var parcel=Icon("Purchase icon","Carry",card,.39f,.51f,.61f,.756f);
+                PandaSkin.Pop(parcel.rectTransform,.09f);
+                Label("Purchase message",card,.08f,.33f,.92f,.50f,Translate("Connecting to store..."),25,Ink);
+                PandaSkin.LoadingDots(Rect("Waiting",card,.39f,.16f,.61f,.265f));
+                resumePurchase=ButtonAt("Continue playing",.26f,.098f,.74f,.29f,Translate("RESUME"),ClosePanel,face:"Green").transform.parent.gameObject;
                 resumePurchase.SetActive(false);
                 return;
             }
 #endif
+            if(target==Page.Shortfall){DrawShortfall();return;}
             if(target==Page.Pause)
             {
-                ButtonAt("Resume",.17f,.565f,.83f,.735f,Translate("RESUME"),ClosePanel);
-                ButtonAt("Settings",.17f,.355f,.83f,.525f,Translate("Settings"),()=>ShowPage(Page.Settings),face:"Gold");
-                ButtonAt("Store",.17f,.145f,.83f,.315f,Translate("Store"),()=>ShowPage(Page.Store),face:"Blue");
+                ButtonAt("Resume",.193f,.558f,.807f,.728f,Translate("RESUME"),ClosePanel);
+                ButtonAt("Settings",.193f,.348f,.807f,.518f,Translate("Settings"),()=>ShowPage(Page.Settings),face:"Gold");
+                ButtonAt("Store",.193f,.138f,.807f,.308f,Translate("Store"),()=>ShowPage(Page.Store),face:"Blue");
                 return;
             }
             if(target==Page.Catalogue||target==Page.Capacity||target==Page.Help||target==Page.Complete||target==Page.Refill){DrawExtraPage(target);return;}
@@ -185,66 +240,64 @@ namespace CatPanda
                 PrefButton("Attribution","CatPanda.AttributionConsent",.52f,.56f,0);
                 PrefButton("Diagnostics","CatPanda.DiagnosticsConsent",.07f,.34f,0);
 #if CATPANDA_LIVE_SERVICES
-                ButtonAt("Ad privacy",.52f,.34f,.93f,.49f,Translate("Ad privacy"),commerce.ShowPrivacyOptions);
+                ButtonAt("Ad privacy",.52f,.34f,.935f,.477f,Translate("Ad privacy"),commerce.ShowPrivacyOptions);
 #endif
                 return;
             }
             if(target==Page.Settings){
-                PrefButton("Sound","CatPanda.Sound",.075f,.685f,1,.265f,.091f);
-                PrefButton("Haptics","CatPanda.Haptic",.369f,.685f,1,.265f,.091f);
-                PrefButton("Reduced motion",PandaSkin.ReducedMotionKey,.661f,.685f,0,.265f,.091f);
-                SettingSlider("LOOK SENSITIVITY","CatPanda.LookSpeed",.075f,.535f,.50f,1.80f);
-                SettingSlider("MOVE SPEED","CatPanda.MoveSpeed",.510f,.535f,.65f,1.50f);
-                SettingSlider("JOYSTICK SIZE","CatPanda.JoystickSize",.075f,.409f,.85f,1.15f,true);
-                SettingSlider("ACTION SIZE","CatPanda.ActionSize",.510f,.409f,.85f,1.15f,true);
-                ButtonAt("Language",.075f,.278f,.49f,.378f,Translate("Language")+" · "+Native[Array.IndexOf(Codes,Language)],()=>ShowPage(Page.Languages));
-                ButtonAt("Graphics",.51f,.278f,.925f,.378f,Translate("Quality")+" · "+Translate(QualityChoice),()=>{
+                PrefButton("Sound","CatPanda.Sound",.07f,.624f);
+                PrefButton("Haptics","CatPanda.Haptic",.515f,.624f);
+                SettingSlider("LOOK SENSITIVITY","CatPanda.LookSpeed",.07f,.45f,.50f,1.80f);
+                SettingSlider("MOVE SPEED","CatPanda.MoveSpeed",.515f,.45f,.65f,1.50f);
+                ButtonAt("Language",.07f,.28f,.485f,.414f,Translate("Language")+" · "+Native[Array.IndexOf(Codes,Language)],()=>ShowPage(Page.Languages));
+                ButtonAt("Graphics",.515f,.28f,.93f,.414f,Translate("Quality")+" · "+Translate(QualityChoice),()=>{
                     var levels=new[]{"Auto","Low","Medium","High"};ApplyQuality(levels[(Array.IndexOf(levels,QualityChoice)+1)%4]);PlayerPrefs.Save();ShowPage(page);});
-                ButtonAt("Help",.075f,.155f,.315f,.25f,Translate("HOW TO PLAY"),()=>OpenExtraPage(Page.Help));
-                ButtonAt("Privacy",.337f,.155f,.658f,.25f,Translate("Privacy options"),()=>ShowPage(Page.Privacy));
 #if CATPANDA_LIVE_SERVICES
-                ButtonAt("Restore",.680f,.155f,.925f,.25f,Translate("Restore purchases"),commerce.RestorePurchases);
+                ButtonAt("Help",.07f,.107f,.31f,.235f,Translate("HOW TO PLAY"),()=>OpenExtraPage(Page.Help),face:"Gold");
+                ButtonAt("Privacy",.327f,.107f,.647f,.235f,Translate("Privacy options"),()=>ShowPage(Page.Privacy));
+                ButtonAt("Restore",.664f,.107f,.93f,.235f,Translate("Restore purchases"),commerce.RestorePurchases);
+                status=Label("Settings message",card,.08f,.038f,.92f,.10f,"",18,Ink);
+#else
+                ButtonAt("Help",.07f,.107f,.485f,.235f,Translate("HOW TO PLAY"),()=>OpenExtraPage(Page.Help),face:"Gold");
+                ButtonAt("Privacy",.515f,.107f,.93f,.235f,Translate("Privacy options"),()=>ShowPage(Page.Privacy));
 #endif
-                ButtonAt("Retry",.69f,.052f,.91f,.136f,Translate("Retry"),()=>{
-                    internet.CheckNow();
-#if CATPANDA_LIVE_SERVICES
-                    if(commerce)commerce.RetryServices();
-#endif
-                    UpdateConnectionLabel(internet.Status);});
-                networkStatus=Label("Network",card,.08f,.046f,.34f,.14f,"",17,Ink);
-                status=Label("Settings message",card,.345f,.046f,.67f,.14f,Translate(lastStatus),17,Ink);
-                internet.StatusChanged+=UpdateConnectionLabel;
-                UpdateConnectionLabel(internet.Status);
             }else ShowStore();
         }
-        void SettingSlider(string title,string key,float left,float bottom,float min,float max,bool percent=false)
+        void SettingSlider(string title,string key,float left,float bottom,float min,float max)
         {
-            var row=Box(title,card,left,bottom,left+.414f,bottom+.115f,Color.white);
+            var row=Box(title,card,left,bottom,left+.415f,bottom+.139f,Color.white);
             PandaSkin.Decorate(row,"Ivory");row.raycastTarget=false;
-            var name=Label("Setting",row.transform,.07f,.16f,.42f,.84f,Translate(title),18,Ink);
+            var name=Label("Setting",row.transform,.074f,.14f,.415f,.86f,Translate(title),19,Ink);
             name.alignment=TextAnchor.MiddleLeft;
-            var hit=Box("Slider",row.transform,.42f,.015f,.824f,.985f,Color.clear);
+            var hit=Box("Slider",row.transform,.425f,.015f,.798f,.985f,Color.clear);
             var rail=Box("Track",hit.transform,.04f,.36f,.96f,.64f,Color.white);
             PandaSkin.Decorate(rail,"Dark");rail.raycastTarget=false;
-            var handles=Rect("Thumb travel",hit.transform,.05f,0,.95f,1);
+            var handles=Rect("Thumb travel",hit.transform,.11f,0,.89f,1);
             var handle=Box("Thumb",handles,0,.2f,0,.8f,Color.white);
             handle.rectTransform.sizeDelta=new Vector2(34,0);PandaSkin.Decorate(handle,"Round");handle.raycastTarget=false;
-            var value=Label("Value",row.transform,.835f,.15f,.945f,.85f,"",18,Ink);
+            var value=Label("Value",row.transform,.807f,.15f,.946f,.85f,"",19,Ink);
             var slider=hit.gameObject.AddComponent<Slider>();
             slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
             slider.minValue=min;slider.maxValue=max;slider.SetValueWithoutNotify(Mathf.Clamp(PlayerPrefs.GetFloat(key,1),min,max));
-            string Display(float v)=>percent?Mathf.RoundToInt(100*v)+"%":v.ToString("0.00")+"×";
+            string Display(float v)=>v.ToString("0.00")+"×";
             value.text=Display(slider.value);
             slider.onValueChanged.AddListener(v=>{
-                if(percent){v=Mathf.Round(v*20f)/20f;slider.SetValueWithoutNotify(v);}
                 PlayerPrefs.SetFloat(key,v);value.text=Display(v);if(Player)Player.ReadControls();
             });
         }
-        void PrefButton(string label,string key,float x,float y,int defaultValue=1,float width=.41f,float height=.137f)
+        void PrefButton(string label,string key,float x,float y,int defaultValue=1)
         {
             bool on=PlayerPrefs.GetInt(key,defaultValue)!=0;
-            var button=ButtonAt(label,x,y,x+width,y+height,Translate(label),()=>{
-                PlayerPrefs.SetInt(key,on?0:1);PlayerPrefs.Save();
+            Image chip=null;
+            Text state=null;
+            void RefreshState()
+            {
+                PandaSkin.Decorate(chip,on?"Green":"Dark");
+                state.text=Translate(on?"On":"Off");
+            }
+            var button=ButtonAt(label,x,y,x+.415f,y+.137f,Translate(label),()=>{
+                on=!on;
+                PlayerPrefs.SetInt(key,on?1:0);PlayerPrefs.Save();
                 if(Player)Player.RefreshPreferences();
 #if CATPANDA_LIVE_SERVICES
                 if(page==Page.Privacy)
@@ -253,75 +306,110 @@ namespace CatPanda
                     if(telemetry)telemetry.ApplyChoices();
                 }
 #endif
-                ShowPage(page);},face:"Ivory");
+                RefreshState();
+                PandaSkin.Pulse(chip.rectTransform);
+            },face:"Ivory");
             var caption=button.transform.Find("Label").GetComponent<Text>();
-            var left=button.transform.Find(label)?.GetComponent<Image>();
-            if(left)left.enabled=false;
             caption.rectTransform.anchorMin=new Vector2(.08f,.13f);
-            caption.rectTransform.anchorMax=new Vector2(.585f,.87f);
-            var chip=Icon("State",on?"Green":"Dark",button.transform,.595f,.12f,.945f,.88f);
-            PandaSkin.Outline(Label("Value",chip.transform,.07f,.04f,.93f,.96f,Translate(on?"On":"Off"),17,Cream));
+            caption.rectTransform.anchorMax=new Vector2(.605f,.87f);
+            chip=Box("State",button.transform,.63f,.16f,.93f,.84f,Color.white);
+            chip.raycastTarget=false;
+            state=Label("Value",chip.transform,.11f,.09f,.89f,.91f,"",21,Cream);
+            state.alignByGeometry=true;
+            PandaSkin.Outline(state);
+            RefreshState();
         }
+        Action refreshStore;
         void ShowStore()
         {
-            var viewport=Rect("Store viewport",card,.054f,.206f,.946f,.788f);
+            var viewport=Rect("Store viewport",card,.054f,.245f,.946f,.809f);
             viewport.gameObject.AddComponent<RectMask2D>();
-            var surface=viewport.gameObject.AddComponent<Image>();surface.color=Color.clear;
-            var content=Rect("Products",viewport,0,0,0,1);content.pivot=new Vector2(0,.5f);
-            const float width=233f, gap=10f;
-            content.sizeDelta=new Vector2(6*(width+gap)-gap,0);
-            storeScroll=viewport.gameObject.AddComponent<ScrollRect>();
-            storeScroll.horizontal=true;storeScroll.vertical=false;storeScroll.movementType=ScrollRect.MovementType.Clamped;
+            viewport.gameObject.AddComponent<Image>().color=Color.clear;
+            var content=Rect("Products",viewport,0,0,0,1);
+            content.pivot=new Vector2(0,.5f);
+            // Four whole cards fit at a time. Scale both the gap and cards with the safe area.
+            const int products=6;
+            const float gap=.016f, width=(1f-3*gap)/4;
+            float span=products*(width+gap)-gap;
+            content.anchorMax=new Vector2(span,1);
+            content.offsetMin=content.offsetMax=Vector2.zero;
+            storeScroll=viewport.gameObject.AddComponent<PandaStoreScroll>();
+            storeScroll.horizontal=true;storeScroll.vertical=false;
+            storeScroll.movementType=ScrollRect.MovementType.Clamped;
+            storeScroll.decelerationRate=.08f;storeScroll.scrollSensitivity=55;
             storeScroll.viewport=viewport;storeScroll.content=content;
-            for(int i=0;i<6;i++)
+
+            var track=Box("Store scrollbar",card,.08f,.187f,.92f,.245f,Color.clear);
+            Icon("Rail","Dark",track.transform,0,.29f,1,.71f);
+            var travel=Rect("Travel",track.transform,.003f,.34f,.997f,.66f);
+            var grip=Icon("Thumb","Gold",travel,0,0,1,1);
+            var bar=track.gameObject.AddComponent<Scrollbar>();
+            bar.targetGraphic=grip;bar.handleRect=grip.rectTransform;
+            bar.navigation=new Navigation{mode=Navigation.Mode.None};
+            storeScroll.horizontalScrollbar=bar;
+
+            for(int i=0;i<products;i++)
             {
                 bool noAds=i==0,bigCash=i==2;
                 var kind=i==3?SupplyKind.Magnet:i==4?SupplyKind.Search:i==5?SupplyKind.Slot:SupplyKind.Cash;
-                string title=noAds?"Remove ads":kind==SupplyKind.Slot?"CARRY SLOTS":kind.ToString();
-                var tile=Box("Product "+i,content,0,.015f,0,.985f,Color.white);
-                tile.rectTransform.pivot=new Vector2(0,.5f);tile.rectTransform.sizeDelta=new Vector2(width,0);
-                tile.rectTransform.anchoredPosition=new Vector2(i*(width+gap),0);
-                PandaSkin.Decorate(tile,"Panel");
-                var ribbon=Box("Product heading",tile.transform,.055f,.775f,.945f,.945f,Color.white);
-                PandaSkin.Decorate(ribbon,"Red");ribbon.raycastTarget=false;
-                PandaSkin.Outline(Label("Product",ribbon.transform,.10f,.14f,.90f,.86f,Translate(title),22,Cream));
-                var icon=Box("Product art",tile.transform,.25f,.475f,.75f,.755f,Color.white);
-                PandaSkin.Decorate(icon,noAds?"NoAds":kind==SupplyKind.Slot?"Carry":kind.ToString());icon.raycastTarget=false;
+                float x=i*(width+gap);
+                var tile=Icon("Product "+i,"Panel",content,x/span,.003f,(x+width)/span,.997f);
+                string title=noAds?"Remove ads":bigCash?"BIG CASH":kind==SupplyKind.Slot?"CARRY SLOTS":kind.ToString();
+                var ribbon=Icon("Product heading","Red",tile.transform,.066f,.801f,.934f,.949f);
+                var name=Label("Product",ribbon.transform,.09f,.12f,.91f,.88f,Translate(title),23,Cream);
+                name.alignByGeometry=true;PandaSkin.Outline(name);
+                var art=Rect("Product art",tile.transform,.205f,.45f,.795f,.771f);
+                if(bigCash)
+                {
+                    Icon("Cash stack","Cash",art,0,.17f,.78f,1);
+                    Icon("Cash stack","Cash",art,.22f,0,1,.83f);
+                }
+                else Icon("Product icon",noAds?"NoAds":kind==SupplyKind.Slot?"Carry":kind.ToString(),art,0,0,1,1);
+                PandaSkin.Pop(art,.07f+.035f*(i%4));
+                int amount=bigCash?settings.largeCashAmount:kind==SupplyKind.Cash?settings.smallCashAmount:
+                    kind==SupplyKind.Magnet?settings.magnetPackAmount:kind==SupplyKind.Search?settings.searchPackAmount:settings.slotPackAmount;
+                string contents=noAds?Translate("No forced ads"):"+"+amount.ToString("N0")+" "+Translate(kind==SupplyKind.Slot?"Slots":kind.ToString());
+                Label("Contents",tile.transform,.09f,.337f,.91f,.452f,contents,22,Ink);
+                var badge=Icon("Price badge","Dark",tile.transform,.104f,.215f,.896f,.33f);
+                var price=Label("Price",badge.transform,.085f,.105f,.915f,.895f,Translate("Unavailable"),20,Cream);
+                price.alignByGeometry=true;
+                Action buy=null;
 #if CATPANDA_LIVE_SERVICES
-                string price=noAds?commerce.RemoveAdsPrice:bigCash?commerce.LargeCashPrice():commerce.Price(kind);
-                string amount=noAds?Translate("Remove ads"):"+"+(bigCash?settings.largeCashAmount:commerce.PackAmount(kind))+" "+Translate(kind.ToString());
-                Label("Contents",tile.transform,.09f,.365f,.91f,.47f,amount,19,Ink);
-                bool available=noAds?!commerce.Busy&&!commerce.AdsRemoved&&price!=null:bigCash?commerce.CanBuyLargeCash:commerce.CanBuy(kind);
-                Action buy=noAds?(Action)commerce.BuyRemoveAds:bigCash?(Action)(()=>commerce.BuyLargeCash()):()=>commerce.Buy(kind);
-                ButtonAt(noAds?"Remove ads":bigCash?"Cash pack":"Buy "+kind,.072f,.19f,.928f,.36f,
-                    price??Translate("Store unavailable."),buy,available,parent:tile.transform);
-                if(kind!=SupplyKind.Cash)
-                    ButtonAt("Watch "+kind,.072f,.043f,.928f,.18f,Translate("Watch video")+" +"+commerce.AdAmount(kind),
-                        ()=>commerce.Watch(kind),commerce.RewardReady&&commerce.AdAmount(kind)>0,parent:tile.transform);
-#else
-                Label("Price",tile.transform,.10f,.15f,.90f,.31f,Translate("Store unavailable."),19,Ink);
+                buy=noAds?(Action)commerce.BuyRemoveAds:bigCash?(Action)(()=>commerce.BuyLargeCash()):()=>commerce.Buy(kind);
+#endif
+                var face=ButtonAt(noAds?"Remove ads":bigCash?"Cash pack":"Buy "+kind,.085f,.054f,.915f,.206f,
+                    Translate("PURCHASE"),buy,false,parent:tile.transform,face:"Green");
+#if CATPANDA_LIVE_SERVICES
+                var purchase=face.GetComponentInParent<Button>();
+                refreshStore+=()=>{
+                    string cost=noAds?commerce.RemoveAdsPrice:bigCash?commerce.LargeCashPrice():commerce.Price(kind);
+                    bool owned=noAds&&commerce.AdsRemoved;
+                    price.text=owned?Translate("ADS REMOVED"):cost??Translate("Unavailable");
+                    purchase.interactable=noAds?!commerce.Busy&&!owned&&cost!=null:bigCash?commerce.CanBuyLargeCash:commerce.CanBuy(kind);
+                };
 #endif
             }
-            Canvas.ForceUpdateCanvases();storeScroll.horizontalNormalizedPosition=storePosition;
-            ButtonAt("Previous",.06f,.085f,.16f,.181f,"‹",()=>storeScroll.horizontalNormalizedPosition=Mathf.Clamp01(storeScroll.horizontalNormalizedPosition-.5f));
-            ButtonAt("Next",.84f,.085f,.94f,.181f,"›",()=>storeScroll.horizontalNormalizedPosition=Mathf.Clamp01(storeScroll.horizontalNormalizedPosition+.5f));
+            var wallet=Icon("Store wallet","Ivory",card,.077f,.083f,.302f,.176f);
+            Icon("Cash","Cash",wallet.transform,.102f,.145f,.304f,.855f);
+            var funds=Label("Balance",wallet.transform,.325f,.12f,.893f,.88f,"",25,Ink);
+            refreshStore+=()=>funds.text=Player.Stock.SupplyBalance("Cash").ToString("N0");
             int reward=settings.rewardedCashAmount;
             Action watch=null;
-            bool videoReady=false;
 #if CATPANDA_LIVE_SERVICES
-            reward=commerce.AdAmount(SupplyKind.Cash);
-            videoReady=commerce.RewardReady && reward>0;
             watch=()=>commerce.Watch(SupplyKind.Cash);
 #endif
-            var offer=ButtonAt("Watch Cash",.165f,.081f,.475f,.19f,Translate("WATCH AD")+"   +"+reward.ToString("N0"),
-                watch,videoReady,face:"Gold");
-            offer.transform.Find("Label").GetComponent<RectTransform>().anchorMax=new Vector2(.80f,.87f);
-            Icon("Cash reward","Cash",offer.transform,.79f,.19f,.94f,.81f);
+            var offer=ButtonAt("Watch Cash",.329f,.078f,.671f,.181f,Translate("WATCH AD")+"  +"+reward.ToString("N0"),
+                watch,false,face:"Gold");
+            Icon("Cash reward","Cash",offer.transform,.788f,.18f,.916f,.82f);
 #if CATPANDA_LIVE_SERVICES
-            ButtonAt("Restore",.48f,.085f,.655f,.181f,Translate("Restore purchases"),commerce.RestorePurchases);
-            ButtonAt("Privacy",.66f,.085f,.837f,.181f,Translate("Privacy options"),commerce.ShowPrivacyOptions);
+            var video=offer.GetComponentInParent<Button>();
+            refreshStore+=()=>video.interactable=commerce.RewardReady&&reward>0;
+            ButtonAt("Restore",.698f,.083f,.923f,.176f,Translate("Restore purchases"),commerce.RestorePurchases);
 #endif
-            status=Label("Store message",card,.09f,.019f,.91f,.079f,Translate(storeReason??lastStatus),17,Ink);
+            status=Label("Store message",card,.09f,.025f,.91f,.076f,Translate(lastStatus),18,Ink);
+            refreshStore();
+            Canvas.ForceUpdateCanvases();
+            storeScroll.horizontalNormalizedPosition=storePosition;
         }
 
         void ClosePanel()
@@ -344,7 +432,7 @@ namespace CatPanda
         }
         void FinishClose()
         {
-            DestroyPanel();menu=false;storeReason=null;closedFrame=Time.frameCount;
+            DestroyPanel();menu=false;closedFrame=Time.frameCount;
             if(Player)Player.SetMenu(false);
             ReviewAfterCompletion();
         }
@@ -352,16 +440,25 @@ namespace CatPanda
         {
             closing=false;panelMotion?.Kill();panelMotion=null;
             if(page==Page.Settings && card)PlayerPrefs.Save();
-            if(networkStatus && internet)internet.StatusChanged-=UpdateConnectionLabel;
             if(shade){shade.gameObject.SetActive(false);Destroy(shade.gameObject);}
-            shade=null;card=null;modalGroup=null;storeScroll=null;status=null;networkStatus=null;
+            shade=null;card=null;modalGroup=null;storeScroll=null;refreshStore=null;status=null;
         }
         void UpdateCountdown(float seconds)
         {
-            if(seconds<=0){if(countdown)countdown.gameObject.SetActive(false);return;}
+            if(seconds<=0){if(adBanner)adBanner.gameObject.SetActive(false);return;}
             EnsureOverlay();
-            if(!countdown)countdown=Label("Ad warning",safe,.22f,.76f,.78f,.87f,"",30,Cream);
-            countdown.gameObject.SetActive(true);countdown.text=Translate("Displaying Ad In")+" "+Mathf.CeilToInt(seconds);
+            if(!adBanner)
+            {
+                var banner=Icon("Ad countdown","Dark",safe,0,0,0,0);
+                adBanner=PandaPlayerHud.Dock(banner.rectTransform,.5f,1,0,-111,416,78);
+                Icon("Video","Video",adBanner,.067f,.19f,.21f,.81f);
+                countdown=Label("Ad warning",adBanner,.228f,.13f,.92f,.87f,"",28,Cream);
+                countdown.alignByGeometry=true;
+                PandaSkin.Outline(countdown);
+            }
+            if(adBanner.GetSiblingIndex()!=safe.childCount-1)adBanner.SetAsLastSibling();
+            adBanner.gameObject.SetActive(true);
+            countdown.text=Translate("Displaying Ad In")+" "+Mathf.CeilToInt(seconds);
         }
         void LateUpdate()
         {
@@ -378,6 +475,8 @@ namespace CatPanda
                     else if(resumePurchase.activeSelf!=commerce.CanClosePurchaseUI)
                     {
                         resumePurchase.SetActive(commerce.CanClosePurchaseUI);
+                        card.Find("Waiting").gameObject.SetActive(!commerce.CanClosePurchaseUI);
+                        if(commerce.CanClosePurchaseUI)PandaSkin.Pop((RectTransform)resumePurchase.transform);
                         card.Find("Purchase message").GetComponent<Text>().text=Translate(commerce.CanClosePurchaseUI?"Purchase confirmation pending.":"Connecting to store...");
                     }
                 }
@@ -393,8 +492,24 @@ namespace CatPanda
             hash=unchecked(hash*31+(commerce.RemoveAdsPrice?.GetHashCode()??0));
             hash=unchecked(hash*31+(commerce.LargeCashPrice()?.GetHashCode()??0));
             hash=unchecked(hash*31+(commerce.AdsRemoved?1:0));
-            if(hash!=lastOffers && (panelMotion==null||!panelMotion.IsActive())){lastOffers=hash;ShowPage(page);}
+            hash=unchecked(hash*31+(commerce.Busy?1:0));
+            if(hash!=lastOffers && (panelMotion==null||!panelMotion.IsActive()))
+            {
+                lastOffers=hash;
+                if(page==Page.Store)refreshStore();
+                else ShowPage(page);
+            }
 #endif
+        }
+    }
+
+    internal sealed class PandaStoreScroll : ScrollRect
+    {
+        // A tap to stop a moving shelf must not also buy the product under the finger.
+        public override void OnInitializePotentialDrag(UnityEngine.EventSystems.PointerEventData data)
+        {
+            if(Mathf.Abs(velocity.x)>20f)data.eligibleForClick=false;
+            base.OnInitializePotentialDrag(data);
         }
     }
 }

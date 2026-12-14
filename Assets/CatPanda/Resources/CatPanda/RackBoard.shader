@@ -32,7 +32,7 @@ Shader "CatPanda/Rack Board"
                 v.vertex.xyz=v.pivot.xyz+(v.vertex.xyz-v.pivot.xyz)*pulse*visible;
                 float2 guide=v.pivot.xz-_GuideAnchor.xz;
                 o.vertex=UnityObjectToClipPos(v.vertex);o.color=v.color;o.uv=v.uv;o.shape=v.shape;
-                if(v.uv.z<-.5 && _GuideAnchor.w>.5 && dot(guide,guide)<.001) o.color=fixed4(.639,.914,.788,1);
+                if(v.uv.z<-.5 && _GuideAnchor.w>.5 && dot(guide,guide)<.001) o.color=fixed4(1,.75,.19,1);
                 return o;
             }
             fixed4 frag(Output i):SV_Target

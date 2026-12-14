@@ -33,7 +33,7 @@
   </files>
   <settings>
     <setting name="androidAbis" value="arm64-v8a" />
-    <setting name="bundleId" value="Com.peri.games.cat.panda.toy.life.tidy.up.game" />
+    <setting name="bundleId" value="com.peri.games.cat.panda.toy.life.tidy.up.game" />
     <setting name="explodeAars" value="True" />
     <setting name="gradleBuildEnabled" value="True" />
     <setting name="gradlePropertiesTemplateEnabled" value="True" />

@@ -7,7 +7,7 @@ namespace CatPanda
     public sealed class PandaGuideShape : Image
     {
         internal bool IsPin;
-        static readonly Color32 Edge=new Color32(25,67,64,255), Mint=new Color32(163,233,201,255),
+        static readonly Color32 Edge=new Color32(72,38,23,255), Amber=new Color32(255,191,49,255),
             Cream=new Color32(255,243,216,255);
 
         protected override void OnPopulateMesh(VertexHelper mesh)
@@ -18,13 +18,13 @@ namespace CatPanda
             if(IsPin)
             {
                 Pin(mesh,rect.center,size,Edge);
-                Pin(mesh,rect.center+Vector2.up*size*.015f,size*.86f,Mint);
+                Pin(mesh,rect.center+Vector2.up*size*.015f,size*.86f,Amber);
                 Disc(mesh,rect.center+Vector2.up*size*.11f,size*.275f,Cream);
             }
             else
             {
                 Chevron(mesh,rect.center,size,Edge);
-                Chevron(mesh,rect.center,size*.76f,Mint);
+                Chevron(mesh,rect.center,size*.76f,Amber);
                 int i=mesh.currentVertCount;
                 mesh.AddVert(rect.center+new Vector2(-.20f,.20f)*size,Cream,Vector2.zero);
                 mesh.AddVert(rect.center+new Vector2(-.10f,.23f)*size,Cream,Vector2.zero);

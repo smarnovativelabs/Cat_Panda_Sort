@@ -35,9 +35,12 @@ namespace CatPanda
         public string TenjinApiKey=>Application.platform==RuntimePlatform.IPhonePlayer?iosTenjinApiKey:tenjinApiKey;
         public bool underAgeOfConsent;
         public bool enableLiveServices;
-        [Tooltip("Optional HTTPS endpoint owned by the game. Leave blank to use interface reachability only.")]
+        [Tooltip("Primary HTTPS HEAD probe. Leave both URLs blank to use interface reachability only.")]
         public string networkProbeUrl;
         [Range(200,299)] public int networkProbeSuccessCode=204;
+        [Tooltip("HTTPS HEAD probe tried when the primary endpoint is unavailable.")]
+        public string networkFallbackProbeUrl;
+        [Range(200,299)] public int networkFallbackSuccessCode=204;
         [Tooltip("Advertising IDs registered as test devices in MAX. No live ads by default.")]
         public string[] testDeviceAdvertisingIds = new string[0];
         [Tooltip("Seconds of active gameplay before the next interstitial warning. The warning adds interstitialWarningSeconds. Also restarts after every rewarded video.")]

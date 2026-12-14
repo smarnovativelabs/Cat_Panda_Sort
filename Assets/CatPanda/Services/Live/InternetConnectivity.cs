@@ -17,9 +17,9 @@ namespace CatPanda
         [Tooltip("Optional HTTPS HEAD fallback, checked only when the primary probe fails.")]
         [SerializeField] private string fallbackProbeUrl;
         [SerializeField, Range(200, 299)] private int fallbackExpectedResponseCode = 200;
-        [SerializeField, Min(2f)] private float checkIntervalSeconds = 15f;
+        [SerializeField, Min(2f)] private float checkIntervalSeconds = 5f;
         [SerializeField, Min(2f)] private float maximumBackoffSeconds = 120f;
-        [SerializeField, Range(1, 30)] private int requestTimeoutSeconds = 5;
+        [SerializeField, Range(1, 30)] private int requestTimeoutSeconds = 3;
 
         private Coroutine pollingRoutine;
         private UnityWebRequest activeRequest;
@@ -39,9 +39,10 @@ namespace CatPanda
         public bool HasNetworkInterface => Status == ConnectivityStatus.NetworkAvailable || Status == ConnectivityStatus.Online;
         public bool ConnectionProblem => Status == ConnectivityStatus.Offline || consecutiveProbeFailures >= 1;
         public event Action<ConnectivityStatus> StatusChanged;
-        public void Configure(string endpoint,int responseCode)
+        public void Configure(string endpoint,int responseCode,string fallbackEndpoint=null,int fallbackResponseCode=204)
         {
             probeUrl=endpoint;expectedResponseCode=Mathf.Clamp(responseCode,200,299);
+            fallbackProbeUrl=fallbackEndpoint;fallbackExpectedResponseCode=Mathf.Clamp(fallbackResponseCode,200,299);
         }
 
         public IEnumerator InitializeRoutine()

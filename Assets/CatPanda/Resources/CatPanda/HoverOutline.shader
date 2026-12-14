@@ -39,7 +39,9 @@ Shader "CatPanda/Hover Outline"
         ENDCG
         Pass
         {
-            ColorMask 0 Cull Back
+            // Mask the entire silhouette even when the opaque renderer and this draw round depth differently.
+            // The coloured outline passes still depth-test against the scene.
+            ColorMask 0 Cull Back ZTest Always
             Stencil { Ref 32 WriteMask 32 Comp Always Pass Replace }
             CGPROGRAM
             #pragma vertex original

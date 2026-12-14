@@ -6,37 +6,30 @@ namespace CatPanda
 {
     public sealed partial class PandaWorld
     {
-        const float RackWaveDuration=.93f;
-        readonly List<int> celebratingRacks=new List<int>(2);
-        readonly Matrix4x4[] waveMatrices=new Matrix4x4[InstanceLimit];
-        MaterialPropertyBlock waveProps,handProps;
-        Material waveMaterial,confettiMaterial;
+        MaterialPropertyBlock handProps;
+        readonly List<(int id,float start)> landings=new List<(int,float)>(12);
+        MaterialPropertyBlock glossProps;
+        Material glossMaterial,starMaterial,confettiMaterial;
+        Mesh stars;
         ParticleSystem confetti;
         bool motionEnabled;
-        float idleSin,idleCos,focusAmount,previousFocusAmount;
-        static readonly Vector2[] Phases=CreatePhases();
+        float focusAmount,previousFocusAmount;
+        const float SearchGrowth=.20f, SearchRise=.125f;
+        float searchStarted,searchAmount;
+        float SearchLift(in Entry e)=>e.type==search && e.state==PandaDisplayState.Loose?SearchRise*searchAmount:0;
 
-        static Vector2[] CreatePhases()
-        {
-            var phases=new Vector2[256];
-            for(int i=0;i<phases.Length;i++)
-            {
-                float angle=i*(2*Mathf.PI/256);
-                phases[i]=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-            }
-            return phases;
-        }
         void PrepareToyEffects()
         {
-            waveProps=new MaterialPropertyBlock();handProps=new MaterialPropertyBlock();
+            glossMaterial=new Material(Resources.Load<Shader>("CatPanda/RackWave")){enableInstancing=true};
+            glossProps=new MaterialPropertyBlock();
+            handProps=new MaterialPropertyBlock();
             handProps.SetColor("_Rim",new Color(.99f,.92f,.72f));handProps.SetColor("_Edge",new Color(.24f,.18f,.14f));
             handProps.SetFloat("_OuterWidth",2.05f);handProps.SetFloat("_InnerWidth",1.25f);
-            waveMaterial=new Material(Resources.Load<Shader>("CatPanda/RackWave")){enableInstancing=true};
         }
         internal float PickupScale(int id)
         {
             float hover=id==focus?focusAmount:id==fadingFocus?previousFocusAmount:0;
-            return 1.5f*(1+(motionEnabled ? .06f*hover : 0));
+            return 1.5f*(1+(entries[id].type==search?SearchGrowth*searchAmount:motionEnabled?.06f*hover:0));
         }
         internal void DrawHeldOutline(int type,Transform toy,float opacity)
         {
@@ -45,93 +38,79 @@ namespace CatPanda
             handProps.SetFloat(Opacity,.83f*opacity);handProps.SetVector(CenterWS,matrix.MultiplyPoint3x4(model.mesh.bounds.center));
             DrawCue(type,matrix,hoverMaterial,handProps);
         }
+        internal void ShineOnLanding(int id)=>landings.Add((id,Time.time));
+        void PrepareStars()
+        {
+            // One tiny billboard mesh for all landings. Its white centres stay visible on dark toys.
+            var points=new List<Vector3>();
+            var colors=new List<Color32>();
+            var triangles=new List<int>();
+            void Star(float x,float y,float size)
+            {
+                int first=points.Count;
+                var center=new Vector3(x,y,0);
+                points.Add(center);colors.Add(Color.white);
+                for(int i=0;i<8;i++)
+                {
+                    float angle=i*Mathf.PI*.25f;
+                    var ray=new Vector3(Mathf.Cos(angle)*.77f,Mathf.Sin(angle),0);
+                    points.Add(center+ray*(size*(i%2==0?1:.32f)));
+                    colors.Add(new Color32(255,195,31,255));
+                    triangles.Add(first);triangles.Add(first+1+(i+1)%8);triangles.Add(first+1+i);
+                }
+            }
+            Star(-.44f,.23f,.17f);Star(.34f,.40f,.21f);Star(.51f,-.10f,.12f);Star(-.28f,-.32f,.09f);
+            stars=new Mesh{name="Landing sparkles"};
+            stars.SetVertices(points);stars.SetColors(colors);stars.SetTriangles(triangles,0);
+            stars.UploadMeshData(true);
+            starMaterial=new Material(Shader.Find("Sprites/Default")){enableInstancing=true};
+        }
+        void DrawLandings()
+        {
+            for(int i=landings.Count-1;i>=0;i--)
+            {
+                var (id,start)=landings[i];
+                ref var toy=ref entries[id];
+                float t=(Time.time-start)/.64f;
+                if(t>=1 || toy.hidden || toy.state!=PandaDisplayState.Placed){landings.RemoveAt(i);continue;}
+                glossProps.SetVector(CenterWS,toy.center);
+                glossProps.SetVector(Shine,new Vector4(1/Mathf.Max(.01f,toy.size.x),1/Mathf.Max(.01f,toy.size.y),
+                    motionEnabled?Mathf.Lerp(-.86f,.86f,t):0,1-Mathf.SmoothStep(0,1,t)));
+                DrawCue(toy.type,toy.meshMatrix,glossMaterial,glossProps);
+                if(!motionEnabled)continue;
+                if(!stars)PrepareStars();
+                float pulse=Mathf.Sin(Mathf.PI*Mathf.Pow(t,.72f));
+                float span=Mathf.Max(toy.size.x,toy.size.y);
+                var center=toy.center-view.transform.forward*(toy.size.z*.5f);
+                var pose=Matrix4x4.TRS(center,view.transform.rotation,Vector3.one*(span*(.72f+.58f*t)));
+                glossProps.SetColor("_Color",new Color(1,1,1,Mathf.Min(1,1.65f*pulse)));
+                Graphics.DrawMesh(stars,pose,starMaterial,0,view,0,glossProps,ShadowCastingMode.Off,false,null,LightProbeUsage.Off);
+            }
+        }
         void UpdateToyRhythm()
         {
             motionEnabled=!PandaSkin.ReducedMotion;
-            float t=Time.time*2.25f;
-            idleSin=Mathf.Sin(t);idleCos=Mathf.Cos(t);
+            float t=Mathf.Clamp01((Time.unscaledTime-searchStarted)/.2f);
+            searchAmount=search<0?0:motionEnabled?1-(1-t)*(1-t)*(1-t):1;
+            farProps.SetVector("_SearchPose",new Vector4(SearchGrowth*searchAmount,SearchRise*searchAmount,0,0));
+            DrawLandings();
             float blend=FocusBlend;
             focusAmount=Mathf.Lerp(focusStart,1,blend);previousFocusAmount=fadingStart*(1-blend);
-            farProps.SetVector("_ToyRhythm",new Vector4(idleSin,idleCos,motionEnabled?1:0,0));
-            farProps.SetVector("_HoverIds",new Vector4(focus,fadingFocus,focusAmount,previousFocusAmount));
-            for(int i=celebratingRacks.Count-1;i>=0;i--)
-            {
-                int r=celebratingRacks[i];
-                if(motionEnabled && Time.time<fixtures[r].waveStart+RackWaveDuration)continue;
-                fixtures[r].celebrating=false;UseWaveMeshes(r,false);celebratingRacks.RemoveAt(i);
-            }
+            farProps.SetVector("_HoverIds",new Vector4(focus,fadingFocus,motionEnabled?focusAmount:0,motionEnabled?previousFocusAmount:0));
             if(!motionEnabled && confetti && confetti.isPlaying)confetti.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
         }
         Matrix4x4 ToyPose(int id)
         {
             ref var e=ref entries[id];var m=e.meshMatrix;
+            if(e.state!=PandaDisplayState.Loose)return m;
+            if(e.type==search)
+                return Matrix4x4.Translate(ToyCenter(id))*Matrix4x4.Scale(Vector3.one*(1+SearchGrowth*searchAmount))*Matrix4x4.Translate(-e.center)*m;
             if(!motionEnabled)return m;
-            var phase=Phases[(id*73)&255];
-            float breath=.016f*(idleSin*phase.x+idleCos*phase.y);
-            float pop=0;
-            if(e.state==PandaDisplayState.Loose)
-                pop=.06f*(id==focus?focusAmount:id==fadingFocus?previousFocusAmount:0);
-            else if(e.rack>=0 && fixtures[e.rack].celebrating)
-            {
-                float u=(Time.time-fixtures[e.rack].waveStart-(e.center.y-.20f)*.37f)/.23f;
-                if(u>0 && u<1)pop=.043f*Mathf.Sin(Mathf.PI*u);
-            }
-            // Deform around the ground or shelf contact, keeping the saved center and slot intact.
-            float horizontal=1+pop-breath*.35f,vertical=1+pop+breath;
-            float bottom=e.center.y-e.size.y*.5f;
-            float rock=idleCos*phase.x-idleSin*phase.y;
-            float dx=rock*e.leanAxis.x,dz=rock*e.leanAxis.y;
-            m.m00+=dx*m.m10;m.m01+=dx*m.m11;m.m02+=dx*m.m12;m.m03+=dx*(m.m13-bottom);
-            m.m20+=dz*m.m10;m.m21+=dz*m.m11;m.m22+=dz*m.m12;m.m23+=dz*(m.m13-bottom);
-            m.m00*=horizontal;m.m01*=horizontal;m.m02*=horizontal;m.m03=e.center.x+(m.m03-e.center.x)*horizontal;
-            m.m10*=vertical;m.m11*=vertical;m.m12*=vertical;m.m13=bottom+(m.m13-bottom)*vertical;
-            m.m20*=horizontal;m.m21*=horizontal;m.m22*=horizontal;m.m23=e.center.z+(m.m23-e.center.z)*horizontal;
-            return m;
-        }
-        void UseWaveMeshes(int rack,bool enabled)
-        {
-            foreach(int id in fixtures[rack].placed)
-            {
-                ref var e=ref entries[id];
-                e.realAtDistance=enabled;
-                if(enabled)e.cell.meshOnlyIds.Add(id);else e.cell.meshOnlyIds.Remove(id);
-                e.cell.dirty=true;
-            }
-        }
-        void StartRackWave(int rack)
-        {
-            ref var bay=ref fixtures[rack];
-            if(bay.placed==null || bay.placed.Count==0 || bay.celebrating)return;
-            bay.celebrating=true;bay.confettiEmitted=false;bay.waveStart=Time.time+.48f;celebratingRacks.Add(rack);
-            UseWaveMeshes(rack,true);
-            if(!confetti)PrepareConfetti();
-        }
-        void DrawRackWaves()
-        {
-            foreach(int r in celebratingRacks)
-            {
-                ref var bay=ref fixtures[r];float age=Time.time-bay.waveStart;
-                if(age<0)continue;
-                if(!bay.confettiEmitted){bay.confettiEmitted=true;EmitConfetti(r);}
-                var model=art.toys[floor.RackType(r)];
-                waveProps.SetFloat("_WaveHeight",floor.RackBase(r).y+Mathf.Lerp(.03f,1.90f,age/.82f));
-                int count=0;
-                foreach(int id in bay.placed)
-                {
-                    var m=ToyPose(id);
-                    if(SystemInfo.supportsInstancing)
-                    {
-                        waveMatrices[count++]=m;
-                        if(count==InstanceLimit){DrawWaveBatch(model.mesh,count);count=0;}
-                    }
-                    else DrawCue(entries[id].type,m,waveMaterial,waveProps);
-                }
-                if(count>0)DrawWaveBatch(model.mesh,count);
-            }
-        }
-        void DrawWaveBatch(Mesh mesh,int count)
-        {
-            for(int s=0;s<mesh.subMeshCount;s++)Graphics.DrawMeshInstanced(mesh,s,waveMaterial,waveMatrices,count,waveProps,ShadowCastingMode.Off,false,0,view,LightProbeUsage.Off);
+            float hover=id==focus?focusAmount:id==fadingFocus?previousFocusAmount:0;
+            if(hover<=0)return m;
+            float scale=1+.06f*hover;
+            var pivot=e.center-Vector3.up*(e.size.y*.5f);
+            return Matrix4x4.Translate(pivot)*Matrix4x4.Scale(Vector3.one*scale)*Matrix4x4.Translate(-pivot)*m;
         }
         void PrepareConfetti()
         {
@@ -166,7 +145,10 @@ namespace CatPanda
         }
         void ReleaseToyEffects()
         {
-            if(waveMaterial)Destroy(waveMaterial);
+            landings.Clear();
+            if(stars)Destroy(stars);
+            if(starMaterial)Destroy(starMaterial);
+            if(glossMaterial)Destroy(glossMaterial);
             if(confettiMaterial)Destroy(confettiMaterial);
         }
     }

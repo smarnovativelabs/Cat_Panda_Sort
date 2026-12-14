@@ -48,11 +48,10 @@ namespace CatPanda
         int lastCash=-1;
         int lastSearchBalance=-1,lastMagnetBalance=-1;
         PandaRackRoutes rackRoutes;
-        bool trackingPin;
+        readonly Plane[] guidePlanes=new Plane[6];
+        string rackCaption;
 
-        readonly List<int> nearbySupports=new List<int>(48);
         readonly List<int> nearbyLoose=new List<int>(256);
-        readonly Dictionary<int,Vector3> pickupFeet=new Dictionary<int,Vector3>();
         int ActiveItem()=>floor.SelectedId;
         int Variant(int id)=>floor.ToyType(id);
         bool IsLoose(int id)=>id>=0&&floor.ToyState(id)==PandaDisplayState.Loose;
@@ -63,22 +62,27 @@ namespace CatPanda
         }
         void TapFloor(Vector2 point)
         {
-            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled)return;
+            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||training!=Lesson.None)return;
             ReadAim(view.ScreenPointToRay(point),out int rack,out int toy);
             ReadAim(out int aimed,out int nearer);
-            if(toy<0 && rack>=0 && rack==aimed && nearer<0 && floor.CanPlace(ActiveItem(),rack))
+            if(toy<0 && rack>=0 && rack==aimed && nearer<0 && floor.CanPlace(HeldForRack(ActiveItem(),rack),rack))
             {
                 InteractWith(rack,-1);
                 return;
             }
-            // The toy under the crosshair wins a tap on the look surface, as in Lab Sort.
-            int picked=nearer>=0?nearer:toy;
+            // A direct tap on a highlighted match takes priority over the crosshair.
+            int picked=toy>=0 && Variant(toy)==searchVariant?toy:nearer>=0?nearer:toy;
             if(picked>=0)InteractWith(-1,picked);
         }
-        void Interact()=>InteractWith(aimingRack,aimingToy);
+        void Interact()
+        {
+            ReadAim(out int rack,out int toy);
+            InteractWith(rack,toy);
+        }
         void InteractWith(int rack,int toy)
         {
             if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled)return;
+            if(training!=Lesson.None && !LessonReady)return;
             if(training!=Lesson.None && !(training==Lesson.Pick && toy>=0 && toy==lessonToy) &&
                !(training==Lesson.Place && rack>=0 && rack==lessonRack && toy<0))return;
             int id=ActiveItem();
@@ -92,12 +96,12 @@ namespace CatPanda
             int picked=toy;var start=world.ToyCenter(picked);var from=floor.DisplayRotation(picked);
             float pickupScale=world.PickupScale(picked);
             if(!floor.Pick(picked)){Reject("Toy unavailable");return;}
-            pickupFeet[picked]=transform.position;
             int type=Variant(picked);StartFlight(picked,type,FlightKind.Pick,start,from,pickupScale,Vector3.zero,Quaternion.identity,1);
             aimingToy=-1;Play(pickClip,.65f);Feedback?.Invoke("pick",type,1);OnInventoryChanged();
         }
         void Place(int id,int rack)
         {
+            id=HeldForRack(id,rack);
             var placement=floor.Placement(id,rack);
             if(placement!=PandaPlacement.Allowed)
             {
@@ -109,10 +113,34 @@ namespace CatPanda
                 Reject(PlacementMessage(placement),wrongRack?wrongRackClip:rejectClip);return;
             }
             bool newBinding=floor.RackType(rack)<0;
+            int index=0;
+            void Present(int placed,bool completed,int matching)
+            {
+                float interval=Mathf.Min(.14f,1.5f/Mathf.Max(1,matching-1));
+                ShowPlacement(placed,rack,index*interval,newBinding && index==0,completed);
+                index++;
+            }
+            if(Stock!=null)Stock.PlaceMatching(id,rack,Present);
+            else if(floor.Place(id,rack,out bool completed))Present(id,completed,1);
+            else {Reject("Rack unavailable");return;}
+            OnInventoryChanged();
+        }
+        int HeldForRack(int selected,int rack)
+        {
+            if(Stock==null || rack<0 || selected<0)return selected;
+            int type=floor.RackType(rack);
+            if(type<0 || Variant(selected)==type)return selected;
+            for(int i=floor.InventoryCount-1;i>=0;i--)
+            {
+                int held=Stock.HeldAt(i);
+                if(Variant(held)==type)return held;
+            }
+            return selected;
+        }
+        void ShowPlacement(int id,int rack,float delay,bool newBinding,bool completed)
+        {
             int type=Variant(id);HandPose(type,out var start,out var from,out float scale);
-            if(!floor.Place(id,rack,out bool completed)){Reject("Rack unavailable");return;}
-            pickupFeet.Remove(id);
-            StartFlight(id,type,FlightKind.Place,start,from,scale,world.ToyCenter(id),floor.DisplayRotation(id),1,0,completed);
+            StartFlight(id,type,FlightKind.Place,start,from,scale,world.ToyCenter(id),floor.DisplayRotation(id),1,delay,completed);
             Feedback?.Invoke("place",type,1);
             if(newBinding)Feedback?.Invoke("rack_assigned",type,rack);
             if(completed){Notify("Rack complete");Feedback?.Invoke("rack_complete",type,rack);}
@@ -126,7 +154,6 @@ namespace CatPanda
                 if(milestone!=null)Feedback?.Invoke("sorting_milestone",type,Stock.PlacedCount);
             }
             if(floor.PlacedCount==floor.ToyCount)Feedback?.Invoke("floor_complete",type,floor.PlacedCount);
-            OnInventoryChanged();
         }
         static string PlacementMessage(PandaPlacement placement)
         {
@@ -150,111 +177,13 @@ namespace CatPanda
             if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||!AllowsLesson(Lesson.Place))return;
             int id=ActiveItem();if(id<0){Reject("Pick a toy first");return;}
             int type=Variant(id);HandPose(type,out var start,out var from,out float scale);
-            foreach(var flight in flights)
-            {
-                if(flight.id!=id)continue;
-                start=flight.visual.position;from=flight.visual.rotation;scale=flight.visual.localScale.x;
-                break;
-            }
-            if(!FindDropPose(id,start,out var landing,out int support) || !floor.Drop(id,landing.position,landing.rotation,support))
+            if(!TryThrow(id,start,from,out var path,out var landing,out int support) ||
+               !floor.Drop(id,landing.position,landing.rotation,support))
             {Reject("No room to drop");return;}
-            pickupFeet.Remove(id);
-            StartFlight(id,type,FlightKind.Drop,start,from,scale,landing.position,landing.rotation,1.5f);
+            StartFlight(id,type,FlightKind.Drop,path[0],from,scale,landing.position,landing.rotation,1.5f,dropPath:path);
             aimingToy=-1;Feedback?.Invoke("drop",type,1);
             if(training==Lesson.Pick)lessonToy=id;
             OnInventoryChanged();
-        }
-        bool FindDropPose(int id,Vector3 hand,out Pose landing,out int support)
-        {
-            var size=Dimensions(Variant(id))*1.5f;
-            support=-1;
-            var home=new Pose(floor.DisplayCenter(id),floor.DisplayRotation(id));
-            var forward=transform.forward;
-            var offset=Vector3.ProjectOnPlane(home.position-transform.position,Vector3.up);
-            bool withinReach=(home.position-view.transform.position).sqrMagnitude<=3.75f*3.75f;
-            bool stationary=pickupFeet.TryGetValue(id,out var feet) && Vector3.ProjectOnPlane(feet-transform.position,Vector3.up).sqrMagnitude<.35f*.35f;
-            bool nearHome=stationary && withinReach &&
-                Vector3.Dot(offset,forward)>.24f;
-            if(nearHome && floor.CanReturnToPickup(id) && DropPathClear(hand,home.position,size))
-            {
-                landing=home;
-                return true;
-            }
-
-            var front=transform.position+forward*.95f;
-            var rotation=Quaternion.Euler(0,yaw+180f,0);
-            bool TryCandidate(Vector3 position,Quaternion facing,out Pose pose)
-            {
-                pose=default;
-                if(!world.TryDropPoint(position,size,facing,out var centre))
-                {
-                    facing*=Quaternion.Euler(0,90,0);
-                    if(!world.TryDropPoint(position,size,facing,out centre))return false;
-                }
-                if(!DropPathClear(hand,centre,size))return false;
-                pose=new Pose(centre,facing);return true;
-            }
-            if(nearHome && TryCandidate(home.position,home.rotation,out landing))return true;
-            if(TryCandidate(front,rotation,out landing))return true;
-            for(int ring=1;ring<=6;ring++)
-            {
-                int samples=ring*6;
-                for(int n=0;n<samples;n++)
-                {
-                    float angle=n*(2*Mathf.PI/samples);
-                    var delta=(forward*Mathf.Cos(angle)+transform.right*Mathf.Sin(angle))*(ring*.17f);
-                    if(nearHome && TryCandidate(home.position+delta,home.rotation,out landing))return true;
-                    var candidate=front+delta;
-                    if(Vector3.Dot(candidate-transform.position,forward)>.52f && (candidate-transform.position).sqrMagnitude<1.65f*1.65f && TryCandidate(candidate,rotation,out landing))return true;
-                }
-            }
-            if(Stock!=null && TryPileDrop(id,hand,size,rotation,out landing,out support))return true;
-            support=-1;landing=default;return false;
-        }
-        bool TryPileDrop(int id,Vector3 hand,Vector3 size,Quaternion rotation,out Pose landing,out int support)
-        {
-            var feet=transform.position;var forward=transform.forward;
-            world.NearbyPileSupports(feet,forward,size.magnitude*.5f+Stock.LargestLooseRadius,nearbySupports,nearbyLoose);
-            // Prefer a visible landing down the centre of the aisle. Against shelving,
-            // try the stable edges of each plush before using an open spot to the side.
-            for(int pass=0;pass<3;pass++)
-            {
-                foreach(int candidate in nearbySupports)
-                {
-                    var center=floor.DisplayCenter(candidate);
-                    var dimensions=Dimensions(Variant(candidate));
-                    float step=.38f*Mathf.Min(dimensions.x,dimensions.z);
-                    int first=pass==1?1:0;
-                    int last=pass==0?0:8;
-                    for(int sample=first;sample<=last;sample++)
-                    {
-                        float angle=(sample-1)*Mathf.PI*.25f;
-                        var point=sample==0?center:center+(forward*Mathf.Cos(angle)+transform.right*Mathf.Sin(angle))*step;
-                        var delta=Vector3.ProjectOnPlane(point-feet,Vector3.up);
-                        float ahead=Vector3.Dot(delta,forward);
-                        if(delta.sqrMagnitude>1.65f*1.65f || ahead<.28f)continue;
-                        bool inFront=ahead>.50f && ahead*ahead>delta.sqrMagnitude*.36f;
-                        if((pass<2)!=inFront)continue;
-                        if(!Stock.TryPileLanding(id,point,rotation,nearbyLoose,out landing,out support))continue;
-                        if(world.DropRoomClear(landing.position,size,rotation) && DropPathClear(hand,landing.position,size))return true;
-                    }
-                }
-            }
-            support=-1;landing=default;return false;
-        }
-        bool DropPathClear(Vector3 hand,Vector3 target,Vector3 size)
-        {
-            if((target-view.transform.position).sqrMagnitude>3.75f*3.75f)return false;
-            var separation=Vector3.ProjectOnPlane(target-transform.position,Vector3.up);
-            float clearance=controller.radius+.5f*Mathf.Max(size.x,size.z);
-            if(separation.sqrMagnitude<clearance*clearance)return false;
-            var path=target-hand;float distance=path.magnitude;
-            if(distance<.01f)return true;
-            float radius=Mathf.Min(.10f,size.x*.28f);
-            int count=Physics.SphereCastNonAlloc(hand,radius,path/distance,obstacleHits,distance,~0,QueryTriggerInteraction.Ignore);
-            if(count==obstacleHits.Length)return false;
-            for(int i=0;i<count;i++)if(!obstacleHits[i].transform.IsChildOf(transform))return false;
-            return true;
         }
         bool TryBoosterTarget(out int type,out int rack)
         {
@@ -269,30 +198,37 @@ namespace CatPanda
             if(type>=0)return true;
             Reject("Aim at a stocked rack");return false;
         }
+        bool NeedsCash(string booster,int price)
+        {
+            if(Stock==null || Stock.SupplyBalance(booster)>0 || Stock.SupplyBalance("Cash")>=price)return false;
+            CashRequired?.Invoke(price);return true;
+        }
         void Search()
         {
-            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||!AllowsLesson(Lesson.Search))return;
+            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||training!=Lesson.None)return;
             if(searchVariant>=0 && Time.unscaledTime<searchUntil){Notify("Search already active");return;}
             if(!TryBoosterTarget(out int type,out int rack))return;
             if(floor.NearestLoose(type,transform.position)<0){Reject("No loose matches");return;}
+            if(NeedsCash("Search",PandaFloor.SearchPrice))return;
             if(!floor.UseSearch(type,rack)){Reject("Search unavailable");return;}
             searchVariant=type;searchUntil=Time.unscaledTime+30f;nextGuide=0;
             Feedback?.Invoke("search",type,1);Play(searchClip,.72f);RefreshHud(true);
         }
         void Magnet()
         {
-            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||!AllowsLesson(Lesson.Magnet))return;
+            if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||training!=Lesson.None)return;
             if(!TryBoosterTarget(out int type,out int rack))return;
             if(floor.InventoryCount>=floor.InventoryCapacity){Reject("Inventory full");return;}
+            if(floor.NearestLoose(type,transform.position)<0){Reject("No loose matches");return;}
+            if(NeedsCash("Magnet",PandaFloor.MagnetPrice))return;
             catches.Clear();
             if(!floor.UseMagnet(type,catches,rack)||catches.Count==0){Reject("No available matches");return;}
-            foreach(var item in catches)pickupFeet[item.id]=transform.position;
+            foreach(var item in catches)StopFlight(item.id);
             int shown=0;
             foreach(var item in catches)
             {
-                var screen=view.WorldToViewportPoint(item.center);
-                if(screen.z<=view.nearClipPlane||screen.x<-.15f||screen.x>1.15f||screen.y<-.15f||screen.y>1.15f)continue;
-                StartFlight(item.id,type,FlightKind.Magnet,item.center,item.rotation,1.5f,Vector3.zero,Quaternion.identity,1,shown*.055f);
+                // Keep a source bearing for every catch, even behind shelves or behind the camera.
+                StartFlight(item.id,type,FlightKind.Magnet,item.center,item.rotation,1.5f,Vector3.zero,Quaternion.identity,1,shown*.095f);
                 if(++shown==6)break;
             }
             ShowMessage("+"+catches.Count+"  "+T(floor.DisplayName(type)));Play(magnetClip,.8f);Tap();
@@ -301,45 +237,42 @@ namespace CatPanda
         void UpdateGuide()
         {
             int active=ActiveItem();
-            guideRack=-1;trackingPin=false;
+            guideRack=-1;
             nearestSearch=searchVariant>=0?floor.NearestLoose(searchVariant,transform.position):-1;
             if(searchVariant>=0 && nearestSearch<0)searchVariant=-1;
-            if(active>=0 && ShowRackRoute(active))
+            if(active>=0 && SelectGuideRack(active))
             {
-                if(nearestSearch>=0 && rideRack<0)ShowBearing(world.ToyCenter(nearestSearch),T("Search")+" · "+T(floor.DisplayName(searchVariant)));
+                UpdateRackMarker();
+                if(nearestSearch>=0 && rideRack<0)ShowBearing(world.ToyCenter(nearestSearch),T("Search")+" · "+T(floor.DisplayName(searchVariant)),true);
+                else hud.SearchDirection.text="";
                 return;
             }
+            hud.SearchDirection.text="";
             hud.HideGuideMarker();
             if(training==Lesson.Pick && lessonToy>=0 && !LessonReady){ShowBearing(world.ToyCenter(lessonToy),T(floor.DisplayName(Variant(lessonToy))));return;}
             if(nearestSearch>=0)ShowBearing(world.ToyCenter(nearestSearch),T(floor.DisplayName(searchVariant)));
             else hud.Direction.text="";
         }
-        bool ShowRackRoute(int active)
+        bool SelectGuideRack(int active)
         {
-            if(rideRack<0 && aimingToy<0 && (lessonRack<0 || aimingRack==lessonRack) && floor.CanPlace(active,aimingRack))
+            rackCaption=T("Rack");
+            int fixedRack=rideRack>=0?rideRack:lessonRack;
+            if(fixedRack<0 && aimingToy<0 && floor.CanPlace(active,aimingRack))
             {
                 guideRack=aimingRack;
-                if(!ShowArrival(aimingRack,active))ShowBearingToRack(aimingRack,active);
                 return true;
             }
-            if(!PrepareRackRoute(active,rideRack>=0?rideRack:lessonRack))return false;
-            var player=transform.position;
-            if(!rackRoutes.TryWaypoint(player,out var rack,out var step,out float left,out bool arrived))return false;
-            var delta=step-player;delta.y=0;
-            if(delta.sqrMagnitude>.04f)
+            int target=fixedRack>=0?fixedRack:floor.ChooseRack(active,transform.position);
+            if(!floor.CanPlace(active,target))return false;
+            guideRack=target;
+            // The grid chooses a reachable destination and walking distance. The HUD
+            // always points at that rack, even when the next turn goes the other way.
+            if(!RackInReach(target) && PrepareRackRoute(active,fixedRack) &&
+                rackRoutes.TryWaypoint(transform.position,out int rack,out _,out float left,out bool arrived))
             {
-                int n=Physics.SphereCastNonAlloc(player+Vector3.up*.85f,.22f,delta.normalized,
-                    obstacleHits,delta.magnitude,~0,QueryTriggerInteraction.Ignore);
-                for(int i=0;i<n;i++)if(!obstacleHits[i].transform.IsChildOf(transform))return false;
+                guideRack=rack;
+                if(!arrived)rackCaption+="   "+Mathf.CeilToInt(left)+" m";
             }
-            guideRack=rack;
-            var sign=world.RackPosition(rack);
-            if(arrived && ShowArrival(rack,active))return true;
-            if(arrived){delta=sign-player;delta.y=0;}
-            float angle=Vector3.SignedAngle(transform.forward,delta,Vector3.up);
-            hud.GuideMarker(new Vector2(.5f,.74f),90-angle,false,world.Portrait(Variant(active)));
-            string label=arrived?T("Rack"):T("Rack")+"   "+Mathf.CeilToInt(left)+" m";
-            if(hud.Direction.text!=label)hud.Direction.text=label;
             return true;
         }
         bool PrepareRackRoute(int active,int target)
@@ -353,35 +286,73 @@ namespace CatPanda
             rackRoutes.Prepare(floor,active,target);
             return true;
         }
-        void ShowBearingToRack(int rack,int active)
+        bool RackInReach(int rack)
         {
-            var delta=world.RackPosition(rack)-transform.position;delta.y=0;
-            float angle=Vector3.SignedAngle(transform.forward,delta,Vector3.up);
-            hud.GuideMarker(new Vector2(.5f,.74f),90-angle,false,world.Portrait(Variant(active)));
-            hud.Direction.text=T("Rack");
+            var center=world.GetRackBounds(rack).center;
+            var delta=center-view.transform.position;
+            if(delta.sqrMagnitude>3.5f*3.5f)return false;
+            if(!floor.IsIslandBin(rack) && Vector3.Dot(transform.position-center,floor.RackRotation(rack)*Vector3.forward)<0)return false;
+            var ray=new Ray(view.transform.position,delta.normalized);
+            ReadAim(ray,out int hit,out int toy);
+            return hit==rack && toy<0;
         }
-        bool ShowArrival(int rack,int active)
+        void UpdateRackMarker()
         {
-            if(!VisiblePin(world.RackPinTip(rack,view.transform.position),out var anchor))return false;
-            guideRack=rack;trackingPin=true;
-            hud.GuideMarker(anchor,0,true,world.Portrait(Variant(active)));
-            hud.Direction.text="";
-            return true;
+            int active=ActiveItem();
+            if(guideRack<0 || active<0)return;
+            var bounds=world.GetRackBounds(guideRack);
+            var eye=view.transform.position;
+            // Frustum visibility deliberately ignores walls, other shelves and reach.
+            // A low placement camera can see the shelf with the entire sign cropped.
+            var sign=view.WorldToViewportPoint(world.RackPosition(guideRack));
+            float inset=Mathf.Min(Mathf.Min(sign.x,1-sign.x),Mathf.Min(sign.y,1-sign.y));
+            bool boardVisible=sign.z>=view.nearClipPlane && sign.z<=view.farClipPlane && inset>=0;
+            if(!boardVisible)GeometryUtility.CalculateFrustumPlanes(view,guidePlanes);
+            if(boardVisible || GeometryUtility.TestPlanesAABB(guidePlanes,bounds))
+            {
+                // Shift the tip onto the shelf as its board leaves the screen.
+                var shelf=bounds.center+Vector3.up*bounds.extents.y*.55f;
+                var tip=boardVisible?Vector3.Lerp(shelf,world.RackPinTip(guideRack,eye),
+                    Mathf.SmoothStep(0,1,inset/.14f)):shelf;
+                var pixel=view.WorldToScreenPoint(tip);
+                if(!boardVisible)pixel.x=VisibleShelfMidpoint(bounds,tip.y,pixel.x);
+                hud.GuideMarker(hud.PinAnchor(pixel),0,true,world.Portrait(Variant(active)));
+                hud.Direction.text="";
+                return;
+            }
+            var center=view.WorldToScreenPoint(bounds.center);
+            var delta=(Vector2)center-hud.ArrowOrigin;
+            float heading=Vector3.SignedAngle(Vector3.ProjectOnPlane(view.transform.forward,Vector3.up),
+                Vector3.ProjectOnPlane(bounds.center-eye,Vector3.up),Vector3.up);
+            float rotation=center.z>0?Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg:90-heading;
+            hud.GuideMarker(PandaPlayerHud.ArrowAnchor,rotation,false,null);
+            if(hud.Direction.text!=rackCaption)hud.Direction.text=rackCaption;
         }
-        bool VisiblePin(Vector3 point,out Vector2 anchor)
+        float VisibleShelfMidpoint(Bounds bounds,float height,float fallback)
         {
-            var screen=view.WorldToScreenPoint(point);
-            var safe=Screen.safeArea;
-            anchor=new Vector2((screen.x-safe.xMin)/Mathf.Max(1,safe.width),(screen.y-safe.yMin)/Mathf.Max(1,safe.height));
-            return screen.z>0 && anchor.x>.05f && anchor.x<.95f && anchor.y>.08f && anchor.y<.92f;
+            // Keep the pin over the visible strip of shelf instead of sticking it
+            // to the edge of the screen when the board has left the frame.
+            var area=Screen.safeArea;
+            float left=area.xMax,right=area.xMin;
+            var min=bounds.min;
+            var max=bounds.max;
+            for(int i=0;i<4;i++)
+            {
+                var corner=view.WorldToScreenPoint(new Vector3((i&1)==0?min.x:max.x,height,(i&2)==0?min.z:max.z));
+                if(corner.z<view.nearClipPlane)continue;
+                left=Mathf.Min(left,corner.x);
+                right=Mathf.Max(right,corner.x);
+            }
+            return right>left?.5f*(Mathf.Max(area.xMin,left)+Mathf.Min(area.xMax,right)):fallback;
         }
-        void ShowBearing(Vector3 target,string label)
+        void ShowBearing(Vector3 target,string label,bool secondary=false)
         {
             var delta=target-transform.position;delta.y=0;
             float angle=Vector3.SignedAngle(transform.forward,delta,Vector3.up);
             string arrow=Mathf.Abs(angle)<16?"↑":Mathf.Abs(angle)>150?"↓":angle<0?"←":"→";
             string text=arrow+"   "+label+"   "+Mathf.RoundToInt(delta.magnitude)+" m";
-            if(hud.Direction.text!=text)hud.Direction.text=text;
+            var caption=secondary?hud.SearchDirection:hud.Direction;
+            if(caption.text!=text)caption.text=text;
         }
         void OnInventoryChanged()
         {
@@ -411,19 +382,27 @@ namespace CatPanda
                 string name=id>=0?T(floor.DisplayName(Variant(id))):T("Empty hands");
                 hud.Inventory.text=name;
                 hud.Collected.text=T("Collected Items")+"   "+floor.InventoryCount+" / "+floor.InventoryCapacity;
-                hud.SelectedCard.gameObject.SetActive(id>=0);hud.DropControl.gameObject.SetActive(id>=0);hud.RideControl.gameObject.SetActive(id>=0 && training==Lesson.None && rideRack<0);
-                hud.Portrait.sprite=id>=0?world.Portrait(Variant(id)):null;hud.Portrait.enabled=hud.Portrait.sprite;
+                hud.SelectedCard.gameObject.SetActive(id>=0);hud.DropControl.gameObject.SetActive(id>=0);
+                hud.RideControl.gameObject.SetActive(ShowRideButton);
+                hud.RidePortrait.sprite=hud.Portrait.sprite=id>=0?world.Portrait(Variant(id)):null;
+                hud.RidePortrait.enabled=hud.Portrait.enabled=hud.Portrait.sprite;
                 lastId=id;lastInventory=floor.InventoryCount;lastCapacity=floor.InventoryCapacity;
             }
             if(force||lastPlaced!=floor.PlacedCount||lastTotal!=floor.ToyCount)
             {
+                if(lastPlaced>=0 && floor.PlacedCount>lastPlaced)
+                {
+                    PandaSkin.Pulse(hud.Progress.rectTransform);
+                    if(floor.PlacedCount/PandaFloor.ShortGoalSize>lastPlaced/PandaFloor.ShortGoalSize)
+                        PandaSkin.Pulse(hud.GoalCard);
+                }
                 hud.Progress.text=T("SORTED")+"   "+floor.PlacedCount.ToString("N0")+" / "+floor.ToyCount.ToString("N0");
                 float progress=floor.ToyCount==0?0:(float)floor.PlacedCount/floor.ToyCount;
                 hud.PlaceFill.rectTransform.anchorMax=new Vector2(progress,1);
                 int goal=floor.PlacedCount%PandaFloor.ShortGoalSize;
                 bool finished=floor.PlacedCount==floor.ToyCount;
-                hud.Goal.text=finished?T("SHORT GOALS COMPLETE"):T("SHORT GOAL")+"  "+goal+" / "+PandaFloor.ShortGoalSize;
-                hud.GoalFill.rectTransform.anchorMax=new Vector2(finished?1:(float)goal/PandaFloor.ShortGoalSize,1);
+                hud.Goal.text=finished?T("SHORT GOALS COMPLETE"):T("Sort new items")+"\n"+goal+" / "+Mathf.Min(PandaFloor.ShortGoalSize,floor.ToyCount-floor.PlacedCount+goal);
+                hud.GoalFill.rectTransform.anchorMax=new Vector2(finished?1:(float)goal/Mathf.Min(PandaFloor.ShortGoalSize,floor.ToyCount-floor.PlacedCount+goal),1);
                 hud.Empty.text=floor.ToyCount>0&&floor.PlacedCount==floor.ToyCount?T("Floor complete"):"";
                 lastPlaced=floor.PlacedCount;lastTotal=floor.ToyCount;
             }
@@ -440,7 +419,7 @@ namespace CatPanda
                 if(force||magnets!=lastMagnetBalance)hud.SetBoosterCount(hud.MagnetBalance,magnets);
                 lastSearchBalance=searches;lastMagnetBalance=magnets;
             }
-            var placement=floor.Placement(id,aimingRack);
+            var placement=floor.Placement(HeldForRack(id,aimingRack),aimingRack);
             int targetToy=aimingToy>=0?aimingToy:aimingStock;
             if(force||lastToy!=targetToy||lastRack!=aimingRack||lastSelected!=id||lastPlacement!=placement)
             {
@@ -450,7 +429,12 @@ namespace CatPanda
                 lastToy=targetToy;lastRack=aimingRack;lastSelected=id;lastPlacement=placement;
             }
             int left=searchVariant<0?-1:Mathf.CeilToInt(searchUntil-Time.unscaledTime);
-            if(force||left!=lastSearchSeconds){hud.Search.text=T("Search")+(left>=0?"  "+left+"s":"");lastSearchSeconds=left;}
+            if(force||left!=lastSearchSeconds)
+            {
+                hud.Search.text=T("Search")+(left>=0?"  "+left+"s":"");
+                if(left>=0 && lastSearchSeconds<0)PandaSkin.Pulse(hud.Search.rectTransform);
+                lastSearchSeconds=left;
+            }
         }
     }
 }

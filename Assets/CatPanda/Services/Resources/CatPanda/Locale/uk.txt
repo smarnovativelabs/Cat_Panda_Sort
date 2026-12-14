@@ -484,3 +484,10 @@ Aim at a stocked rack	Наведи приціл на полицю з іграш�
 Move with the joystick.	Рухайся джойстиком.
 Swipe right side to look.	Проведи пальцем справа, щоб озирнутися.
 Run to rack	Бігти до полиці
+WELCOME	ВІТАЄМО
+Welcome to Cat Panda Sort!	Вітаємо в Cat Panda Sort!
+Pick up the scattered toys and put matching toys together on each shelf.	Збери розкидані іграшки й постав однакові на одну полицю.
+Tap anywhere to continue	Торкнися екрана, щоб продовжити
+Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Біжи до потрібного стелажа. Після прибуття спишеться {0}.
+More cash needed	Не вистачає
+Loading	Завантаження

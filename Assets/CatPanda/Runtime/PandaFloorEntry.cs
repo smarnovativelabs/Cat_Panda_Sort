@@ -69,6 +69,8 @@ namespace CatPanda
             var firstView=Floor.PlayerPosition+Vector3.up*PandaPlayer.EyeHeight;
             if(PandaBoot.Active)yield return World.PrepareFirstView(Floor,firstView);
             else World.Begin(Floor,firstView);
+            // Journalled receipts also seed returning players once, without changing earlier cash debits on replay.
+            Floor.GrantStarterBoosters();
             Player.Begin(Floor,World,View);
             Ready=World.FirstViewReady;
             if(!PandaBoot.Active){SceneVisible();StartControls();}
@@ -108,6 +110,7 @@ namespace CatPanda
             if(Playable && Time.unscaledTime>=nextPoseSave)
             {
                 nextPoseSave=Time.unscaledTime+3f;SavePose();
+                if(Time.unscaledTime-Player.LastControlTime>=2f)Floor.CompactIfNeeded();
             }
         }
         void SavePose()
@@ -115,11 +118,16 @@ namespace CatPanda
             if(!Playable||Floor==null||!Player||!View)return;
             Floor.RememberPlayer(Player.transform.position,Player.LookAngles);
         }
-        void OnApplicationPause(bool paused){if(paused)SavePose();}
-        void OnApplicationQuit(){SavePose();}
+        void SaveBeforeLeaving()
+        {
+            SavePose();
+            Floor?.CompactIfNeeded();
+        }
+        void OnApplicationPause(bool paused){if(paused)SaveBeforeLeaving();}
+        void OnApplicationQuit(){SaveBeforeLeaving();}
         void OnDestroy()
         {
-            SavePose();PandaServices.LanguageChanged-=RefreshSigns;
+            SaveBeforeLeaving();PandaServices.LanguageChanged-=RefreshSigns;
             if(Player)PandaServices.Unbind(Player);
             Floor?.Dispose();
         }

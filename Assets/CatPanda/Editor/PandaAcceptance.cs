@@ -34,6 +34,7 @@ namespace CatPanda.Editor
                 CheckGroundPiles(bytes);
                 CheckPickupSpace(bytes,Path.Combine(folder,"pickup-space.bin"));
                 CheckPileDrop(bytes,Path.Combine(folder,"pile-drop.bin"));
+                CheckBatchPlacement(bytes,Path.Combine(folder,"batch.bin"));
                 CheckRackLimit(bytes,Path.Combine(folder,"rack-limit.bin"));
                 CheckRackBoosters(bytes,Path.Combine(folder,"rack-boosters.bin"));
                 CheckPriorFloorDrop(bytes,Path.Combine(folder,"old-floor-drop.bin"),0xcf);
@@ -42,6 +43,7 @@ namespace CatPanda.Editor
                 SortAll(bytes,null,161803);
                 CheckBoosterRecovery(bytes,rewardJournal);
                 CheckStore(bytes,storeJournal);
+                PandaSnapshotAcceptance.Check(bytes,sortJournal,folder);
                 Debug.Log("PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6860 unique toys and rack slots | 219 vertical shelves and 25 quotas | completed-floor reload | truncated last transaction recovered | search 6/magnet 30 | three cash bundles, prorated slot cap and duplicate grants verified");
             }
             finally
@@ -51,6 +53,88 @@ namespace CatPanda.Editor
                 if(File.Exists(storeJournal))File.Delete(storeJournal);
                 if(Directory.GetFileSystemEntries(folder).Length==0)Directory.Delete(folder);
             }
+        }
+        internal static void RequireOneRecord(string path,long offset)
+        {
+            using(var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite))
+            using(var reader=new BinaryReader(input))
+            {
+                input.Position=offset;
+                // Each journal record has a two-byte length and four-byte checksum.
+                int size=reader.ReadUInt16();
+                Require(size>0 && input.Length==offset+6+size,"Expected one complete save record per Place press.");
+            }
+        }
+        static void CheckBatchPlacement(byte[] layout,string path)
+        {
+            try
+            {
+                var ids=new List<int>();
+                int other=-1;
+                long before;
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    // Type 1 fills twelve slots. Leave two for an overflowing second press.
+                    for(int id=0;id<floor.ToyCount;id++)
+                    {
+                        if(floor.ToyType(id)==1)ids.Add(id);
+                        else other=id;
+                    }
+                    for(int i=0;i<10;i++)Require(floor.Pick(ids[i]),"Batch pickup failed.");
+                    floor.CycleHeld();
+                    before=new FileInfo(path).Length;
+                    int shown=0;
+                    int count=floor.PlaceMatching(floor.SelectedId,0,(id,complete,matches)=>{
+                        Require(id==ids[shown==0?0:10-shown] && !complete && matches==10,"Wrong flight order.");
+                        shown++;
+                        Require(floor.PlacedCount==shown && floor.LastGoalBonus==(shown==10?2:0),"Wrong per-toy goal.");
+                    });
+                    Require(count==10 && shown==10 && floor.InventoryCount==0 && floor.SupplyBalance("Cash")==202,
+                        "Ten-toy placement did not award the first-ten bonus exactly once.");
+                    RequireOneRecord(path,before);
+                }
+                byte[] good=File.ReadAllBytes(path);
+                // Interrupt the single transaction after most of the IDs reached disk.
+                using(var file=File.OpenWrite(path))file.SetLength(good.Length-1);
+                using(var floor=new PandaFloor(layout,path))
+                    Require(new FileInfo(path).Length==before && floor.InventoryCount==10 && floor.SelectedId==ids[0] &&
+                        floor.RackFilled(0)==0 && floor.PlacedCount==0 && floor.SupplyBalance("Cash")==200,
+                        "A torn batch applied partial placement or cash.");
+                File.WriteAllBytes(path,good);
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(floor.PlacedCount==10 && floor.RackFilled(0)==10 && floor.InventoryCount==0 &&
+                        floor.SupplyBalance("Cash")==202,"Batch did not survive reload.");
+                    for(int i=0;i<10;i++)Require(floor.ItemRack(ids[i])==0,"Missing saved toy.");
+                    Require(floor.Pick(ids[10]) && floor.Pick(ids[11]) && floor.Pick(ids[12]) && floor.Pick(other),
+                        "Mixed inventory setup failed.");
+                    before=new FileInfo(path).Length;
+                    Require(floor.PlaceMatching(other,0)==0 && floor.PlaceMatching(ids[10],1)==0 &&
+                        new FileInfo(path).Length==before,"Invalid placement wrote a record.");
+                    Require(floor.PlaceMatching(ids[10],0)==2 && floor.RackFilled(0)==floor.RackSlots(0) &&
+                        floor.SelectedId==other && floor.InventoryCount==2,"Overflow or selection lost.");
+                    RequireOneRecord(path,before);
+                }
+                using(var floor=new PandaFloor(layout,path))
+                {
+                    Require(floor.PlacedCount==12 && floor.InventoryCount==2 && floor.SelectedId==other &&
+                        floor.ItemRack(ids[10])==0 && floor.ItemRack(ids[12])==0 && floor.CanPlace(ids[11],1) &&
+                        floor.SupplyBalance("Cash")==203,"Partial batch or rack completion bonus replay failed.");
+                    before=new FileInfo(path).Length;
+                    Require(floor.PlaceMatching(ids[11],1)==1 && floor.InventoryCount==1,"Single place regression.");
+                    RequireOneRecord(path,before);
+                    Require(floor.Pick(ids[13]) && floor.Pick(ids[14]),"Callback fixture failed.");
+                    var interrupted=new InvalidOperationException("Interrupted placement animation");
+                    try{floor.PlaceMatching(ids[14],1,(id,complete,matches)=>throw interrupted);}
+                    catch(InvalidOperationException ex) when(ex==interrupted){}
+                    Require(floor.RackFilled(1)==3 && floor.InventoryCount==1,"Animation failure interrupted a committed batch.");
+                }
+                using(var floor=new PandaFloor(layout,path))
+                    Require(floor.RackFilled(1)==3 && floor.SelectedId==other && floor.PlacedCount==15,
+                        "Live and restored placement results differ after animation failure.");
+                Debug.Log("PANDA_BATCH_SAVE_PASS | 10 toys in one record, torn batch recovered, 2 free slots, mixed inventory, single place and rewards");
+            }
+            finally{if(File.Exists(path))File.Delete(path);}
         }
         static void CheckPickupSpace(byte[] layout,string path)
         {

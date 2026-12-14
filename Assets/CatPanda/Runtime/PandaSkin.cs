@@ -84,16 +84,41 @@ namespace CatPanda
             DOTween.Sequence().SetTarget(face).SetUpdate(true).SetLink(face.gameObject,LinkBehaviour.KillOnDisable)
                 .Append(face.DOScale(1.06f,.07f)).Append(face.DOScale(1f,.14f).SetEase(Ease.OutCubic));
         }
+        internal static void Pop(RectTransform art,float delay=0)
+        {
+            if(ReducedMotion)return;
+            art.localScale=Vector3.one*.78f;
+            art.DOScale(1f,.26f).SetEase(Ease.OutBack,1.55f).SetDelay(delay)
+                .SetUpdate(true).SetLink(art.gameObject,LinkBehaviour.KillOnDisable);
+        }
+        internal static void LoadingDots(RectTransform area)
+        {
+            bool animate=!ReducedMotion;
+            var sequence=animate?DOTween.Sequence().SetUpdate(true).SetLoops(-1)
+                .SetLink(area.gameObject,LinkBehaviour.KillOnDisable):null;
+            for(int i=0;i<3;i++)
+            {
+                var dot=new GameObject("Dot",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
+                dot.transform.SetParent(area,false);
+                dot.raycastTarget=false;
+                Decorate(dot,"Round");
+                var rt=PandaPlayerHud.Dock(dot.rectTransform,.5f,.5f,(i-1)*33,0,19,19);
+                if(!animate)continue;
+                sequence.Insert(i*.14f,rt.DOAnchorPosY(9,.18f).SetEase(Ease.OutSine))
+                    .Insert(i*.14f+.18f,rt.DOAnchorPosY(0,.18f).SetEase(Ease.InSine));
+            }
+            sequence?.AppendInterval(.32f);
+        }
         internal static Sequence Open(RectTransform panel,CanvasGroup backdrop)
         {
             if(ReducedMotion)return null;
             var finalPosition=panel.anchoredPosition;
-            backdrop.alpha=0;panel.localScale=Vector3.one*.96f;
-            panel.anchoredPosition=finalPosition+Vector2.down*10f;
+            backdrop.alpha=0;panel.localScale=Vector3.one*.93f;
+            panel.anchoredPosition=finalPosition+Vector2.down*16f;
             return DOTween.Sequence().SetUpdate(true).SetLink(backdrop.gameObject,LinkBehaviour.KillOnDisable)
                 .Append(backdrop.DOFade(1f,.16f))
-                .Join(panel.DOScale(1f,.22f).SetEase(Ease.OutCubic))
-                .Join(panel.DOAnchorPos(finalPosition,.22f).SetEase(Ease.OutCubic));
+                .Join(panel.DOScale(1f,.26f).SetEase(Ease.OutBack,1.45f))
+                .Join(panel.DOAnchorPos(finalPosition,.24f).SetEase(Ease.OutCubic));
         }
     }
 

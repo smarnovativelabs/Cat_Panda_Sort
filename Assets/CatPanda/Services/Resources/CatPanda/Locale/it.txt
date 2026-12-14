@@ -474,3 +474,10 @@ Aim at a stocked rack	Mira a uno scaffale con giocattoli
 Move with the joystick.	Muoviti con il joystick.
 Swipe right side to look.	Scorri sul lato destro per guardarti intorno.
 Run to rack	Corri allo scaffale
+WELCOME	BENVENUTO
+Welcome to Cat Panda Sort!	Benvenuto in Cat Panda Sort!
+Pick up the scattered toys and put matching toys together on each shelf.	Raccogli i giocattoli sparsi e metti quelli uguali sullo stesso scaffale.
+Tap anywhere to continue	Tocca lo schermo per continuare
+Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Corri allo scaffale giusto. Paghi {0} all’arrivo.
+More cash needed	Denaro mancante
+Loading	Caricamento

@@ -231,5 +231,6 @@ MonoBehaviour:
   - {fileID: 4613280257476323321, guid: 403852f096e55f51972c036707928e4c, type: 3}
   - {fileID: 3228354295303507227, guid: 403852f096e55f51972c036707928e4c, type: 3}
   paw: {fileID: 5003254842147261880, guid: 403852f096e55f51972c036707928e4c, type: 3}
+  welcomeLogo: {fileID: 2800000, guid: 7219c7caf8e9b5146b89fa1740411771, type: 3}
   silhouette: {fileID: 2100000, guid: 1924e18f9932a694db092bf5ff766812, type: 2}
   impostor: {fileID: 2100000, guid: feb1963da36d17f45b0814435707f681, type: 2}

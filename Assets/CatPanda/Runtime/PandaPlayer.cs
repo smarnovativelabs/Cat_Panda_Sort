@@ -16,15 +16,20 @@ namespace CatPanda
         public Action SettingsRequested;
         public Action CatalogueRequested;
         internal Action CapacityRequested;
-        internal Action<string> StoreRequested;
-        internal void ShowTask(bool visible){if(hud!=null)hud.GoalCard.gameObject.SetActive(visible);}
+        internal Action StoreRequested;
+        internal Action<int> CashRequired;
         internal void UiTap(){Play(buttonClip,.72f);}
+        internal void UiRefill()
+        {
+            Play(placeFollowupClip,.55f);
+            Tap();
+        }
         float lookSpeed=1f,moveSpeed=1f;
         internal void ReadControls()
         {
             lookSpeed=Mathf.Clamp(PlayerPrefs.GetFloat("CatPanda.LookSpeed",1),.5f,1.8f);
             moveSpeed=Mathf.Clamp(PlayerPrefs.GetFloat("CatPanda.MoveSpeed",1),.65f,1.5f);
-            hud?.ApplySizes(PlayerPrefs.GetFloat("CatPanda.JoystickSize",1),PlayerPrefs.GetFloat("CatPanda.ActionSize",1));
+            hud?.ApplySizes(PlayerPrefs.GetFloat("CatPanda.JoystickSize",1),PlayerPrefs.GetFloat("CatPanda.ActionSize",1),training==Lesson.Move);
         }
         internal Action<string> RefillRequested;
         internal float LastControlTime {get; private set;}
@@ -74,7 +79,7 @@ namespace CatPanda
                 completeClip,floorCompleteClip,brushClip,buttonClip,searchClip,magnetClip);
             hud=new PandaPlayerHud(transform,Interact,Cycle,Drop,Search,Magnet,StartRackRide,Settings,ToggleSound,ToggleHaptic,CloseSettings,TapFloor,UiTap);
             hud.OpenCatalogue=()=>CatalogueRequested?.Invoke();
-            hud.OpenStore=()=>StoreRequested?.Invoke(null);
+            hud.OpenStore=()=>StoreRequested?.Invoke();
             hud.OpenRefill=kind=>RefillRequested?.Invoke(kind);
             hud.OpenCapacity=()=>CapacityRequested?.Invoke();
             hud.ToggleInventory=()=>{if(Stock!=null && rideRack<0)hud.ToggleList(Stock,world.Portrait,T,id=>{Stock.SelectHeld(id);OnInventoryChanged();});};
@@ -95,7 +100,7 @@ namespace CatPanda
             if(haptic && isActiveAndEnabled)cues?.Tap();
 #endif
         }
-        void OnEnable(){if(ready){hud.Root.SetActive(true);hud.BlockPads(menuOpen);nextRefresh=0;}}
+        void OnEnable(){if(ready){hud.Root.SetActive(true);hud.BlockPads(menuOpen);nextGuide=nextRefresh=0;}}
         void OnDisable()
         {
             if(!ready)return;
@@ -148,22 +153,20 @@ namespace CatPanda
             ReadAim(view.ViewportPointToRay(new Vector3(.5f,.5f)),out int rack,out int toy,out aimingStock);
             if(toy>=0)lastHoverTime=Time.unscaledTime;
             if(toy<0 && rack<0 && aimingToy>=0 && Time.unscaledTime-lastHoverTime<.07f && IsLoose(aimingToy))toy=aimingToy;
+            if(rack!=aimingRack && rack>=0 && ActiveItem()>=0)nextGuide=0;
             aimingToy=toy;aimingRack=rack;
+            if(training==Lesson.Pick)GuideTutorialPick();
+            if(training==Lesson.Place)GuideTutorialPlacement();
             UpdatePrimaryAction();
-            if(training==Lesson.Pick && !IsLoose(lessonToy))lessonToy=toy;
             if(searchVariant>=0 && Time.unscaledTime>=searchUntil)searchVariant=-1;
             if(Input.GetKeyDown(KeyCode.E) || (Cursor.lockState==CursorLockMode.Locked && Input.GetMouseButtonDown(0)))Interact();
             if(Input.GetKeyDown(KeyCode.Q))Drop();
             if(Input.GetKeyDown(KeyCode.R))Search();
             if(Input.GetKeyDown(KeyCode.F))Magnet();
             if(Input.GetKeyDown(KeyCode.Tab)||Mathf.Abs(Input.mouseScrollDelta.y)>.01f)Cycle();
-            UpdateSlotPreview();
             if(Time.unscaledTime>=nextGuide){UpdateGuide();nextGuide=Time.unscaledTime+.16f;}
-            else if(trackingPin && (ActiveItem()<0 || !ShowArrival(guideRack,ActiveItem())))
-            {
-                hud.HideGuideMarker();nextGuide=0;
-            }
-            world.Highlight(training==Lesson.Pick?lessonToy:aimingToy>=0?aimingToy:aimingStock,guideRack>=0?guideRack:aimingRack,searchVariant);
+            UpdateSlotPreview();
+            world.Highlight(training==Lesson.Pick?lessonToy:aimingToy>=0?aimingToy:aimingStock,guideRack,searchVariant);
             if(Time.unscaledTime>=messageUntil)hud.Toast.text="";
             if(Time.unscaledTime>=nextRefresh){RefreshHud(false);nextRefresh=Time.unscaledTime+.12f;}
         }
@@ -200,7 +203,7 @@ namespace CatPanda
                 world.SetSlotPreview(f.id,floor.ItemRack(f.id),new Pose(f.target,f.to));
                 return;
             }
-            int held=ActiveItem();
+            int held=HeldForRack(ActiveItem(),aimingRack);
             if(!menuOpen && aimingToy<0 && (lessonRack<0 || lessonRack==aimingRack) && floor.TryPlacementPose(held,aimingRack,out var pose))
             {
                 world.SetSlotPreview(held,aimingRack,pose);
@@ -213,6 +216,7 @@ namespace CatPanda
             if(!ready)return;
             if(Stock!=null)hud.ShowCashChanges(Stock.SupplyBalance("Cash"));
             UpdatePlacementView();
+            if(!menuOpen && guideRack>=0)UpdateRackMarker();
             UpdateVisuals();
         }
         void Move()
@@ -276,7 +280,7 @@ namespace CatPanda
             if(open)EndRackRide();
             menuOpen=open;hud.BlockPads(open);
             if(open)ResetPlacementView();
-            if(open){hud.HideInventory();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;world.Highlight(-1,-1,-1);world.SetSlotPreview(-1,-1,Pose.identity);hud.HideGuideMarker();hud.Direction.text="";}
+            if(open){hud.HideInventory();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;world.Highlight(-1,-1,-1);world.SetSlotPreview(-1,-1,Pose.identity);hud.HideGuideMarker();hud.Direction.text=hud.SearchDirection.text="";}
             else nextGuide=0;
         }
         void CloseSettings(){hud.SettingsPanel.SetActive(false);SetMenu(false);RefreshHud(true);}

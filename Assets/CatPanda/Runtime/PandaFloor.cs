@@ -7,7 +7,7 @@ using UnityEngine;
 namespace CatPanda
 {
     // The layout is immutable. Only player transactions belong in a save.
-    public sealed class PandaFloor : IPandaPlayerFloor, IDisposable
+    public sealed partial class PandaFloor : IPandaPlayerFloor, IDisposable
     {
         sealed class Variant
         {
@@ -21,7 +21,7 @@ namespace CatPanda
         struct Toy
         {
             public int type, column, rack;
-            public bool groundPickup;
+            public bool groundPickup, picked;
             public PandaDisplayState state;
             public Vector3 center;
             public Quaternion rotation;
@@ -67,6 +67,7 @@ namespace CatPanda
         public int SelectedId=>selected;
         public int PlacedCount {get; private set;}
         public const int ShortGoalSize=25;
+        const string StarterSearchReceipt="floor1-starter-search",StarterMagnetReceipt="floor1-starter-magnet";
         public int LastGoalBonus { get; private set; }
         public string LastMilestone { get; private set; }
         internal bool FirstCategoryJustCompleted {get; private set;}
@@ -76,7 +77,7 @@ namespace CatPanda
         public Vector3 PlayerPosition {get; private set;}=Spawn;
         public Vector2 PlayerLook {get; private set;}=new Vector2(3.7f,25f);
         const byte PickOp=1, PlaceOp=2, DropOp=3, SelectOp=4, SearchOp=5, MagnetOp=6, GrantOp=7, PoseOp=8, BundleOp=9, RewardedPlaceOp=10;
-        const byte RackSearchOp=11, RackMagnetOp=12, PileDropOp=13, RackRideOp=14;
+        const byte RackSearchOp=11, RackMagnetOp=12, PileDropOp=13, RackRideOp=14, BatchPlaceOp=15;
         const byte MixedGroundTransaction=16, SpillFloorTransaction=32, RackPlanBoundary=64, FlatFloorTransaction=128;
         public const int RackRidePrice=10, SearchPrice=6, MagnetPrice=30, MaximumCapacity=60;
 
@@ -148,9 +149,10 @@ namespace CatPanda
                 layoutDuringReplay=bytes;
                 try
                 {
-                    journal=new PandaJournal(saveFile,Replay);
+                    journal=new PandaJournal(saveFile,ReadSnapshot,Replay);
                     FinishLegacyLayout();
-                    Restored=journal.Count>0;
+                    int starterRecords=(delivered.Contains(StarterSearchReceipt)?1:0)+(delivered.Contains(StarterMagnetReceipt)?1:0);
+                    Restored=journal.HasSnapshot || journal.Count>starterRecords;
                 }
                 catch {journal?.Dispose();throw;}
                 finally {replaying=false;layoutDuringReplay=null;legacyDrops=null;}
@@ -282,7 +284,7 @@ namespace CatPanda
                     int above=group[j];toys[above].center.y-=h;ToyChanged?.Invoke(above);
                 }
             }
-            toy.column=-1;toy.state=PandaDisplayState.Carried;hand.Add(id);selected=id;ToyChanged?.Invoke(id);
+            toy.picked=true;toy.column=-1;toy.state=PandaDisplayState.Carried;hand.Add(id);selected=id;ToyChanged?.Invoke(id);
             if(settled>=0)ToyChanged?.Invoke(settled);
             if(formerSupport>=0)ToyChanged?.Invoke(formerSupport);
             SettleAbove(id);
@@ -296,39 +298,122 @@ namespace CatPanda
         {
             pose=Pose.identity;
             if(!CanPlace(id,r))return false;
-            var rack=racks[r];
-            var slot=variants[toys[id].type].slots[rack.profile][rack.filled];
-            pose=new Pose(rack.position+rack.rotation*new Vector3(slot.x,slot.y,slot.z),
-                rack.rotation*Quaternion.Euler(0,slot.w,0));
+            pose=SlotPose(id,r,0);
             return true;
+        }
+        Pose SlotPose(int id,int r,int offset)
+        {
+            var rack=racks[r];
+            var slot=variants[toys[id].type].slots[rack.profile][rack.filled+offset];
+            return new Pose(rack.position+rack.rotation*new Vector3(slot.x,slot.y,slot.z),
+                rack.rotation*Quaternion.Euler(0,slot.w,0));
+        }
+        struct PlacementStep
+        {
+            public int id,bonus;
+            public Pose pose;
+            public bool firstCategory,completeRack;
+            public string milestone;
+        }
+        PlacementStep PlanPlacement(int id,int r,int offset,int balance)
+        {
+            var b=racks[r];var variant=variants[toys[id].type];
+            int sorted=PlacedCount+offset+1;
+            bool firstCategory=!firstCategoryComplete && variant.placed+offset+1==variant.copies.Count;
+            bool completeRack=b.filled+offset+1==variant.slots[b.profile].Length;
+            bool shortGoal=sorted%ShortGoalSize==0 || sorted==ToyCount;
+            int milestoneBonus=(sorted==10?2:0)+(firstCategory?3:0)+(sorted==(ToyCount+1)/2?5:0)+(sorted==ToyCount?10:0);
+            return new PlacementStep{
+                id=id,pose=SlotPose(id,r,offset),firstCategory=firstCategory,completeRack=completeRack,
+                bonus=Math.Min(int.MaxValue-balance,(shortGoal?2:0)+(completeRack?1:0)+milestoneBonus),
+                milestone=sorted==ToyCount?"floor_complete":sorted==(ToyCount+1)/2?"half_floor":
+                    firstCategory?"first_category":sorted==10?"first_ten":null
+            };
         }
         public bool Place(int id,int r,out bool rackComplete)
         {
-            rackComplete=false;if(!TryPlacementPose(id,r,out var pose))return false;
-            ref var toy=ref toys[id];int t=toy.type;var b=racks[r];
-            var variant=variants[t];
-            int sorted=PlacedCount+1;
-            bool category=variant.placed+1==variant.copies.Count;
-            bool firstCategory=category&&!firstCategoryComplete;
-            bool completeRack=b.filled+1==variant.slots[b.profile].Length;
-            bool shortGoal=sorted%ShortGoalSize==0 || sorted==ToyCount;
-            int milestoneBonus=(sorted==10?2:0)+(firstCategory?3:0)+(sorted==(ToyCount+1)/2?5:0)+(sorted==ToyCount?10:0);
-            int bonus=Math.Min(int.MaxValue-cash,(shortGoal?2:0)+(completeRack?1:0)+milestoneBonus);
-            Record(RewardedPlaceOp,w=>{w.Write((ushort)id);w.Write((byte)r);w.Write((byte)bonus);});
-            firstCategoryComplete|=category;
-            FirstCategoryJustCompleted=firstCategory;
+            rackComplete=false;
+            if(!CanPlace(id,r))return false;
+            var step=PlanPlacement(id,r,0,cash);
+            RecordSinglePlacement(step,r);
+            ApplyPlacement(step,r);
+            rackComplete=step.completeRack;
+            return true;
+        }
+        void RecordSinglePlacement(PlacementStep step,int r)
+        {
+            Record(RewardedPlaceOp,w=>{w.Write((ushort)step.id);w.Write((byte)r);w.Write((byte)step.bonus);});
+        }
+        // One press fills just this rack, selected toy first, then newest matches.
+        // Decide the exact IDs and payouts before writing or publishing any changes.
+        public int PlaceMatching(int first,int r,Action<int,bool,int> onPlaced=null)
+        {
+            if(!CanPlace(first,r))return 0;
+            int type=toys[first].type;
+            int space=variants[type].slots[racks[r].profile].Length-racks[r].filled;
+            var steps=new List<PlacementStep>(Math.Min(space,hand.Count));
+            int balance=cash,matching=1;
+            void Add(int id)
+            {
+                var step=PlanPlacement(id,r,steps.Count,balance);
+                steps.Add(step);balance+=step.bonus;
+            }
+            Add(first);
+            for(int i=hand.Count-1;i>=0;i--)
+            {
+                int id=hand[i];
+                if(id==first || toys[id].type!=type)continue;
+                matching++;
+                if(steps.Count<space)Add(id);
+            }
+            if(steps.Count==1)RecordSinglePlacement(steps[0],r);
+            else Record(BatchPlaceOp,w=>{
+                w.Write((byte)r);w.Write((byte)steps.Count);
+                foreach(var step in steps){w.Write((ushort)step.id);w.Write((byte)step.bonus);}
+            });
+            // Keep per-item progress visible to the HUD and milestone listeners. If
+            // a presentation callback fails, still finish the already saved batch.
+            int next=0;
+            try
+            {
+                while(next<steps.Count)
+                {
+                    var step=steps[next++];
+                    ApplyPlacement(step,r);
+                    onPlaced?.Invoke(step.id,step.completeRack,matching);
+                }
+            }
+            finally
+            {
+                while(next<steps.Count)ApplyPlacement(steps[next++],r,false);
+            }
+            return steps.Count;
+        }
+        void ApplyPlacement(PlacementStep step,int r,bool notify=true)
+        {
+            FirstCategoryJustCompleted=step.firstCategory;
+            LastMilestone=step.milestone;
+            LastGoalBonus=replaying?0:step.bonus;
+            FillSlot(step.id,r,step.pose);
+            RemoveHand(step.id);
+            ChangeCash(LastGoalBonus,notify);
+            if(!notify)return;
+            ToyChanged?.Invoke(step.id);RackChanged?.Invoke(r);
+        }
+        // Loading a snapshot fills these slots directly, without picking toys or paying bonuses.
+        void FillSlot(int id,int r,Pose pose)
+        {
+            ref var toy=ref toys[id];int t=toy.type;var b=racks[r];var variant=variants[t];
             variant.placed++;
-            LastMilestone=sorted==ToyCount?"floor_complete":sorted==(ToyCount+1)/2?"half_floor":
-                firstCategory?"first_category":sorted==10?"first_ten":null;
-            LastGoalBonus=replaying?0:bonus;
-            ChangeCash(LastGoalBonus);
+            firstCategoryComplete|=variant.placed==variant.copies.Count;
             if(b.type<0){b.type=t;b.firstToy=id;variants[t].quota[b.profile]--;partial[t]=r;}
             b.filled++;
             toy.state=PandaDisplayState.Placed;toy.rack=r;
             toy.center=pose.position;toy.rotation=pose.rotation;
             b.stockTop=Mathf.Max(b.stockTop,toy.center.y+variant.size.y*.5f);
-            if(completeRack){partial[t]=-1;rackComplete=true;}
-            RemoveHand(id);PlacedCount++;ToyChanged?.Invoke(id);RackChanged?.Invoke(r);return true;
+            if(b.filled==variant.slots[b.profile].Length)partial[t]=-1;
+            slotOrder.Add(id);
+            PlacedCount++;
         }
         public bool CanReturnToPickup(int id)=>ValidId(id) && toys[id].state==PandaDisplayState.Carried && toys[id].groundPickup && !pickupBlockers.ContainsKey(id);
         // The journal records only the released toy. Removing a support replays the same settling.
@@ -478,10 +563,10 @@ namespace CatPanda
             if(magnetCredits>0)magnetCredits--;else ChangeCash(-MagnetPrice);return true;
         }
         internal event Action<int> CashChanged;
-        void ChangeCash(int delta)
+        void ChangeCash(int delta,bool notify=true)
         {
             cash=checked(cash+delta);
-            if(!replaying && delta!=0)CashChanged?.Invoke(delta);
+            if(notify && !replaying && delta!=0)CashChanged?.Invoke(delta);
         }
         internal bool PayRackRide()
         {
@@ -489,6 +574,11 @@ namespace CatPanda
             Record(RackRideOp,w=>w.Write(RackRidePrice));
             ChangeCash(-RackRidePrice);
             return true;
+        }
+        internal void GrantStarterBoosters()
+        {
+            GrantSupply("Search",5,StarterSearchReceipt);
+            GrantSupply("Magnet",2,StarterMagnetReceipt);
         }
         public int SupplyBalance(string k)
         {
@@ -688,11 +778,24 @@ namespace CatPanda
             {
                 case PickOp:ok=Pick(rd.ReadUInt16());break;
                 case PlaceOp:ok=RestorePlacement(rd.ReadUInt16(),rd.ReadByte());break;
-                  case RewardedPlaceOp:
-                      ok=RestorePlacement(rd.ReadUInt16(),rd.ReadByte());
-                      int savedBonus=rd.ReadByte();
-                      if(ok)cash=checked(cash+savedBonus);
-                      break;
+                case RewardedPlaceOp:
+                    ok=RestorePlacement(rd.ReadUInt16(),rd.ReadByte());
+                    int savedBonus=rd.ReadByte();
+                    if(ok)cash=checked(cash+savedBonus);
+                    break;
+                case BatchPlaceOp:
+                    int rack=rd.ReadByte(),count=rd.ReadByte(),type=-1;
+                    if(count<2 || count>hand.Count || rd.BaseStream.Length-rd.BaseStream.Position!=3*count)
+                        throw new InvalidDataException("Invalid placement batch.");
+                    for(int i=0;i<count;i++)
+                    {
+                        int id=rd.ReadUInt16(),award=rd.ReadByte();
+                        if(!ValidId(id) || (i>0 && toys[id].type!=type) || !RestorePlacement(id,rack))
+                            throw new InvalidDataException("Invalid toy in placement batch.");
+                        type=toys[id].type;
+                        cash=checked(cash+award);
+                    }
+                    break;
                 case PileDropOp:
                     int child=rd.ReadUInt16();var landing=ReadVector(rd);float facing=rd.ReadSingle();
                     ok=Drop(child,landing,Quaternion.Euler(0,facing,0),rd.ReadUInt16());break;

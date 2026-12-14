@@ -23,6 +23,9 @@ namespace CatPanda.Editor
             "CatPanda.TutorialStep","CatPanda.TutorialViewed","CatPanda.ReducedMotion","CatPanda.ReviewRequested","CatPanda.Event.floor_complete" };
         static readonly string[] StringKeys = { Language, "CatPanda.Quality", "CatPanda.PendingEarnedReward" };
         static bool sawOpening;
+        static int openingPhase;
+        static Vector3 stockedView;
+        static PandaOpeningStock[] openingBays;
         static readonly HashSet<string> observed=new HashSet<string>();
         static void Observe(string name,string context,double value){observed.Add(name);}
         static bool hasRenderHook;
@@ -109,6 +112,32 @@ namespace CatPanda.Editor
             }
             catch (Exception e) { Finish(e.ToString()); }
         }
+        static void CheckOpening(PandaBoot boot)
+        {
+            if(!boot || openingPhase==5)return;
+            var rig=boot.GetComponentInChildren<CinemachineCamera>();
+            var camera=Camera.main;
+            if(!rig || !camera)return;
+            var position=camera.transform.position;
+            if(openingPhase==0 && position.z>-7 && Vector3.Distance(position,stockedView)>1.5f)
+            {
+                Require(openingBays.Length==10 && Array.TrueForAll(openingBays,
+                    bay=>bay.quantity.text==bay.centers.Length+" / "+bay.centers.Length),"Opening aisle was not fully stocked.");
+                Capture("intro-glide");openingPhase++;
+            }
+            else if(openingPhase==1 && position.z < -7){Capture("intro-wide");openingPhase++;}
+            else if(openingPhase==2 && position.z > -2){Capture("intro-close");openingPhase++;}
+            else if(openingPhase==3 && Mathf.Abs(rig.Lens.Dutch)>.15f &&
+                Array.Exists(openingBays,bay=>Quaternion.Angle(bay.fixture.localRotation,Quaternion.identity)>1))
+            {
+                Capture("intro-quake");openingPhase++;
+            }
+            else if(openingPhase==4 && Array.TrueForAll(openingBays,bay=>bay.quantity.text.StartsWith("0 / ")))
+            {
+                Capture("intro-spill");openingPhase++;
+                Debug.Log("PANDA_OPENING_PASS | stocked tracking shot, wide, close-up, camera and shelf shake, spill");
+            }
+        }
         static void RunFrame()
         {
             if (step == 0)
@@ -119,6 +148,8 @@ namespace CatPanda.Editor
                     boot.GetComponentInChildren<CinemachineImpulseSource>() && boot.GetComponentInChildren<CinemachineBrain>())
                 {
                     sawOpening = true;
+                    openingBays=boot.GetComponentsInChildren<PandaOpeningStock>();
+                    stockedView=boot.GetComponentInChildren<Camera>().transform.position;
                     nextStep = EditorApplication.timeSinceStartup + .35;
                 }
                 if (sawOpening && boot && EditorApplication.timeSinceStartup >= nextStep)
@@ -130,6 +161,7 @@ namespace CatPanda.Editor
             }
             if (step == 1)
             {
+                CheckOpening(PandaBoot.Active);
                 var entry = Object.FindFirstObjectByType<PandaFloorEntry>();
                 if (entry && !entry.Ready && entry.World)
                 {
@@ -138,12 +170,13 @@ namespace CatPanda.Editor
                     if (lastSetupFrame!=Time.frameCount){setupFrames++;lastSetupFrame=Time.frameCount;}
                 }
                 if (!entry || !entry.Playable || PandaBoot.Active) return;
+                Require(openingPhase==5,"Opening skipped a camera or spill phase at "+openingPhase);
                 var languageRoot=GameObject.Find("Modal backdrop");
                 if(!PlayerPrefs.HasKey(Language))
                 {
                     if(!languageRoot)return;
-                    ButtonIn("Cat Panda services UI","en").onClick.Invoke();
-                    ButtonIn("Cat Panda services UI","Apply").onClick.Invoke();
+                    Require(GameObject.Find("Apply") && !GameObject.Find("Continue welcome"),"Language picker must come first.");
+                    NextPanelStep(112);return;
                 }
                 if(GameObject.Find("Modal backdrop"))return;
                 Require(SceneManager.GetActiveScene().path == PandaBoot.ShopScene && entry.Ready &&
@@ -156,8 +189,30 @@ namespace CatPanda.Editor
                 return;
             }
             if (EditorApplication.timeSinceStartup < nextStep || Time.frameCount <= firstFrame) return;
+            if(step==112){Capture("first-language");NextPanelStep(113,.05f);return;}
+            if(step==113)
+            {
+                PressPage("en");PressPage("Apply");NextPanelStep(114);return;
+            }
+            if(step==114)
+            {
+                Require(GameObject.Find("Continue welcome") && GameObject.Find("Cat Panda Sort") &&
+                    GameObject.Find("Greeting").GetComponent<Text>().text==PandaServices.Translate("Welcome to Cat Panda Sort!"),
+                    "Welcome screen did not use the selected language.");
+                Capture("welcome");NextPanelStep(126,.05f);return;
+            }
+            if(step==126){PressPage("Continue welcome");NextPanelStep(1,.05f);return;}
             if (step == 2)
             {
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                CheckEastAisle(entry);
+                foreach(int id in new[]{4943,5709})
+                {
+                    var center=entry.Floor.DisplayCenter(id);
+                    Require(center.z<36 && entry.Floor.ToyState(id)==PandaDisplayState.Loose &&
+                        entry.World.AimToy(new Ray(center+Vector3.up,Vector3.down),1.5f)==id,"Corner toy is still hidden "+id);
+                }
+                Debug.Log("PANDA_CORNER_PASS | Cleo and Sunny are reachable outside the rear shelf gap");
                 var firstAction=CheckPrimaryButton(false);
                 Require(!firstAction.interactable && GameObject.Find("Tutorial spotlight"),"First move lesson left pickup enabled.");
                 VerifyTouchBlocked(firstAction.GetComponent<RectTransform>());
@@ -169,7 +224,15 @@ namespace CatPanda.Editor
                 Capture("gameplay");
                 firstFrame = Time.frameCount;
                 nextStep = EditorApplication.timeSinceStartup + .2;
-                step = 5;
+                step = 122;
+            }
+            else if(step==122){Capture("ad-countdown");NextPanelStep(129,.1f);}
+            else if(step==129){PressHud("Satchel");NextPanelStep(123,.25f);}
+            else if(step==123)
+            {
+                Require(GameObject.Find("Carried toys").transform.parent==ButtonIn("Sorting HUD","Satchel").transform,
+                    "Inventory drawer is detached from the header.");
+                Capture("inventory-empty");NextPanelStep(5,.1f);
             }
             else if (step == 5)
             {
@@ -191,12 +254,7 @@ namespace CatPanda.Editor
             {
                 var close = ButtonIn("Cat Panda services UI", "Close");
                 Require(GameObject.Find("Modal backdrop") && close.interactable, "Settings did not open a usable modal.");
-                CheckSizeSlider("JOYSTICK SIZE","CatPanda.JoystickSize",1.15f);
-                CheckSizeSlider("ACTION SIZE","CatPanda.ActionSize",.85f);
-                ButtonIn("Cat Panda services UI","Reduced motion").onClick.Invoke();
-                Require(PlayerPrefs.GetInt("CatPanda.ReducedMotion")==1,"Reduced motion was not saved.");
-                ButtonIn("Cat Panda services UI","Reduced motion").onClick.Invoke();
-                Require(PlayerPrefs.GetInt("CatPanda.ReducedMotion")==0,"Reduced motion could not be turned off.");
+                CheckPanelSettings();
                 Capture("settings");
                 // Leave the modal painted through a complete frame so the asynchronous screenshot includes it.
                 firstFrame = Time.frameCount;
@@ -253,11 +311,7 @@ namespace CatPanda.Editor
             }
             else if(step==24)
             {
-                var scroll=GameObject.Find("Store viewport").GetComponent<ScrollRect>();
-                ButtonIn("Cat Panda services UI","Next").onClick.Invoke();
-                Require(scroll.horizontalNormalizedPosition>.4f,"Store navigation did not reveal more products.");
-                ButtonIn("Cat Panda services UI","Previous").onClick.Invoke();
-                Require(scroll.content.childCount==6 && scroll.horizontalNormalizedPosition<.01f,"Store catalogue or its return position was incorrect.");
+                CheckStoreScroll();
                 Capture("store");firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.25;step=25;return;
             }
             else if(step==25)
@@ -268,9 +322,12 @@ namespace CatPanda.Editor
             else if(step==18)
             {
                 if(GameObject.Find("Modal backdrop"))return;
+                var stock=Object.FindFirstObjectByType<PandaFloorEntry>().Floor;
+                int owned=stock.SupplyBalance("Search");
+                Require(owned==5 && stock.SupplyBalance("Magnet")==2,"Starter uses missing.");
                 ButtonIn("Sorting HUD","Refill Search").onClick.Invoke();
                 ButtonIn("Cat Panda services UI","Bundle Search").onClick.Invoke();
-                Require(PandaServices.Instance.Player.GetComponentInParent<PandaFloorEntry>().Floor.SupplyBalance("Search")==5,"HUD refill did not buy the five-use bundle.");
+                Require(stock.SupplyBalance("Search")==owned+5,"HUD refill did not buy the five-use bundle.");
                 ButtonIn("Cat Panda services UI","Store").onClick.Invoke();
                 Require(ButtonIn("Cat Panda services UI","Restore"),"Refill shortcut did not open the store.");
                 ButtonIn("Cat Panda services UI","Close").onClick.Invoke();
@@ -314,7 +371,7 @@ namespace CatPanda.Editor
                 ButtonIn("Cat Panda services UI", "Close").onClick.Invoke();
                 firstFrame=Time.frameCount;step=52;
             }
-            else if(step>=52 && step<=57)CheckTutorialControls();
+            else if((step>=52 && step<=57) || step==110 || step==127 || step==136)CheckTutorialControls();
             else if(step==17)
             {
                 if(GameObject.Find("Modal backdrop"))return;
@@ -329,9 +386,9 @@ namespace CatPanda.Editor
                 Vector3 eye = entry.View.transform.position;
                 Require(Physics.Raycast(entry.Player.transform.position+Vector3.up*.2f,Vector3.down,out var ground,.6f) &&
                     Mathf.Abs(eye.y-ground.point.y-PandaPlayer.EyeHeight)<.012f,"Standing camera height differs from the model's eye line.");
-                int hit = entry.World.AimToy(entry.View.ViewportPointToRay(new Vector3(.5f, .5f)), 3.5f);
-                Require(hit == 0, "The starting camera does not target the starter panda within pickup reach.");
-                VerifyToyScale(entry,hit,1.5f);
+                int hit=floor.SelectedId;
+                Require(hit>=0 && floor.InventoryCount==1,"Guided tap did not select a toy.");
+                firstPickupId=hit;
                 int nearest = 0;
                 for (int r = 1; r < floor.RackCount; r++)
                 {
@@ -340,9 +397,6 @@ namespace CatPanda.Editor
                 var sight = entry.World.GetRackBounds(nearest).center + Vector3.up * .25f - eye;
                 Require(entry.World.AimToy(new Ray(eye, sight.normalized), sight.magnitude)<0,
                     "A floor toy blocks the view of the nearest rack from spawn.");
-                ButtonIn("Sorting HUD", "Interact").onClick.Invoke();
-                Require(floor.SelectedId==hit && floor.InventoryCount==1, "The HUD pickup failed on the targeted starter panda.");
-                firstPickupSpot=floor.DisplayCenter(hit);
                 NextPanelStep(58,.45f);
             }
             else if(step==58)
@@ -351,25 +405,32 @@ namespace CatPanda.Editor
                 var drop=ButtonIn("Sorting HUD","Drop");
                 var point=ScreenAt((RectTransform)drop.transform,new Vector2(.5f,.5f));
                 var button=TouchDown("Drop",point,38,out var tap);
+                // Resolve the live HUD hit before moving its parent. Test the throw
+                // from the same clear aisle used by the original drop regression.
+                var feet=PandaFloor.Spawn;feet.y=entry.Player.transform.position.y;
+                entry.Player.SetEditorView(feet,feet+Vector3.up*PandaPlayer.EyeHeight+Quaternion.Euler(25,3.7f,0)*Vector3.forward);
                 UnityEngine.EventSystems.ExecuteEvents.Execute(button,tap,UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
                 UnityEngine.EventSystems.ExecuteEvents.Execute(button,tap,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
                 Require(entry.Floor.InventoryCount==0 && entry.Floor.PlacedCount==0 &&
-                    (entry.Floor.DisplayCenter(0)-firstPickupSpot).sqrMagnitude<.000001f &&
-                    PlayerPrefs.GetInt("CatPanda.TutorialStep")==2,"Tutorial Drop did not return the first toy to its floor position.");
-                NextPanelStep(59,.55f);
+                    entry.Floor.ToyState(firstPickupId)==PandaDisplayState.Loose &&
+                    Vector3.Dot(entry.Floor.DisplayCenter(firstPickupId)-entry.Player.transform.position,entry.Player.transform.forward)>.25f &&
+                    PlayerPrefs.GetInt("CatPanda.TutorialStep")==2,"Tutorial Drop did not release in front of the player.");
+                NextPanelStep(59,2.3f);
             }
             else if(step==59)
             {
+                if(!GameObject.Find("Tutorial hand"))return;
                 var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
-                var floor=entry.Floor;int hit=0;
+                var floor=entry.Floor;int hit=firstPickupId;
                 VerifyToyScale(entry,hit,1.5f);PressHud("Interact");
                 Require(floor.SelectedId==hit && floor.InventoryCount==1 && floor.PlacedCount==0,"Cannot re-pick the returned panda.");
-                Debug.Log("PANDA_FIRST_DROP_PASS | tutorial active, HUD Drop returned the starter to its pickup spot, sorted=0, same panda re-picked");
+                Debug.Log("PANDA_FIRST_DROP_PASS | tutorial HUD drop landed ahead, sorted=0, same toy re-picked");
                 destinationRack=entry.Player.GuidedRack;
                 var marker=GameObject.Find("Rack route marker");
                 Require(marker && destinationRack>=0 && floor.CanPlace(hit,destinationRack) &&
-                    marker.transform.Find("Direction arrow").GetComponent<Image>().enabled,
-                    "Guide did not show a directional arrow to an eligible rack after pickup.");
+                    (marker.transform.Find("Direction arrow").GetComponent<Image>().enabled ||
+                     marker.transform.Find("Rack pin").GetComponent<Image>().enabled),
+                    "Guide did not show the route or arrival at an eligible rack after pickup.");
                 firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.2;step=11;
             }
             else if(step==11)
@@ -383,10 +444,14 @@ namespace CatPanda.Editor
                 var floor=entry.Floor;
                 var approach=floor.RackBase(destinationRack)+floor.RackRotation(destinationRack)*Vector3.forward*1.45f;
                 approach.y=entry.Player.transform.position.y;
-                entry.Player.SetEditorView(approach,entry.World.RackPosition(destinationRack));
-                firstFrame=Time.frameCount;
-                nextStep=EditorApplication.timeSinceStartup+.45;
-                step=8;
+                Vector3 facing=- (floor.RackRotation(destinationRack)*Vector3.forward);
+                entry.Player.SetEditorView(approach,approach+Vector3.up*PandaPlayer.EyeHeight+Quaternion.Euler(0,-80,0)*facing);
+                NextPanelStep(109,.13f);
+            }
+            else if(step==109)
+            {
+                if(!GameObject.Find("Tutorial hand"))return;
+                NextPanelStep(8,.15f);
             }
             else if (step==8)
             {
@@ -416,22 +481,52 @@ namespace CatPanda.Editor
             else if (step==9)
             {
                 var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
-                if(!entry.World.TryEditorDisplayMatrix(0,out _))return;
+                if(!entry.World.TryEditorDisplayMatrix(firstPickupId,out _))return;
                 VerifyProgress(1f/entry.Floor.ToyCount);
                 VerifyRackMarker(false,entry.Floor.RackSlots(destinationRack));
-                VerifyToyScale(entry,0,1f);
+                VerifyToyScale(entry,firstPickupId,1f);
+                NextPanelStep(124,.16f);
+            }
+            else if(step==124)
+            {
                 Capture("placed");
                 firstFrame=Time.frameCount;
-                nextStep=EditorApplication.timeSinceStartup+.25;
-                step=10;
+                nextStep=EditorApplication.timeSinceStartup+.58;
+                step=115;
+            }
+            else if(step==115)
+            {
+                if(!GameObject.Find("Guided tutorial"))return;
+                CheckReadingDelay("Search");NextPanelStep(116,.1f);
+            }
+            else if(step==116 || step==118 || step==128 || step==119)
+            {
+                if(!GameObject.Find("Tutorial hand"))return;
+                Capture(step==116?"tutorial-search":step==118?"tutorial-magnet":step==128?"tutorial-ride":"tutorial-capacity");
+                NextPanelStep(step==116?117:step==118?137:step==128?138:10,.15f);
+            }
+            else if(step==117){TapToolPage("Search",4,true);CheckReadingDelay("Magnet");NextPanelStep(118,.2f);}
+            else if(step==137)
+            {
+                TapToolPage("Magnet",5,false);CheckReadingDelay("Rack ride");
+                var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+                var icon=GameObject.Find("Destination toy").GetComponent<Image>();
+                Require(icon.enabled && icon.sprite==entry.World.Portrait(entry.Floor.ToyType(firstPickupId)),"Ride portrait mismatch.");
+                NextPanelStep(128,.2f);
+            }
+            else if(step==138)
+            {
+                TapToolPage("Rack ride",7,false);CheckReadingDelay("Capacity");
+                Require(Object.FindFirstObjectByType<PandaFloorEntry>().Floor.SupplyBalance("Cash")==lessonCash,"Ride lesson spent cash.");
+                NextPanelStep(119,.2f);
             }
             else if (step==10)
             {
                 if (!string.IsNullOrWhiteSpace(captureDirectory) && !File.Exists(CapturePath("placed"))) return;
                 var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
-                Require(PlayerPrefs.GetInt("CatPanda.TutorialStep",-1)==4,"Placement did not advance the guided lesson.");
+                TapToolPage("Capacity",6,true);
+                Debug.Log("PANDA_TOOLS_PASS | tutorial target and outside taps advanced without spending supplies");
                 PressHud("Search");
-                for(int i=0;i<3;i++)ButtonIn("Cat Panda services UI","Tutorial action").onClick.Invoke();
                 Require(entry.Floor.SupplyBalance("Cash")==173 && PlayerPrefs.GetInt("CatPanda.TutorialViewed")==1,
                     "Guided completion did not grant the one-time bonus.");
                 foreach(var name in new[]{"tutorial_begin","tutorial_step","tutorial_complete","floor_start","first_pick","first_place","rack_assigned","booster_used"})
@@ -449,7 +544,7 @@ namespace CatPanda.Editor
                 var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
                 Require(!GameObject.Find("Guided tutorial")&&entry.Floor.SupplyBalance("Cash")==173&&observed.Contains("tutorial_skip"),
                     "Skipping the replay left a tutorial running or changed the wallet.");
-                Debug.Log("PANDA_SERVICES_PLAY_PASS | first-run language, Reduced motion, modal input lock, HUD store, cash refill, tutorial actions, replay/skip and eight gameplay event triggers");
+                Debug.Log("PANDA_SERVICES_PLAY_PASS | first-run language, settings, modal input lock, Store swipe and scrollbar, cash refill, tutorial actions, replay/skip and eight gameplay event triggers");
                 Debug.Log("PANDA_PLAY_ACCEPTANCE_PASS | real bootstrap, Cinemachine camera/impulse setup, playable first view, 6860 stock, HUD settings open/close, 25 unique catalogue portraits, idempotent earned reward, actual HUD Pick, rack guide arrow, arrival pin, Place, guide clear, bound rack | near=" +
                     entry.World.NearInstances + " cells=" + entry.World.VisibleCells);
                 fastOpening=CreateLoadingProbe();
@@ -591,6 +686,18 @@ namespace CatPanda.Editor
                 BeginCueChecks(Object.FindFirstObjectByType<PandaFloorEntry>());
             }
             else if(step>=46 && step<=49)CheckPlacementCue();
+            else if(step>=180 && step<=189)CheckRackGuide();
+            else if(step==125)
+            {
+                CheckRackBoosterHud(Object.FindFirstObjectByType<PandaFloorEntry>());
+                NextPanelStep(120,.38f);
+            }
+            else if(step==120)
+            {
+                Require(Object.FindFirstObjectByType<PandaMagnetTrail>(),"Magnet did not send a visible trail to the hand.");
+                Capture("magnet-pull");NextPanelStep(121,.25f);
+            }
+            else if(step==121)StartPanelChecks(Object.FindFirstObjectByType<PandaFloorEntry>());
             else if(step>=60)CheckPanelFrame();
         }
         static int cueRack,cueToy;
@@ -606,7 +713,85 @@ namespace CatPanda.Editor
                 Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not clear the test hand.");
             }
             StageCue(entry,1);
-            step=46;
+            var center=entry.World.GetRackBounds(cueRack).center;
+            var feet=PandaFloor.Spawn;
+            // Use a real aisle, far outside placement range, even when the first
+            // matching rack is next to spawn.
+            for(int i=0;i<floor.RackCount && (feet-center).sqrMagnitude<64;i++)
+                feet=floor.RackBase(i)+floor.RackRotation(i)*Vector3.forward*1.22f;
+            feet.y=.04f;
+            entry.Player.SetEditorView(feet,center);
+            NextPanelStep(180,.45f);
+        }
+        static GameObject guideBlocker;
+        static void CheckRackGuide()
+        {
+            var entry=Object.FindFirstObjectByType<PandaFloorEntry>();
+            var center=entry.World.GetRackBounds(cueRack).center;
+            var front=entry.Floor.RackRotation(cueRack)*Vector3.forward;
+            var feet=entry.Floor.RackBase(cueRack)+front*1.45f;
+            feet.y=.04f;
+            if(step==181)
+            {
+                entry.Player.SetEditorView(feet+front,center);
+                guideBlocker=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                guideBlocker.name="Guide test wall";
+                guideBlocker.transform.SetPositionAndRotation(center+front*.93f,entry.Floor.RackRotation(cueRack));
+                guideBlocker.transform.localScale=new Vector3(1.6f,2.8f,.08f);
+                var paint=new MaterialPropertyBlock();
+                paint.SetColor("_Color",new Color(.19f,.29f,.31f));
+                guideBlocker.GetComponent<Renderer>().SetPropertyBlock(paint);
+                Physics.SyncTransforms();
+                NextPanelStep(182);return;
+            }
+            if(step==183)
+            {
+                Object.Destroy(guideBlocker);
+                entry.Player.SetEditorView(feet,center-Vector3.up*.32f);
+                NextPanelStep(184);return;
+            }
+            if(step==185)
+            {
+                float halfFov=Camera.VerticalToHorizontalFieldOfView(entry.View.fieldOfView,entry.View.aspect)*.5f;
+                var direction=Quaternion.Euler(0,-halfFov-10f,0)*-front;
+                entry.Player.SetEditorView(feet,feet+Vector3.up*PandaPlayer.EyeHeight+direction);
+                NextPanelStep(186);return;
+            }
+            if(step==187)
+            {
+                // Test the bearing outside the tutorial, whose automatic turn can
+                // bring the shelf back into view before the next editor tick.
+                var direction=Quaternion.Euler(0,-115,0)*-front;
+                entry.Player.SetEditorView(feet,feet+Vector3.up*PandaPlayer.EyeHeight+direction);
+                NextPanelStep(188);return;
+            }
+            if(step==188)
+            {
+                var arrow=GameObject.Find("Direction arrow").GetComponent<Image>();
+                Require(entry.Player.GuidedRack==cueRack && entry.View.WorldToViewportPoint(center).z<0 &&
+                    arrow.enabled && !GameObject.Find("Rack pin").GetComponent<Image>().enabled &&
+                    arrow.rectTransform.right.x>.7f,"Guide did not point right toward the off-screen eligible rack.");
+                Capture("guide-right");NextPanelStep(189,.05f);return;
+            }
+            if(step==189)
+            {
+                AimAtCue(entry);step=46;
+                Debug.Log("PANDA_RACK_GUIDE_PASS | distant, obstructed, cropped board, screen edge, off-screen bearing, placement gated");
+                return;
+            }
+            var marker=GameObject.Find("Rack route marker");
+            Require(entry.Player.GuidedRack==cueRack && marker &&
+                marker.transform.Find("Rack pin").GetComponent<Image>().enabled &&
+                !marker.transform.Find("Direction arrow").GetComponent<Image>().enabled,
+                "On-screen rack needs an exclusive pin at step "+step);
+            if(step==180)Require(Vector3.Distance(entry.View.transform.position,center)>3.5f,"Expected a distant guide.");
+            if(step==182)Require(entry.World.EditorGhostRack<0,"Obstructed rack offered placement through a wall.");
+            if(step==184)Require(entry.View.WorldToViewportPoint(entry.World.RackPosition(cueRack)).y>1,
+                "Low shelf test did not crop the board.");
+            if(step==186)Require(entry.View.WorldToViewportPoint(center).x>1,
+                "Edge test did not put the rack center off screen.");
+            Capture(step==180?"guide-distant":step==182?"guide-blocked":step==184?"guide-low":"guide-edge");
+            NextPanelStep(step+1,.05f);
         }
         static void StageCue(PandaFloorEntry entry,int type)
         {
@@ -657,7 +842,8 @@ namespace CatPanda.Editor
                 if(step==49)
                 {
                     Debug.Log("PANDA_SLOT_CUES_PASS | two front-facing shelf templates, pin, exact committed mesh, invalid and empty hand");
-                    CheckRackBoosterHud(entry);StartPanelChecks(entry);return;
+                    // Keep the preceding placement flight out of the magnet capture.
+                    NextPanelStep(125,1.55f);return;
                 }
                 StageCue(entry,0);step=48;return;
             }
@@ -744,7 +930,7 @@ namespace CatPanda.Editor
             step=36;firstFrame=Time.frameCount;
             SceneManager.LoadScene(PandaBoot.StartScene);
         }
-        static Vector3 firstPickupSpot;
+        static int firstPickupId;
         static int brushToy,brushHits,brushSamples;
         static Matrix4x4 dryPose;
         static void SpillView(PandaFloorEntry entry,Vector3 eye,Vector3 aim)
@@ -830,11 +1016,15 @@ namespace CatPanda.Editor
             if(recordingRide)pendingCaptures.Enqueue("ride-"+(rideVideoFrame++).ToString("D4"));
             if(pendingCaptures.Count==0)return;
             string name=pendingCaptures.Dequeue();
+            if(name=="ad-countdown")PandaServices.Instance.SendMessage("UpdateCountdown",3f);
             try
             {
+                if(name=="ad-countdown")Require(GameObject.Find("Ad warning").transform.parent.GetComponent<Image>().sprite,
+                    "Ad countdown has no backing sprite.");
                 if(name.EndsWith("-tablet"))RenderCapture(name,1024,768);
                 else if(name.EndsWith("-wide"))RenderCapture(name,1600,720);
                 else RenderCapture(name);
+                if(name=="ad-countdown")PandaServices.Instance.SendMessage("UpdateCountdown",0f);
             }
             catch (Exception e) { SessionState.SetString(Key + "error", e.ToString()); }
         }

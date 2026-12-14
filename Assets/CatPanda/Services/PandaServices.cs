@@ -46,7 +46,8 @@ namespace CatPanda
             player.Translate=Translate;player.SettingsRequested=self.OpenSettings;
             player.CatalogueRequested=()=>self.OpenExtraPage(Page.Catalogue);
             player.CapacityRequested=()=>self.OpenExtraPage(Page.Capacity);
-            player.StoreRequested=reason=>{self.storeReason=reason;self.OpenExtraPage(Page.Store);};
+            player.StoreRequested=()=>self.OpenExtraPage(Page.Store);
+            player.CashRequired=self.ShowCashRequired;
             player.RefillRequested=kind=>{self.refillKind=kind;self.OpenExtraPage(Page.Refill);};
             player.ExternalMenuOpen=()=>self.menu||self.closedFrame==Time.frameCount;
             player.RefreshPreferences();
@@ -69,7 +70,7 @@ namespace CatPanda
         {
             if(!Instance||Instance.Player!=player)return;
             var self=Instance;
-            if(player){player.Train(Lesson.None);player.Feedback-=self.OnFeedback;player.SettingsRequested=null;player.CatalogueRequested=null;player.CapacityRequested=null;player.StoreRequested=null;player.RefillRequested=null;player.ExternalMenuOpen=null;player.Translate=null;if(self.menu)player.SetMenu(false);}
+            if(player){player.Train(Lesson.None);player.Feedback-=self.OnFeedback;player.SettingsRequested=null;player.CatalogueRequested=null;player.CapacityRequested=null;player.StoreRequested=null;player.CashRequired=null;player.RefillRequested=null;player.ExternalMenuOpen=null;player.Translate=null;if(self.menu)player.SetMenu(false);}
             self.Player=null;self.balance=null;self.grant=null;self.menu=false;self.choosingLanguage=false;self.reviewOnDismiss=false;
             self.DestroyPanel();self.ClearGuidance();
         }
@@ -82,7 +83,8 @@ namespace CatPanda
             settings=Resources.Load<LabServiceSettings>("CatPanda/ServiceSettings");
             if(!settings) settings=ScriptableObject.CreateInstance<LabServiceSettings>();
             internet=gameObject.AddComponent<InternetConnectivity>();
-            internet.Configure(settings.networkProbeUrl,settings.networkProbeSuccessCode);
+            internet.Configure(settings.networkProbeUrl,settings.networkProbeSuccessCode,
+                settings.networkFallbackProbeUrl,settings.networkFallbackSuccessCode);
             StartCoroutine(internet.InitializeRoutine());
 #if CATPANDA_LIVE_SERVICES
             var telemetry=gameObject.AddComponent<LabTelemetry>();telemetry.settings=settings;

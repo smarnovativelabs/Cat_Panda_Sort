@@ -65,6 +65,7 @@ namespace CatPanda.Editor
             art.bin = bin;
             art.shelf = shelf;
             art.paw = portraits["Paw"];
+            art.welcomeLogo = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/CatPanda/DesignSource/Main Menu/CatPanda Sort Logo.png");
             art.silhouette = outline;
             art.impostor = far;
             EditorUtility.SetDirty(art);

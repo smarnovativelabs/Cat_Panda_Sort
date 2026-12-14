@@ -6,7 +6,9 @@ namespace CatPanda
     {
         int rideRack=-1,rideItem=-1;
         float rideLens,rideSpeed,rideStalled,rideAge;
+        ParticleSystem rideLines;
         bool chargeRide;
+        bool ShowRideButton=>training==Lesson.Ride || (training==Lesson.None && ActiveItem()>=0 && rideRack<0);
 
         void StartRackRide()
         {
@@ -14,19 +16,55 @@ namespace CatPanda
             int id=ActiveItem();
             if(id<0)return;
             int target=floor.CanPlace(id,guideRack)?guideRack:-1;
+            BeginRackRide(id,target,false);
+        }
+
+        void BeginRackRide(int id,int target,bool tutorial)
+        {
             if(!PrepareRackRoute(id,target) || !rackRoutes.TryWaypoint(transform.position,out int rack,out var waypoint,out _,out bool nearby))
             {
                 Reject("Rack unavailable");return;
             }
             bool alreadyAtRack=nearby && Vector3.ProjectOnPlane(waypoint-transform.position,Vector3.up).sqrMagnitude<.0289f;
-            if(!alreadyAtRack && Stock.SupplyBalance("Cash")<PandaFloor.RackRidePrice){StoreRequested?.Invoke("Not enough cash");return;}
-            rideItem=id;rideRack=rack;chargeRide=!alreadyAtRack;
+            if(!tutorial && !alreadyAtRack && Stock.SupplyBalance("Cash")<PandaFloor.RackRidePrice){CashRequired?.Invoke(PandaFloor.RackRidePrice);return;}
+            rideItem=id;rideRack=rack;chargeRide=!tutorial && !alreadyAtRack;
             rideLens=view.fieldOfView;rideSpeed=0;rideAge=rideStalled=0;
             hud.Target.enabled=false;
             ResetPlacementView();hud.HideInventory();hud.BlockPads(true);
             hud.RideControl.gameObject.SetActive(false);
             LastControlTime=Time.unscaledTime;
             PrepareRackRoute(id,rack);
+            if(!alreadyAtRack && !PandaSkin.ReducedMotion)PlayRideLines();
+        }
+
+        void PlayRideLines()
+        {
+            if(!rideLines)
+            {
+                var effect=view.transform.Find("SpeedEffect");
+                if(!effect)
+                {
+                    // PandaFloorEntry also supports a gameplay camera created at runtime.
+                    var prefab=Resources.Load<GameObject>("CatPanda/RackRide/SpeedEffect");
+                    if(!prefab)return;
+                    effect=Instantiate(prefab,view.transform,false).transform;
+                }
+                rideLines=effect.GetComponent<ParticleSystem>();
+            }
+            // Keep the brightest part of each streak outside the carried toy and guide.
+            var shape=rideLines.shape;
+            var frame=shape.scale;
+            frame.x=frame.y*view.aspect*.70f;
+            shape.scale=frame;
+            rideLines.gameObject.SetActive(true);
+            rideLines.Play();
+        }
+
+        void StopRideLines()
+        {
+            if(!rideLines || !rideLines.gameObject.activeSelf)return;
+            rideLines.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            rideLines.gameObject.SetActive(false);
         }
 
         void MoveRackRide()
@@ -41,23 +79,33 @@ namespace CatPanda
                 EndRackRide();Reject("Rack unavailable");return;
             }
             var delta=waypoint-from;delta.y=0;
+            // A guided approach only needs a clear view within placement range.
+            // Leave the player room to see the shelves and the carried item.
+            if(training==Lesson.Place && (from-floor.RackBase(rideRack)).sqrMagnitude<2.75f*2.75f &&
+                FacingLessonShelf && RackInReach(rideRack))
+            {
+                EndRackRide();
+                return;
+            }
             bool atStop=nearby && delta.sqrMagnitude<.0289f;
             var facing=nearby?world.GetRackBounds(rideRack).center-view.transform.position:delta;
-            if(nearby && floor.TryPlacementPose(rideItem,rideRack,out var slot))facing=slot.position-view.transform.position;
+            if(nearby && training==Lesson.Place)facing=LessonRackTarget-view.transform.position;
+            else if(nearby && floor.TryPlacementPose(rideItem,rideRack,out var slot))facing=slot.position-view.transform.position;
             var angles=Quaternion.LookRotation(facing).eulerAngles;
             yaw=Mathf.MoveTowardsAngle(yaw,angles.y,240f*dt);
             pitch=Mathf.MoveTowards(pitch,nearby?Mathf.DeltaAngle(0,angles.x):4f,150f*dt);
             transform.rotation=Quaternion.Euler(0,yaw,0);
             view.transform.localRotation=Quaternion.Euler(pitch,0,0);
             if(!PandaSkin.ReducedMotion)
-                view.fieldOfView=Mathf.MoveTowards(view.fieldOfView,rideLens+(nearby?0:6f),20f*dt);
+                view.fieldOfView=Mathf.MoveTowards(view.fieldOfView,rideLens+(nearby?0:12f),(nearby?60f:40f)*dt);
             if(atStop)
             {
+                StopRideLines();
                 if(Mathf.Abs(Mathf.DeltaAngle(yaw,angles.y))>1f || Mathf.Abs(Mathf.DeltaAngle(pitch,angles.x))>1f)return;
                 bool owes=chargeRide;
                 EndRackRide();
                 Stock.RememberPlayer(transform.position,LookAngles);
-                if(owes && !Stock.PayRackRide()){StoreRequested?.Invoke("Not enough cash");return;}
+                if(owes && !Stock.PayRackRide()){CashRequired?.Invoke(PandaFloor.RackRidePrice);return;}
                 Notify("Place here");Tap();
                 return;
             }
@@ -77,11 +125,12 @@ namespace CatPanda
         void EndRackRide()
         {
             if(rideRack<0)return;
+            StopRideLines();
             rideRack=rideItem=-1;
             view.fieldOfView=rideLens;
             hud.Target.enabled=true;
             hud.BlockPads(menuOpen || !isActiveAndEnabled);
-            hud.RideControl.gameObject.SetActive(ActiveItem()>=0 && training==Lesson.None);
+            hud.RideControl.gameObject.SetActive(ShowRideButton);
             nextGuide=nextRefresh=0;
         }
     }

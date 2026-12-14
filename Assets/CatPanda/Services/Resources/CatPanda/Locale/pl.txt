@@ -483,3 +483,10 @@ Aim at a stocked rack	Wskaż regał z zabawkami
 Move with the joystick.	Poruszaj się joystickiem.
 Swipe right side to look.	Przesuń palcem po prawej, aby się rozejrzeć.
 Run to rack	Biegnij do regału
+WELCOME	WITAJ
+Welcome to Cat Panda Sort!	Witaj w Cat Panda Sort!
+Pick up the scattered toys and put matching toys together on each shelf.	Pozbieraj rozrzucone zabawki i ustaw takie same na jednej półce.
+Tap anywhere to continue	Dotknij ekranu, aby kontynuować
+Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Pobiegnij do właściwego regału. Zapłacisz {0} po dotarciu na miejsce.
+More cash needed	Brakująca kwota
+Loading	Ładowanie

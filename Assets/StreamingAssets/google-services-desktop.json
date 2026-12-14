@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "618622393137",
-    "project_id": "cat-panda-toy-tidyup-game-3d",
-    "storage_bucket": "cat-panda-toy-tidyup-game-3d.firebasestorage.app"
+    "project_number": "208193037934",
+    "project_id": "cat-panda-toy-tidyup-gam-ba4f3",
+    "storage_bucket": "cat-panda-toy-tidyup-gam-ba4f3.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:618622393137:android:c7792beba1d61a3fb8ae10",
+        "mobilesdk_app_id": "1:208193037934:android:9f3f225f536ab8d215a87f",
         "android_client_info": {
-          "package_name": "Com.peri.games.cat.panda.toy.life.tidy.up.game"
+          "package_name": "com.peri.games.cat.panda.toy.life.tidy.up.game"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAC80pHG_SQVgmMe-dZGx55bsshIEF6QI4"
+          "current_key": "AIzaSyCR2fkQOwwpI4QVncYhIlx6ayppR1acSMg"
         }
       ],
       "services": {

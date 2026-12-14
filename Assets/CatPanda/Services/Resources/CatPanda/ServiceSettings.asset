@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   appTitle: Cat & Panda Toy TidyUp Game 3D
   privacyPolicyUrl: https://perigames.com/privacy
-  androidPackageName: Com.peri.games.cat.panda.toy.life.tidy.up.game
-  admobInterstitialId: ca-app-pub-9058006185556068/3253338857
-  admobRewardedId: ca-app-pub-9058006185556068/7001012175
+  androidPackageName: com.peri.games.cat.panda.toy.life.tidy.up.game
+  admobInterstitialId: ca-app-pub-9058006185556068/5524504314
+  admobRewardedId: ca-app-pub-9058006185556068/2883184058
   firebaseConfigurationAdded: 1
   enableLiveServices: 1
   editorTestServices: 1
   maxSdkKey: TRg6tE6Jqd63wDA1Egi746kgkf6hBDmP1x3ddKVkxqed_NUoJtPlTFEBu1FT03HiToJf035dbl7ZG8wrgvuCWc
-  androidRewardedId: 59a10ca88813ad67
-  androidInterstitialId: 42311eb070574e2d
-  iosRewardedId:
-  iosInterstitialId:
-  googleMobileAdsAppId: ca-app-pub-9058006185556068~7192583869
-  iosGoogleMobileAdsAppId: ca-app-pub-3940256099942544~1458002511
+  androidRewardedId: 5da2c513821d3402
+  androidInterstitialId: 4c9a10d1aa1760db
+  iosRewardedId: 051739bb57423455
+  iosInterstitialId: c033ebf5882f35a7
+  googleMobileAdsAppId: ca-app-pub-9058006185556068~4542595131
+  iosGoogleMobileAdsAppId: ca-app-pub-9058006185556068~9320279093
   removeAdsProductId: catpanda.remove_ads
   smallCashProductId: catpanda.cash.small
   largeCashProductId: catpanda.cash.large
@@ -43,9 +43,17 @@ MonoBehaviour:
   smallCashAmount: 1000
   largeCashAmount: 5000
   googlePlayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cee+4VnebiCenJlX+VmfJ5nMDkdG9BJyqKTVR3Buk9ONQfJxMw6IMwVMjIaz1GuZUUbm8XR2s3wyn6Fw/l6N7fU4Nw1o6NOKsLXcr1ouO3fUe57JEoKaLLarfPQegZKVbF4vs1dgo26ousVeAhoiAE050gNQQlp/KrYVllE75TFJjLsjodJ5gg6jXPL0DTKk1urxQlsAJah0eMDvrYoF4QLNDMG2FlDkKksbRNy6YxG56JCkAG98Q3jQaI0mI/JzGeltaMVdZzZ7lsmWSyV13OhkS96bNZ1/Dxb/GJyH/tRqT6uV5A7UXJKvQEG+Bt9ZUFR6l7sQmDaDEbUfNmqbQIDAQAB
-  tenjinApiKey: ADKFXV7P2QRSD75DUGCPP6YXN9QNYACS
-  iosTenjinApiKey:
-  iosTrackingUsageDescription: Your permission helps measure ad performance.
+  tenjinApiKey: LSEH3JM97YRBQZYJVF6RP7F6NHEFZRZA
+  iosTenjinApiKey: T5GX4MD6AMZCYVSAXGUDMYPHSL8BVDGH
+  iosTrackingUsageDescription: Your device information helps us show relevant ads and measure ad performance.
   firstInterstitialSeconds: 85
   interstitialCooldownSeconds: 115
   interstitialWarningSeconds: 5
+  iosBundleId: com.peri.games.cat.panda.toy.life.tidy.up.game
+  iosFirebaseConfigurationAdded: 1
+  iosAdmobInterstitialId: ca-app-pub-9058006185556068/8007197426
+  iosAdmobRewardedId: ca-app-pub-9058006185556068/6714617852
+  networkProbeUrl: https://connectivitycheck.gstatic.com/generate_204
+  networkProbeSuccessCode: 204
+  networkFallbackProbeUrl: https://www.google.com/generate_204
+  networkFallbackSuccessCode: 204

@@ -44,7 +44,7 @@ namespace CatPanda
             }
             CurrentFont=Resources.Load<Font>("CatPanda/Locale/Fonts/"+FontName(Language));
         }
-        static string TranslateText(string key)
+        static string TranslateText(string key,string amount=null)
         {
             if(string.IsNullOrEmpty(key))return key;
             string result=key;
@@ -52,14 +52,18 @@ namespace CatPanda
                 if(Words.TryGetValue(key,out var match))result=match;
                 else if(Aliases.TryGetValue(key,out var alias)&&Words.TryGetValue(alias,out match))result=match;
             }
+            // Insert numbers before Arabic shaping can reorder placeholder braces.
+            if(amount!=null)result=result.Replace("{0}",amount);
             return Language=="ar"?LabArabic.Shape(result):result;
         }
         void SelectLanguage(string code)
         {
             LoadLanguage(code);PlayerPrefs.SetString(LanguageKey,Language);PlayerPrefs.Save();
+            bool firstRun=choosingLanguage;
             choosingLanguage=false;ApplyFonts();LanguageChanged?.Invoke();
             if(Player)Player.RefreshPreferences();
-            ClosePanel();
+            if(firstRun)ShowPage(Page.Welcome);
+            else ClosePanel();
         }
         void ApplyFonts()
         {

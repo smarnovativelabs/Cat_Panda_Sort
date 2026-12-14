@@ -340,9 +340,9 @@ TextureImporter:
       name: Mascot
       rect:
         serializedVersion: 2
-        x: 264
+        x: 266
         y: 98
-        width: 91
+        width: 89
         height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}

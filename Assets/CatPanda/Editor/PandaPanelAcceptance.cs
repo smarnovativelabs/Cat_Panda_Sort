@@ -32,18 +32,54 @@ namespace CatPanda.Editor
                     "Drop lost its separate hand icon.");
             return button;
         }
-        static void CheckSizeSlider(string row,string pref,float value)
+        static void CheckPanelSettings()
         {
-            var slider=GameObject.Find(row).GetComponentInChildren<Slider>();var previous=slider.value;
+            var panel=GameObject.Find("Modal backdrop").transform.Find("Panel");
+            foreach(var key in new[]{"Reduced motion","JOYSTICK SIZE","ACTION SIZE","Network","Retry"})
+                Require(!panel.Find(key),"Obsolete setting still visible: "+key);
+            foreach(var name in new[]{"Sound","Haptics"})
+                Require(panel.Find(name+"/Face/State/Value") && panel.Find(name).GetComponent<RectTransform>().rect.height>=60,
+                    "Missing or undersized toggle: "+name);
+            CheckSpeed("LOOK SENSITIVITY","CatPanda.LookSpeed",1.25f);
+            CheckSpeed("MOVE SPEED","CatPanda.MoveSpeed",.85f);
+        }
+        static void CheckSpeed(string row,string pref,float value)
+        {
+            var slider=GameObject.Find(row).GetComponentInChildren<Slider>();
             bool existed=PlayerPrefs.HasKey(pref);
+            float previous=PlayerPrefs.GetFloat(pref,1);
             try
             {
                 slider.value=value;
-                float size=pref=="CatPanda.JoystickSize"?GameObject.Find("Move pad").GetComponent<RectTransform>().rect.width/145f:
-                    ButtonIn("Sorting HUD","Search").transform.localScale.x;
-                Require(Mathf.Abs(value-size)<.002f && Mathf.Abs(value-PlayerPrefs.GetFloat(pref))<.002f,"Slider did not apply "+row);
+                Require(Mathf.Abs(PlayerPrefs.GetFloat(pref)-value)<.002f,"Slider did not apply "+row);
             }
             finally {slider.value=previous;if(!existed)PlayerPrefs.DeleteKey(pref);}
+        }
+        static void CheckStoreScroll()
+        {
+            var scroll=GameObject.Find("Store viewport").GetComponent<ScrollRect>();
+            var panel=scroll.transform.parent;
+            Require(scroll.content.childCount==6 && scroll.horizontalScrollbar && !panel.Find("Previous") &&
+                !panel.Find("Next") && !panel.Find("Privacy") && panel.Find("Watch Cash"),"Wrong store controls.");
+            foreach(Transform product in scroll.content)
+            {
+                Require(product.Find("Price badge/Price") && product.GetComponentsInChildren<Button>().Length==1,
+                    "Expected a price and a single purchase action on "+product.name);
+            }
+            var start=ScreenAt(scroll.viewport,new Vector2(.84f,.5f));
+            var drag=new PointerEventData(EventSystem.current){position=start,pressPosition=start,eligibleForClick=true};
+            scroll.OnInitializePotentialDrag(drag);
+            scroll.OnBeginDrag(drag);
+            drag.position=ScreenAt(scroll.viewport,new Vector2(.15f,.5f));
+            scroll.OnDrag(drag);
+            scroll.OnEndDrag(drag);
+            Require(scroll.horizontalNormalizedPosition>.96f,"Swipe did not reveal the last product.");
+            scroll.velocity=Vector2.left*150f;
+            scroll.OnInitializePotentialDrag(drag);
+            Require(!drag.eligibleForClick && scroll.velocity==Vector2.zero,"Touching a moving Store could initiate checkout.");
+            scroll.horizontalScrollbar.value=1;
+            scroll.horizontalScrollbar.value=0;
+            Require(scroll.horizontalNormalizedPosition<.01f,"Scrollbar did not return to the first product.");
         }
         static void CheckControlPixels(Camera camera,Texture2D frame)
         {
@@ -114,10 +150,11 @@ namespace CatPanda.Editor
         }
         static int rideTarget,rideStartingCash,rideVideoFrame;
         static float rideLensBefore,rideTravel,rideClock;
-        static Vector3 ridePrevious,rideStart;
+        static Vector3 ridePrevious,rideStart,rideViewTarget;
         static bool recordingRide;
         static PointerEventData ridePointer;
         static GameObject rideButton;
+        static ParticleSystem rideLines;
 
         static void StartPanelChecks(PandaFloorEntry entry)
         {
@@ -140,7 +177,8 @@ namespace CatPanda.Editor
             }
             Require(best<float.MaxValue,"Missing cross-aisle ride starting point.");
             rideStart.y=.04f;
-            entry.Player.SetEditorView(rideStart,rideStart+alongAisle*3+Vector3.up*1.45f);
+            rideViewTarget=rideStart+alongAisle*3+Vector3.up*1.45f;
+            entry.Player.SetEditorView(rideStart,rideViewTarget);
             while(floor.SupplyBalance("Cash")>=PandaFloor.RackRidePrice)
                 Require(floor.UseSearch(floor.ToyType(floor.SelectedId)),"Could not stage insufficient cash.");
             NextPanelStep(100,.5f);
@@ -154,8 +192,18 @@ namespace CatPanda.Editor
             {
                 case 100:
                     Require(entry.Player.GuidedRack==rideTarget && !GameObject.Find("Rack guide"),"Missing automatic route.");
+                    PressHud("Refill Search");PressPage("Bundle Search");
+                    Require(GameObject.Find("Missing cash") && !GameObject.Find("Store viewport"),"Unfunded bundle skipped cash panel.");
+                    PressPage("Close");NextPanelStep(130,.45f);break;
+                case 130:
                     PressHud("Rack ride");
-                    NextPanelStep(101);break;
+                    NextPanelStep(131);break;
+                case 131:
+                    Require(GameObject.Find("Missing cash") && !GameObject.Find("Store viewport"),"Unfunded ride skipped cash panel.");
+                    Require(!entry.View.GetComponentInChildren<ParticleSystem>(),"Unfunded ride started speed lines.");
+                    Capture("cash-required");NextPanelStep(132,.05f);break;
+                case 132:
+                    PressPage("Store");NextPanelStep(101);break;
                 case 101:
                     var offer=ButtonIn("Cat Panda services UI","Watch Cash");
                     Require(offer && offer.GetComponentInChildren<Text>().text.Contains("50"),"Insufficient cash did not open the Store reward offer.");
@@ -169,8 +217,46 @@ namespace CatPanda.Editor
                     Capture("rack-ride-store");
                     PressPage("Close");NextPanelStep(103,1.2f);break;
                 case 103:
+                    int matching=0;
+                    int kind=floor.ToyType(floor.SelectedId);
+                    for(int id=0;id<floor.ToyCount;id++)
+                    {
+                        if(floor.ToyType(id)!=kind || floor.ToyState(id)!=PandaDisplayState.Loose)continue;
+                        Require(entry.World.TryEditorDisplayMatrix(id,out var visible) && entry.World.TryEditorDisplayMatrix(id,out var original,false) &&
+                            Mathf.Abs(visible.GetColumn(0).magnitude/original.GetColumn(0).magnitude-1.2f)<.002f &&
+                            Mathf.Abs(entry.World.ToyCenter(id).y-floor.DisplayCenter(id).y-.125f)<.002f,"Search presentation mismatch "+id);
+                        matching++;
+                    }
+                    Require(matching>0,"No loose search targets tested.");
+                    Debug.Log("PANDA_SEARCH_PRESENTATION_PASS | all "+matching+" loose matches enlarged and raised");
+                    int nearest=floor.NearestLoose(kind,rideStart);
+                    Vector3 target=entry.World.ToyCenter(nearest);
+                    Require(entry.World.AimToy(new Ray(target+Vector3.up,Vector3.down),1.5f)==nearest,
+                        "Raised search match could not be picked at its displayed location.");
+                    Capture("rack-action");NextPanelStep(134,.1f);break;
+                case 134:
+                    entry.Player.SetEditorView(rideStart,rideViewTarget-Vector3.up*1.35f);
+                    NextPanelStep(133,.4f);break;
+                case 133:
+                    Capture("search-matches");NextPanelStep(135,.1f);break;
+                case 135:
+                    entry.Player.SetEditorView(rideStart,rideViewTarget);
+                    NextPanelStep(111,.1f);break;
+                case 111:
                     rideStartingCash=cash;rideLensBefore=entry.View.fieldOfView;
-                    PressHud("Rack ride");entry.Player.SetMenu(true);entry.Player.SetMenu(false);
+                    rideLines=entry.View.GetComponentInChildren<ParticleSystem>(true);
+                    Require(rideLines && rideLines.transform.parent==entry.View.transform && !rideLines.gameObject.activeSelf,
+                        "Expected an idle speed effect on the gameplay camera.");
+                    PlayerPrefs.SetInt("CatPanda.ReducedMotion",1);
+                    PressHud("Rack ride");
+                    Require(!entry.View.GetComponentInChildren<ParticleSystem>(),"Reduced motion showed speed lines.");
+                    entry.Player.SetMenu(true);entry.Player.SetMenu(false);
+                    PlayerPrefs.SetInt("CatPanda.ReducedMotion",0);
+                    PressHud("Rack ride");
+                    Require(rideLines.isPlaying && rideLines.main.simulationSpace==ParticleSystemSimulationSpace.Local,
+                        "Run to rack did not start camera-local speed lines.");
+                    entry.Player.SetMenu(true);entry.Player.SetMenu(false);
+                    Require(!rideLines.gameObject.activeSelf && rideLines.particleCount==0,"Cancelled ride left speed lines.");
                     Require(cash==floor.SupplyBalance("Cash") && ButtonIn("Sorting HUD","Rack ride").gameObject.activeSelf,"Cancelled ride kept its charge or input lock.");
                     rideStart=ridePrevious=entry.Player.transform.position;rideTravel=0;
                     if(!string.IsNullOrEmpty(captureDirectory))
@@ -194,24 +280,43 @@ namespace CatPanda.Editor
                 case 106:
                     var feet=entry.Player.transform.position;
                     float moved=Vector3.Distance(feet,ridePrevious);
+                    if(rideTravel<5 && rideTravel+moved>=5)
+                        Require(rideLines.isPlaying && rideLines.particleCount>0 && entry.View.fieldOfView>=rideLensBefore+10 &&
+                            entry.View.GetComponentsInChildren<ParticleSystem>(true).Length==1,
+                            "Repeated ride did not widen the lens and reuse a single live speed effect.");
                     Require(moved<1.7f,"Rack ride jumped "+moved+" m.");
                     for(int i=0;i<floor.RackCount;i++)Require(!entry.World.GetRackBounds(i).Contains(feet+Vector3.up*.8f),"Ride entered rack "+i);
                     rideTravel+=moved;ridePrevious=feet;
                     Require(Time.time-rideClock<28f,"Ride failed to arrive. Feet "+feet+" rack "+rideTarget+" status "+GameObject.Find("Status").GetComponent<Text>().text);
                     if(cash==rideStartingCash)return;
+                    Require(!rideLines.gameObject.activeSelf && rideLines.particleCount==0,"Speed lines obscured placement.");
                     Require(cash==rideStartingCash-PandaFloor.RackRidePrice && rideTravel>14 && Mathf.Abs(entry.View.fieldOfView-rideLensBefore)<.01f &&
                         floor.CanPlace(floor.SelectedId,rideTarget) && entry.World.AimRack(entry.View.ViewportPointToRay(new Vector3(.5f,.5f)),3.5f)==rideTarget,
                         "Ride charge, lens or placement aim incorrect.");
                     rideClock=Time.time;NextPanelStep(107,0);break;
                 case 107:
                     if(Time.time-rideClock<1.35f)return;
+                    int match=floor.ToyType(floor.SelectedId);
+                    int carried=0;
+                    for(int id=0;id<floor.ToyCount;id++)
+                        if(floor.ToyType(id)==match && floor.ToyState(id)==PandaDisplayState.Carried)carried++;
+                    Require(carried>1,"Rack ride fixture needs multiple magnet pickups.");
+                    int sortedBefore=floor.PlacedCount,slotsBefore=floor.RackFilled(rideTarget),heldBefore=floor.InventoryCount;
+                    string savePath=SessionState.GetString(Key+"journal","");
+                    long beforePlace=new System.IO.FileInfo(savePath).Length;
                     CheckPrimaryButton(true).onClick.Invoke();
+                    PandaAcceptance.RequireOneRecord(savePath,beforePlace);
+                    int expected=Mathf.Min(carried,floor.RackSlots(rideTarget)-slotsBefore);
+                    Require(expected>1 && floor.PlacedCount==sortedBefore+expected && floor.InventoryCount==heldBefore-expected,
+                        "One Place press did not fill the available matching slots.");
+                    Debug.Log("PANDA_BATCH_PLACE_PASS | "+expected+" matching toys placed with one HUD press and one save record");
                     rideClock=Time.time;NextPanelStep(108,0);break;
                 case 108:
-                    if(Time.time-rideClock<1.45f)return;
+                    // Include the last staggered landing and its glint.
+                    if(Time.time-rideClock<2.9f)return;
                     recordingRide=false;Time.captureFramerate=0;
                     CheckRideSave(entry);
-                    Debug.Log("PANDA_RACK_RIDE_PASS | automatic guide, insufficient funds Store, single cash grant, cancelled trip free, travel "+rideTravel.ToString("F1")+" m, fare "+PandaFloor.RackRidePrice+", Place on arrival; frames="+rideVideoFrame);
+                    Debug.Log("PANDA_RACK_RIDE_PASS | automatic guide, cash shortfall panel then Store, single cash grant, cancelled trip free, travel "+rideTravel.ToString("F1")+" m, fare "+PandaFloor.RackRidePrice+", Place on arrival; frames="+rideVideoFrame);
                     entry.Player.SetEditorView(PandaFloor.Spawn,PandaFloor.Spawn+new Vector3(0,.40f,3));
                     NextPanelStep(60,2.0f);break;
             }
@@ -225,7 +330,9 @@ namespace CatPanda.Editor
             {
                 using(var restored=new PandaFloor(Resources.Load<TextAsset>("CatPanda/Floor1").bytes,copy))
                 {
-                    Require(restored.SupplyBalance("Cash")==entry.Floor.SupplyBalance("Cash") &&
+                    Require(restored.PlacedCount==entry.Floor.PlacedCount &&
+                        restored.RackFilled(rideTarget)==entry.Floor.RackFilled(rideTarget) &&
+                        restored.SupplyBalance("Cash")==entry.Floor.SupplyBalance("Cash") &&
                         restored.InventoryCount==entry.Floor.InventoryCount,"Ride fare or held stock changed on journal replay.");
                 }
             }

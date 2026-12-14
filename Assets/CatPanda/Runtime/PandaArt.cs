@@ -41,6 +41,7 @@ namespace CatPanda
         public PandaModel bin, shelf;
         public Sprite[] portraits;
         public Sprite paw;
+        public Texture2D welcomeLogo;
         public Material silhouette, impostor;
         public static PandaArt Load() => Resources.Load<PandaArt>("CatPanda/Art");
         public GameObject MakeVisual(int type, Transform parent) => toys[type].InstantiateVisual(portraits[type].name, parent, true);

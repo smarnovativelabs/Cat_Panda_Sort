@@ -248,6 +248,9 @@ def _clear_spawn(x, z, u, v, hx, hz):
     return lx * lx + lz * lz >= 0.365 ** 2
 
 def _ground_clear(available, toy_id, x, z, u, v, hx, hz, ex, ez):
+    # The gap behind the last east shelf is hidden by the north corner trim.
+    if x + ex > 13.15 and z + ez > 36.85:
+        return False
     if not _clear_spawn(x, z, u, v, hx, hz):
         return False
     if not available(x - ex, z - ez, x + ex, z + ez):

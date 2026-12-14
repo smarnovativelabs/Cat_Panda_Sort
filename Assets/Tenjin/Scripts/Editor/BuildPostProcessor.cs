@@ -194,7 +194,16 @@ public class BuildPostProcessor : MonoBehaviour
 
         string zipPathInUnity = FindXCFrameworkZip();
         if (zipPathInUnity == null) return;
-        string extractionPath = Path.Combine(path, "Frameworks");
+        string extractionPath = Path.GetFullPath(Path.Combine(path, "Frameworks"));
+#if UNITY_EDITOR_WIN
+        // The simulator dSYM contains paths longer than MAX_PATH in ordinary Unity exports.
+        if (!extractionPath.StartsWith(@"\\?\", System.StringComparison.Ordinal))
+        {
+            extractionPath = extractionPath.StartsWith(@"\\", System.StringComparison.Ordinal)
+                ? @"\\?\UNC\" + extractionPath.Substring(2)
+                : @"\\?\" + extractionPath;
+        }
+#endif
         string frameworkPath = Path.Combine(extractionPath, "TenjinSDK.xcframework");
 
         if (Directory.Exists(frameworkPath))
@@ -215,19 +224,23 @@ public class BuildPostProcessor : MonoBehaviour
         }
         catch (IOException e)
         {
-            Debug.LogError("Failed to extract zip file: " + e.Message);
-            return;
+            throw new UnityEditor.Build.BuildFailedException("Failed to extract TenjinSDK.xcframework: " + e.Message);
         }
 
         // Add the .xcframework to the Xcode project and embed it in the main target
-        AddFrameworkToXcodeProject(proj, targetGuid, unityFrameworkTargetGuid, frameworkPath);
+        AddFrameworkToXcodeProject(proj, targetGuid, unityFrameworkTargetGuid);
 
         File.WriteAllText(projPath, proj.WriteToString());
     }
 
-    private static void AddFrameworkToXcodeProject(PBXProject proj, string targetGuid, string unityFrameworkTargetGuid, string frameworkPath)
+    private static void AddFrameworkToXcodeProject(PBXProject proj, string targetGuid, string unityFrameworkTargetGuid)
     {
-        string fileGuid = proj.AddFile(frameworkPath, "Frameworks/TenjinSDK.xcframework");
+        const string frameworkPath = "Frameworks/TenjinSDK.xcframework";
+        string fileGuid = proj.FindFileGuidByProjectPath(frameworkPath);
+        // An appended export can still have the previous link, embed and absolute file references.
+        if (!string.IsNullOrEmpty(fileGuid))
+            proj.RemoveFile(fileGuid);
+        fileGuid = proj.AddFile(frameworkPath, frameworkPath, PBXSourceTree.Source);
         proj.AddFileToEmbedFrameworks(targetGuid, fileGuid);
 
         proj.AddFileToBuildSection(targetGuid, proj.GetFrameworksBuildPhaseByTarget(targetGuid), fileGuid);

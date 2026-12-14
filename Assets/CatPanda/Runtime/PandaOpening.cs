@@ -19,22 +19,24 @@ namespace CatPanda
     {
         const int PreviewLayer=30;
         const int ShakeChannel=1<<11;
-        const float CloseUpAt=1.48f;
-        const float SideCut=2.82f;
-        const float QuakeAt=3.22f;
+        const float StockedPass=2f;
+        const float CloseUpAt=StockedPass+1.48f;
+        const float SideCut=StockedPass+2.82f;
+        const float QuakeAt=StockedPass+3.22f;
         const float AudioImpactAt=2.02f;
         const float ShakeDuration=2.30f;
-        const float MinimumShot=5.40f;
+        const float MinimumShot=StockedPass+5.40f;
         const double LoadingHintDelay=.4;
         public bool Opaque {get;private set;}
         Camera view;
         GameObject stage,skip;
         CanvasGroup curtain;
-        Text loading;
+        RectTransform loading;
         CinemachineCamera introCamera;
         CinemachineImpulseListener listener;
         CinemachineImpulseManager.ImpulseEvent quake;
-        Sequence shot;
+        float shotTime;
+        AudioSource tremorAudio;
         Tween fading;
         PandaOpeningStock[] stock;
         Vector3 closeUpTarget;
@@ -96,13 +98,10 @@ namespace CatPanda
                 var clip=Resources.Load<AudioClip>("CatPanda/Opening/Rack tremor");
                 if(clip)
                 {
-                    var audio=stage.AddComponent<AudioSource>();audio.playOnAwake=false;
-                    audio.spatialBlend=0;audio.clip=clip;audio.PlayDelayed(QuakeAt-AudioImpactAt);
+                    tremorAudio=stage.AddComponent<AudioSource>();tremorAudio.playOnAwake=false;
+                    tremorAudio.spatialBlend=0;tremorAudio.clip=clip;
                 }
             }
-            shot=DOTween.Sequence().SetUpdate(true);
-            shot.Append(DOTween.To(()=>0f,SampleShot,shotEnd,shotEnd).SetEase(Ease.Linear));
-            shot.AppendCallback(()=>Close(false));
         }
 
         static float ShotEase(float from,float to,float time)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(from,to,time));
@@ -131,25 +130,33 @@ namespace CatPanda
             foreach(var rack in stock)rack.Sample(tremor);
             Vector3 aim;
             float angle,reach,height,fov,dutch=0;
-            if(reduced)
+            if(time<StockedPass)
             {
-                aim=new Vector3(0,.90f,-1.2f);
-                angle=18;reach=6.1f;height=2.1f;fov=38;
+                // Establish the loaded bays before the original wide, insert and spill shots.
+                float glide=reduced?.36f:ShotEase(0,StockedPass,time);
+                aim=new Vector3(Mathf.Lerp(-1.26f,.24f,glide),Mathf.Lerp(1.26f,1.22f,glide),-.08f);
+                angle=Mathf.Lerp(-14f,32f,glide);reach=Mathf.Lerp(5.55f,4.86f,glide);
+                height=Mathf.Lerp(2.24f,1.54f,glide);fov=Mathf.Lerp(39,37,glide);
             }
             else if(time<CloseUpAt)
             {
                 // Pass the island displays on the way into the fully stocked wall aisle.
-                float u=ShotEase(0,CloseUpAt,time);
+                float u=reduced?.6f:ShotEase(StockedPass,CloseUpAt,time);
                 aim=new Vector3(.26f-.23f*u,1.90f-.48f*u,-.68f+.47f*u);
                 angle=Mathf.Lerp(23,8,u);reach=Mathf.Lerp(12.4f,8.15f,u);
                 height=Mathf.Lerp(3.45f,2.24f,u);fov=Mathf.Lerp(46,38,u);
             }
             else if(time<SideCut)
             {
-                float u=ShotEase(CloseUpAt,SideCut,time);
+                float u=reduced?.5f:ShotEase(CloseUpAt,SideCut,time);
                 aim=closeUpTarget+Vector3.right*Mathf.Lerp(-.035f,.017f,u);
                 angle=Mathf.Lerp(14f,4f,u);reach=Mathf.Lerp(.95f,.76f,u);
                 height=aim.y+Mathf.Lerp(.075f,.035f,u);fov=32f;
+            }
+            else if(reduced)
+            {
+                aim=new Vector3(0,.90f,-1.2f);
+                angle=18;reach=6.1f;height=2.1f;fov=38;
             }
             else
             {
@@ -199,10 +206,17 @@ namespace CatPanda
             if(Opaque)
             {
                 if(!revealing && !loading.gameObject.activeSelf && Time.realtimeSinceStartupAsDouble-blackSince>=LoadingHintDelay)
-                    loading.gameObject.SetActive(true);
+                    ShowLoading();
                 return;
             }
             if(closing||!skip||!skip.activeInHierarchy)return;
+            // A cold shader or scene load must not consume an entire camera cut in one frame.
+            float previous=shotTime;
+            shotTime=Mathf.Min(shotEnd,shotTime+Mathf.Min(Time.unscaledDeltaTime,.08f));
+            if(tremorAudio && previous<QuakeAt-AudioImpactAt && shotTime>=QuakeAt-AudioImpactAt)
+                tremorAudio.Play();
+            SampleShot(shotTime);
+            if(shotTime>=shotEnd){Close(false);return;}
             if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(KeyCode.Space))Close(true);
             if(Input.GetMouseButtonDown(0)&&HitSkip(Input.mousePosition))Close(true);
             for(int i=0;i<Input.touchCount;i++)
@@ -217,7 +231,7 @@ namespace CatPanda
             closing=true;skip.SetActive(false);
             if(skipped)
             {
-                PandaServices.IntroSkipped(shot.Elapsed());shot.Pause();StopQuake();
+                PandaServices.IntroSkipped(shotTime);StopQuake();
                 if(listener)listener.enabled=false;
                 var audio=stage.GetComponent<AudioSource>();
                 if(audio)
@@ -251,6 +265,23 @@ namespace CatPanda
             fading=DOTween.To(()=>curtain.alpha,a=>curtain.alpha=a,0,.30f).SetUpdate(true)
                 .OnComplete(()=>{curtain.gameObject.SetActive(false);onPlayable?.Invoke();});
         }
+        void ShowLoading()
+        {
+            loading.gameObject.SetActive(true);
+            // Use only the small UI atlas here. The toy catalogue is still loading asynchronously.
+            var cat=Rect("Mascot",loading,Vector2.zero,Vector2.zero).gameObject.AddComponent<Image>();
+            PandaPlayerHud.Dock(cat.rectTransform,.5f,.5f,0,68,156,156);
+            PandaSkin.Decorate(cat,"Mascot");cat.raycastTarget=false;
+            PandaSkin.Pop(cat.rectTransform);
+            var ribbon=Rect("Ribbon",loading,Vector2.zero,Vector2.zero).gameObject.AddComponent<Image>();
+            PandaPlayerHud.Dock(ribbon.rectTransform,.5f,.5f,0,-49,330,77);
+            PandaSkin.Decorate(ribbon,"Red");ribbon.raycastTarget=false;
+            var label=Label("Caption",ribbon.rectTransform,new Vector2(.11f,.12f),new Vector2(.89f,.88f),PandaServices.Translate("Loading"),34);
+            label.alignByGeometry=true;label.resizeTextForBestFit=true;label.resizeTextMinSize=16;label.resizeTextMaxSize=34;
+            PandaSkin.Outline(label);
+            var dots=PandaPlayerHud.Dock(Rect("Waiting",loading,Vector2.zero,Vector2.zero),.5f,.5f,0,-119,120,40);
+            PandaSkin.LoadingDots(dots);
+        }
         void BuildOverlay()
         {
             var root=new GameObject("Intro transition",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));
@@ -260,12 +291,21 @@ namespace CatPanda
             scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=.5f;
             var cover=Rect("Fade",root.transform,Vector2.zero,Vector2.one);var fill=cover.gameObject.AddComponent<Image>();fill.color=Color.black;fill.raycastTarget=false;
             curtain=cover.gameObject.AddComponent<CanvasGroup>();curtain.blocksRaycasts=false;
-            loading=Label("Loading",cover, new Vector2(.22f,.07f),new Vector2(.78f,.16f),PandaServices.Translate("Loading"),24);
-            var box=Rect("Skip",root.transform,new Vector2(.86f,.040f),new Vector2(.985f,.15f));skip=box.gameObject;
-            var badge=Rect("Skip background",box,new Vector2(.14f,.16f),new Vector2(.94f,.79f));
-            var bg=badge.gameObject.AddComponent<Image>();bg.color=new Color32(28,25,31,165);bg.raycastTarget=false;
-
-            var skipText=Label("Label",badge,Vector2.zero,Vector2.one,PandaServices.Translate("Skip"),20);
+            loading=Rect("Loading",cover,Vector2.zero,Vector2.one);
+            var background=loading.gameObject.AddComponent<Image>();
+            background.color=new Color32(70,23,35,255);background.raycastTarget=false;
+            loading.gameObject.SetActive(false);
+            Rect bounds=Screen.safeArea;
+            var safe=Rect("Safe area",root.transform,bounds.min/new Vector2(Screen.width,Screen.height),
+                bounds.max/new Vector2(Screen.width,Screen.height));
+            var box=PandaPlayerHud.Dock(Rect("Skip",safe,Vector2.one,Vector2.one),1,0,-105,60,178,80);
+            skip=box.gameObject;
+            var badge=Rect("Skip background",box,new Vector2(.04f,.09f),new Vector2(.96f,.91f));
+            var bg=badge.gameObject.AddComponent<Image>();PandaSkin.Decorate(bg,"Dark");bg.raycastTarget=false;
+            var arrow=Rect("Fast forward",badge,new Vector2(.68f,.24f),new Vector2(.87f,.76f)).gameObject.AddComponent<Image>();
+            PandaSkin.Decorate(arrow,"Guide");arrow.raycastTarget=false;
+            var skipText=Label("Label",badge,new Vector2(.1f,.13f),new Vector2(.66f,.87f),PandaServices.Translate("SKIP"),25);
+            skipText.alignByGeometry=true;skipText.resizeTextForBestFit=true;skipText.resizeTextMinSize=13;skipText.resizeTextMaxSize=25;
             PandaSkin.Outline(skipText);
             skip.SetActive(false);
         }
@@ -282,7 +322,7 @@ namespace CatPanda
         }
         void OnDestroy()
         {
-            shot?.Kill();fading?.Kill();
+            fading?.Kill();
             StopQuake();
 
         }

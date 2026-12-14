@@ -15,13 +15,17 @@ namespace CatPanda
             public Quaternion from,to;
             public float scale,endScale,progress;
             public Tween motion;
+            public Vector2 source,bend;
+            public PandaMagnetTrail trail;
+            public List<Vector3> dropPath;
             public FlightKind kind;
             public bool rackComplete,floorComplete;
-            public float started;
+            public float started,delay;
             public bool launched;
         }
         readonly List<Flight> flights=new List<Flight>(12);
         readonly Dictionary<int,Stack<Transform>> visualPool=new Dictionary<int,Stack<Transform>>();
+        readonly Stack<PandaMagnetTrail> freeTrails=new Stack<PandaMagnetTrail>();
         PandaArt art;
         Transform selectedVisual,visualRoot;
         int selectedVisualType=-1;
@@ -160,20 +164,38 @@ namespace CatPanda
             }
             p=view.transform.position+delta*fraction;scale*=fraction*1.12f;
         }
-        void StartFlight(int id,int type,FlightKind kind,Vector3 start,Quaternion from,float scale,Vector3 end,Quaternion to,float endScale,float delay=0,bool completed=false)
+        void StartFlight(int id,int type,FlightKind kind,Vector3 start,Quaternion from,float scale,Vector3 end,Quaternion to,float endScale,float delay=0,bool completed=false,List<Vector3> dropPath=null)
         {
             StopFlight(id);
             if(kind==FlightKind.Place||kind==FlightKind.Drop)world.SetHidden(id,true);
             var t=Acquire(type);t.SetPositionAndRotation(start,from);t.localScale=Vector3.one*scale;
             var flight=new Flight{id=id,type=type,kind=kind,start=start,target=end,from=from,to=to,scale=scale,
-                endScale=endScale,visual=t,rackComplete=completed,started=Time.time};
+                endScale=endScale,visual=t,dropPath=dropPath,rackComplete=completed,started=Time.time,delay=delay};
             flights.Add(flight);
             if(kind==FlightKind.Place)
             {
                 flight.floorComplete=floor.PlacedCount==floor.ToyCount;
-                FramePlacement(flight);return;
+                if(delay==0)FramePlacement(flight);
+                else t.gameObject.SetActive(false);
+                return;
             }
-            float duration=kind==FlightKind.Magnet?.70f:kind==FlightKind.Drop?.34f:.28f;
+            if(kind==FlightKind.Magnet)
+            {
+                var screen=view.WorldToViewportPoint(start);
+                float side=view.transform.InverseTransformPoint(start).x<0?0:1;
+                // Behind-camera and off-screen toys enter from their corresponding edge.
+                float lane=(id%5)*.058f;
+                bool visible=screen.z>view.nearClipPlane && screen.x>0 && screen.x<1 && screen.y>0 && screen.y<1;
+                flight.source=visible?(Vector2)screen:new Vector2(side,.28f+lane);
+                flight.bend=new Vector2(.29f+.04f*side+lane*.55f,.68f+lane);
+                if(!PandaSkin.ReducedMotion)
+                {
+                    flight.trail=freeTrails.Count>0?freeTrails.Pop():hud.NewTrail();
+                    flight.trail.gameObject.SetActive(false);
+                }
+                t.gameObject.SetActive(false);
+            }
+            float duration=kind==FlightKind.Magnet?.82f:kind==FlightKind.Drop?(dropPath.Count-1)*ThrowStep:.28f;
             // DOTween owns the flight clock. The hand endpoint stays live while the camera turns.
             flight.motion=DOTween.To(()=>flight.progress,v=>flight.progress=v,1f,duration)
                 .SetDelay(delay).SetEase(Ease.Linear).SetUpdate(true).SetTarget(t);
@@ -187,11 +209,13 @@ namespace CatPanda
             var f=flights[i];
             if(f==placementFlight)placementFlight=null;
             f.motion?.Kill();
+            if(f.trail){f.trail.gameObject.SetActive(false);freeTrails.Push(f.trail);}
             if(f.kind==FlightKind.Drop||f.kind==FlightKind.Place)world.SetHidden(f.id,false);
             Release(f.type,f.visual);flights.RemoveAt(i);
             if(!cue)return;
             if(f.kind==FlightKind.Place)
             {
+                world.ShineOnLanding(f.id);
                 int rack=floor.ItemRack(f.id);
                 bool followup=rack==lastLandedRack && Time.unscaledTime-lastShelfContact<=PlaceSequenceGap;
                 Play(followup?placeFollowupClip:placeClip,.75f);
@@ -211,7 +235,9 @@ namespace CatPanda
                 var f=flights[i];
                 if(f.kind==FlightKind.Place)
                 {
-                    float travelAge=Time.time-f.started-FrameSlotTime;
+                    float travelAge=Time.time-f.started-FrameSlotTime-f.delay;
+                    if(f.delay>0 && travelAge<0)continue;
+                    if(!f.visual.gameObject.activeSelf)f.visual.gameObject.SetActive(true);
                     if(!f.launched)
                     {
                         HandPose(f.type,out f.start,out f.from,out f.scale);
@@ -220,11 +246,12 @@ namespace CatPanda
                     f.progress=Mathf.Clamp01(travelAge/PlaceTravelTime);
                 }
                 float p=f.progress;
+                if(f.kind==FlightKind.Magnet && p<=0)continue;
                 bool toHand=f.kind==FlightKind.Pick||f.kind==FlightKind.Magnet;
                 if(toHand)HandPose(f.type,out f.target,out f.to,out f.endScale);
                 if(p>=1){EndFlight(i,true);continue;}
                 float u=p*p*(3f-2f*p);
-                float lift=f.kind==FlightKind.Magnet?.3f:f.kind==FlightKind.Drop?.16f:f.kind==FlightKind.Place?.08f:.08f;
+                const float lift=.08f;
                 Vector3 pos=Vector3.LerpUnclamped(f.start,f.target,u)+Vector3.up*(4f*p*(1f-p)*lift);
                 if(f.kind==FlightKind.Place&&u>.76f)
                 {
@@ -234,10 +261,35 @@ namespace CatPanda
                     pos=Vector3.Lerp(pos,approach,Mathf.SmoothStep(0,1,Mathf.InverseLerp(.76f,.92f,u)));
                 }
                 Quaternion rot=Quaternion.Slerp(f.from,f.to,u);
-                if(toHand)rot*=Quaternion.Euler(0,12f*Mathf.Sin(p*Mathf.PI),0);
+                if(f.kind==FlightKind.Drop)
+                {
+                    float frame=p*(f.dropPath.Count-1);
+                    int sample=Mathf.Min((int)frame,f.dropPath.Count-2);
+                    pos=Vector3.Lerp(f.dropPath[sample],f.dropPath[sample+1],frame-sample);
+                    float tumble=Mathf.Sin(Mathf.PI*p);
+                    rot=Quaternion.AngleAxis(42*tumble,f.from*Vector3.right)*rot*Quaternion.Euler(0,0,18*tumble);
+                }
+                float scale=Mathf.Lerp(f.scale,f.endScale,u);
+                if(f.kind==FlightKind.Magnet)
+                {
+                    if(!f.visual.gameObject.activeSelf)f.visual.gameObject.SetActive(true);
+                    var hand=view.WorldToViewportPoint(f.target);
+                    Vector2 point=hand;
+                    if(f.trail)
+                    {
+                        if(!f.trail.gameObject.activeSelf)f.trail.gameObject.SetActive(true);
+                        point=f.trail.Trace(f.source,f.bend,hand,p);
+                    }
+                    // Keep the toy in front of aisle geometry. Preserve its apparent size at the hand.
+                    float depth=Mathf.Min(hand.z,.21f);
+                    pos=view.ViewportToWorldPoint(new Vector3(point.x,point.y,depth));
+                    scale=f.endScale*(depth/hand.z)*Mathf.Lerp(.22f,1,u);
+                    rot=f.to*Quaternion.Euler(0,0,f.trail?Mathf.Sin(p*Mathf.PI)*19:0);
+                }
+                if(toHand && !PandaSkin.ReducedMotion)rot*=Quaternion.Euler(0,12f*Mathf.Sin(p*Mathf.PI),0);
                 f.visual.SetPositionAndRotation(pos,rot);
-                f.visual.localScale=Vector3.one*Mathf.Lerp(f.scale,f.endScale,u);
-                float rim=toHand?u:1-u;
+                f.visual.localScale=Vector3.one*scale;
+                float rim=f.kind==FlightKind.Magnet?1:toHand?u:1-u;
                 if(rim>.01f)world.DrawHeldOutline(f.type,f.visual,rim);
                 if((f.id==active && toHand) || (f.kind==FlightKind.Place && p<.46f))handOccupied=true;
             }
