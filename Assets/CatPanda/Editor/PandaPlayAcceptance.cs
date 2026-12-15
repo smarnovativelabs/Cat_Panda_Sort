@@ -489,15 +489,14 @@ namespace CatPanda.Editor
                 if(!entry.World.TryEditorDisplayMatrix(firstPickupId,out _))return;
                 VerifyProgress(1f/entry.Floor.ToyCount);
                 VerifyRackMarker(false,entry.Floor.RackSlots(destinationRack));
-                VerifyToyScale(entry,firstPickupId,1f);
+                VerifyToyScale(entry,firstPickupId,entry.Floor.RackScale(firstPickupId,destinationRack));
                 NextPanelStep(124,.16f);
             }
             else if(step==124)
             {
                 Capture("placed");
-                firstFrame=Time.frameCount;
-                nextStep=EditorApplication.timeSinceStartup+.58;
-                step=115;
+                // Check the first visible Search frame before the shorter Next delay expires.
+                NextPanelStep(115,0);
             }
             else if(step==115)
             {
@@ -842,7 +841,8 @@ namespace CatPanda.Editor
                 Require(entry.Floor.ItemRack(cueToy)==cueRack && entry.World.EditorGhostRack==cueRack &&
                     entry.World.EditorGhostMatrix==previewBeforeTap,"The landing cue moved when the toy left the hand.");
                 var model=PandaArt.Load().toys[entry.Floor.ToyType(cueToy)];
-                var placed=Matrix4x4.TRS(entry.Floor.DisplayCenter(cueToy),entry.Floor.DisplayRotation(cueToy),Vector3.one)*model.MeshMatrix;
+                var scale=entry.Floor.RackScale(cueToy,cueRack);
+                var placed=Matrix4x4.TRS(entry.Floor.DisplayCenter(cueToy),entry.Floor.DisplayRotation(cueToy),Vector3.one*scale)*model.MeshMatrix;
                 Require(placed==previewBeforeTap,"Committed pose differs from the preview mesh.");
                 if(step==49)
                 {
@@ -867,52 +867,87 @@ namespace CatPanda.Editor
             var floor=entry.Floor;
             entry.Player.enabled=true;
             entry.Player.SetMenu(false);
-            while(floor.SelectedId>=0)
+            void EmptyHand()
             {
-                int id=floor.SelectedId;
-                Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not empty the test hand.");
+                while(floor.SelectedId>=0)
+                {
+                    int id=floor.SelectedId;
+                    Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not empty the test hand.");
+                }
             }
+            EmptyHand();
+            // Spend the starter supplies on a plentiful variant, leaving cash available.
+            const int sampleType=3;
+            var hits=new List<PandaMagnetPickup>();
+            Require(floor.Pick(floor.NearestLoose(sampleType,Vector3.zero)),"Missing booster test toy.");
+            for(int n=floor.SupplyBalance("Search");n>0;n--)Require(floor.UseSearch(sampleType),"Could not spend Search.");
+            for(int n=floor.SupplyBalance("Magnet");n>0;n--)
+            {
+                Require(floor.UseMagnet(sampleType,hits),"Could not spend Magnet.");
+                int id=floor.SelectedId;
+                Require(floor.Place(id,floor.ChooseRack(id,Vector3.zero),out _),"Could not free a hand slot.");
+            }
+            void CheckEmpty(string kind,string message)
+            {
+                int before=floor.SupplyBalance("Cash"),held=floor.InventoryCount;
+                Require(floor.SupplyBalance(kind)==0 && before>=30,"Expected an empty booster with cash available.");
+                PressHud(kind);
+                var face=ButtonIn("Sorting HUD","Refill "+kind).transform.Find("Face");
+                Require(GameObject.Find("Sorting HUD/Safe area/Status").GetComponent<Text>().text==PandaServices.Translate(message) &&
+                    (PlayerPrefs.GetInt("CatPanda.ReducedMotion")==1 || DG.Tweening.DOTween.IsTweening(face)) &&
+                    !GameObject.Find("Modal backdrop") && floor.SupplyBalance("Cash")==before && floor.InventoryCount==held,
+                    "Empty "+kind+" should only show a message and pulse its refill button.");
+            }
+            CheckEmpty("Search","No Searches left!");
+            CheckEmpty("Magnet","No Magnets left!");
+            EmptyHand();
             int rack=0;
             while(rack<floor.RackCount && (floor.RackFilled(rack)==0 ||
                 floor.NearestLoose(floor.RackType(rack),Vector3.zero)<0))rack++;
             Require(rack<floor.RackCount,"Missing stocked rack with loose matches.");
             int type=floor.RackType(rack),stock=floor.RackFilled(rack);
-            int Wallet()=>floor.SupplyBalance("Cash")+PandaFloor.SearchPrice*floor.SupplyBalance("Search")+
-                PandaFloor.MagnetPrice*floor.SupplyBalance("Magnet");
-            void Aim(int index)
-            {
-                var sign=entry.World.RackPosition(index);
-                SpillView(entry,sign+floor.RackRotation(index)*Vector3.forward*1.8f,sign);
-                Physics.SyncTransforms();
-            }
+            int cash=floor.SupplyBalance("Cash");
+            bool Balances(int searches,int magnets)=>floor.SupplyBalance("Cash")==cash &&
+                floor.SupplyBalance("Search")==searches && floor.SupplyBalance("Magnet")==magnets;
             var search=ButtonIn("Sorting HUD","Search");
             var magnet=ButtonIn("Sorting HUD","Magnet");
-            int initial=Wallet();
-            Aim(blockedBoard);
-            search.onClick.Invoke();magnet.onClick.Invoke();
-            Require(Wallet()==initial && floor.InventoryCount==0,"Empty shelf accepted a HUD booster.");
             int sample=0;
             while(sample<floor.ToyCount && floor.ItemRack(sample)!=rack)sample++;
             Require(sample<floor.ToyCount,"Stocked rack has no placed toy.");
             var center=floor.DisplayCenter(sample);
-            SpillView(entry,center+floor.RackRotation(rack)*Vector3.forward*1.45f,center);
+            var eye=center+floor.RackRotation(rack)*Vector3.forward*1.45f;
+            SpillView(entry,eye,center);
+            Physics.SyncTransforms();
+            int aimed=entry.Player.EditorStockUnderAim();
+            Require(aimed>=0 && floor.ItemRack(aimed)==rack,"Empty booster test missed the stocked toy.");
+            CheckEmpty("Search","No Searches left!");
+            CheckEmpty("Magnet","No Magnets left!");
+            Require(floor.GrantSupply("Search",2,"hud-search") && floor.GrantSupply("Magnet",1,"hud-magnet"),
+                "Could not refill HUD boosters.");
+            var sign=entry.World.RackPosition(blockedBoard);
+            SpillView(entry,sign+floor.RackRotation(blockedBoard)*Vector3.forward*1.8f,sign);
+            Physics.SyncTransforms();
+            search.onClick.Invoke();magnet.onClick.Invoke();
+            Require(Balances(2,1) && floor.InventoryCount==0,"Empty shelf accepted a HUD booster.");
+            SpillView(entry,eye,center);
             var blocker=new GameObject("Test rack sight obstruction").AddComponent<BoxCollider>();
             blocker.transform.position=entry.View.transform.position+entry.View.transform.forward*.4f;
             blocker.size=Vector3.one*.20f;
             Physics.SyncTransforms();
             search.onClick.Invoke();magnet.onClick.Invoke();
-            Require(Wallet()==initial && floor.InventoryCount==0,"Booster used stock through a wall.");
+            Require(Balances(2,1) && floor.InventoryCount==0,"Booster used stock through a wall.");
             blocker.enabled=false;Object.Destroy(blocker.gameObject);
             Physics.SyncTransforms();
             int target=entry.Player.EditorStockUnderAim();
             Require(target>=0 && floor.ItemRack(target)==rack && floor.ToyType(target)==type,
                 "Crosshair missed the actual shelf toy.");
             search.onClick.Invoke();search.onClick.Invoke();
-            Require(Wallet()==initial-PandaFloor.SearchPrice && floor.InventoryCount==0,"Rack search missed or charged twice.");
+            Require(Balances(1,1) && floor.InventoryCount==0,"Rack search missed or charged twice.");
             magnet.onClick.Invoke();
-            Require(Wallet()==initial-PandaFloor.SearchPrice-PandaFloor.MagnetPrice && floor.InventoryCount>0 &&
+            Require(Balances(1,0) && floor.InventoryCount>0 &&
                 floor.ToyType(floor.SelectedId)==type && floor.RackFilled(rack)==stock,"Rack HUD magnet changed stock or charged incorrectly.");
-            Debug.Log("PANDA_RACK_BOOSTER_HUD_PASS | empty and occluded racks rejected; directly aimed shelf toy accepted Search and Magnet; repeat Search free");
+            CheckEmpty("Magnet","No Magnets left!");
+            Debug.Log("PANDA_RACK_BOOSTER_HUD_PASS | zero credits show hints and pulse refill, stocked rack uses credits only, repeat Search free");
         }
         static void BoardView(PandaFloorEntry entry,int rack)
         {

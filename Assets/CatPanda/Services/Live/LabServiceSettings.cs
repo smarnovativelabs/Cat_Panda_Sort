@@ -17,8 +17,8 @@ namespace CatPanda
         public string removeAdsProductId="catpanda.remove_ads", smallCashProductId="catpanda.cash.small", largeCashProductId="catpanda.cash.large";
         public string searchPackProductId="catpanda.search",magnetPackProductId="catpanda.magnet",slotPackProductId="catpanda.slots";
         [Min(1)] public int searchPackAmount=25,magnetPackAmount=10,slotPackAmount=5;
-        [Min(1)] public int rewardedCashAmount=50,rewardedSearchAmount=3,rewardedMagnetAmount=2,rewardedSlotAmount=1;
-        [Min(1)] public int smallCashAmount=1000, largeCashAmount=5000;
+        [Min(1)] public int rewardedCashAmount=30,rewardedSearchAmount=5,rewardedMagnetAmount=2,rewardedSlotAmount=1;
+        [Min(1)] public int smallCashAmount=350, largeCashAmount=1500;
         [TextArea] public string googlePlayPublicKey;
         public string privacyPolicyUrl;
         public string tenjinApiKey;

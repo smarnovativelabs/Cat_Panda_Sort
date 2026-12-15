@@ -481,6 +481,8 @@ Rack limit reached	Лимит полок исчерпан
 Fill its rack first	Заполни её полку
 Use a matching rack	Выбери нужную полку
 Aim at a stocked rack	Наведи прицел на полку с игрушками
+No Searches left!	Попытки поиска закончились!
+No Magnets left!	Магниты закончились!
 
 Move with the joystick.	Двигайся джойстиком.
 Swipe right side to look.	Веди пальцем справа, чтобы осмотреться.

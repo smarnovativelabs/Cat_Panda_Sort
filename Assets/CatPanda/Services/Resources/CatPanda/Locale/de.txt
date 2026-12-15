@@ -467,6 +467,8 @@ Rack limit reached	Regallimit erreicht
 Fill its rack first	Erst sein Regal füllen
 Use a matching rack	Passendes Regal nutzen
 Aim at a stocked rack	Ziele auf ein belegtes Regal
+No Searches left!	Keine Suchen mehr übrig!
+No Magnets left!	Keine Magnete mehr übrig!
 
 Move with the joystick.	Laufe mit dem Joystick.
 Swipe right side to look.	Wische rechts, um dich umzusehen.

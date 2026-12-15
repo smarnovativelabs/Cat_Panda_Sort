@@ -27,6 +27,8 @@ WIDTH = 1.601
 DEPTH = .631
 WALL_GAP = .020
 DECKS = ((1.2912, 1.7193), (.9493, 1.2554), (.5876, .9136), (.2410, .5518))
+# Match PandaFloor.RackScale. Leave 1 mm above the toy on the shortest deck.
+MAX_SHELF_HEIGHT = .305
 
 
 def fixtures():
@@ -84,8 +86,7 @@ def fixtures():
     return racks
 
 
-def seats(center, span, extent):
-    count = int(span / (extent + .005))
+def seats(center, span, extent, count):
     if count < 2:
         return [center] if count else []
     pitch = min((span - extent - .005) / (count - 1), extent + .06)
@@ -94,11 +95,28 @@ def seats(center, span, extent):
 
 def shelf_slots(size):
     width, height, depth = size
-    xs = seats(.00355, 1.3695, width)
-    zs = seats(.03375, .4915, depth)
-    return [(x, base + .0001 + height / 2, z, 0)
-            for base, ceiling in DECKS if base + .0001 + height + .001 <= ceiling
-            for z in zs for x in reversed(xs)]
+    # Keep the original capacity used by saved rack assignments and the stock budget.
+    columns = int(1.3695 / (width + .005))
+    rows = int(.4915 / (depth + .005))
+    capacity = columns * rows * sum(base + height + .0011 <= ceiling for base, ceiling in DECKS)
+    if not capacity:
+        return []
+
+    # Fit tall models to every deck, spreading the same stock over centred rows.
+    scale = min(1, MAX_SHELF_HEIGHT / height)
+    per_deck, extra = divmod(capacity, len(DECKS))
+    points = []
+    for i, (base, _) in enumerate(DECKS):
+        count = per_deck + (i < extra)
+        if not count:
+            continue
+        row_count = math.ceil(count / columns)
+        per_row, remainder = divmod(count, row_count)
+        y = base + .0001 + height * scale / 2
+        for j, z in enumerate(seats(.03375, .4915, depth * scale, row_count)):
+            xs = seats(.00355, 1.3695, width * scale, per_row + (j < remainder))
+            points.extend((x, y, z, 0) for x in reversed(xs))
+    return points
 
 
 def stock_clears_fixtures(layout, stock, sizes):

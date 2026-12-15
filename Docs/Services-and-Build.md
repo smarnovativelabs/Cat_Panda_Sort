@@ -34,14 +34,18 @@ All 15 service recovery scenarios adapted from Lab passed. They covered Android 
 
 ## Store catalogue
 
-| Product ID | Store product type | Delivery |
-| --- | --- | --- |
-| `catpanda.remove_ads` | Non-consumable | Removes automatic interstitials |
-| `catpanda.cash.small` | Consumable | 1,000 cash |
-| `catpanda.cash.large` | Consumable | 5,000 cash |
-| `catpanda.search` | Consumable | 25 Search uses |
-| `catpanda.magnet` | Consumable | 10 Magnet uses |
-| `catpanda.slots` | Consumable | 5 permanent carry slots, within the 60-slot limit |
+Unity reads localized prices from the store. The US prices below are for manual setup in Google Play Console. Create one Buy option per product and leave multi-quantity purchases off. The game validates one unit per transaction.
+
+| Product ID | Suggested purchase option ID | US price (USD) | Unity type | Delivery |
+| --- | --- | ---: | --- | --- |
+| `catpanda.cash.small` | `smallcash` | $1.19 | Consumable | 350 cash |
+| `catpanda.cash.large` | `bigcash` | $4.29 | Consumable | 1,500 cash |
+| `catpanda.search` | `searches` | $1.99 | Consumable | 25 Search uses |
+| `catpanda.magnet` | `magnets` | $4.99 | Consumable | 10 Magnet uses |
+| `catpanda.slots` | `capacity` | $4.99 | Consumable | 5 permanent carry slots, within the 60-slot limit |
+| `catpanda.remove_ads` | `removeads` | $3.29 | Non-consumable | Removes automatic interstitials. Optional rewarded videos remain available. |
+
+Each completed rewarded video grants the selected reward of 30 cash, 5 Search uses, 2 Magnet uses or 1 carry slot, subject to the slot limit.
 
 ## MAX mediation
 

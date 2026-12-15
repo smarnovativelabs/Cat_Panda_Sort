@@ -470,6 +470,8 @@ Rack limit reached	Limite scaffali raggiunto
 Fill its rack first	Riempi il suo scaffale
 Use a matching rack	Usa lo scaffale giusto
 Aim at a stocked rack	Mira a uno scaffale con giocattoli
+No Searches left!	Hai esaurito le ricerche!
+No Magnets left!	Hai esaurito i magneti!
 
 Move with the joystick.	Muoviti con il joystick.
 Swipe right side to look.	Scorri sul lato destro per guardarti intorno.

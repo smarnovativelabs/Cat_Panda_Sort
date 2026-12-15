@@ -478,6 +478,8 @@ Rack limit reached	棚の上限です
 Fill its rack first	今の棚を埋めよう
 Use a matching rack	合う棚を選ぼう
 Aim at a stocked rack	おもちゃのある棚を狙おう
+No Searches left!	検索の残り回数がありません！
+No Magnets left!	マグネットがありません！
 
 Move with the joystick.	スティックで移動しよう。
 Swipe right side to look.	画面右側をスワイプして見回そう。

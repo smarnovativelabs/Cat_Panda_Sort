@@ -657,6 +657,8 @@ Rack limit reached	Rack limit reached
 Fill its rack first	Fill its rack first
 Use a matching rack	Use a matching rack
 Aim at a stocked rack	Aim at a stocked rack
+No Searches left!	No Searches left!
+No Magnets left!	No Magnets left!
 
 Move with the joystick.	Move with the joystick.
 Swipe right side to look.	Swipe right side to look.

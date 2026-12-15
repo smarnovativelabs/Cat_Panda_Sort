@@ -140,7 +140,8 @@ namespace CatPanda.Editor
                 items[last].index=item.index;old.ids.RemoveAt(old.ids.Count-1);old.dirty=true;item.cell=null;
             }
             var state=floor.ToyState(id);if(state==PandaDisplayState.Carried)return;
-            item.type=floor.ToyType(id);item.center=floor.DisplayCenter(id);item.scale=state==PandaDisplayState.Loose?1.5f:1;
+            item.type=floor.ToyType(id);item.center=floor.DisplayCenter(id);
+            item.scale=state==PandaDisplayState.Loose?1.5f:floor.RackScale(id,floor.ItemRack(id));
             var rotation=floor.DisplayRotation(id);
             item.up=state==PandaDisplayState.Loose && (rotation*Vector3.up).y<.995f?rotation*Vector3.up:Vector3.zero;
             item.realAtDistance=state==PandaDisplayState.Loose && (floor.PileSupport(id)>=0||floor.SupportsPileToy(id));

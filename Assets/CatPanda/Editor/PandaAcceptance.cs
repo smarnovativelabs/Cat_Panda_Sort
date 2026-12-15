@@ -44,7 +44,7 @@ namespace CatPanda.Editor
                 CheckBoosterRecovery(bytes,rewardJournal);
                 CheckStore(bytes,storeJournal);
                 PandaSnapshotAcceptance.Check(bytes,sortJournal,folder);
-                Debug.Log("PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6860 unique toys and rack slots | 219 vertical shelves and 25 quotas | completed-floor reload | truncated last transaction recovered | search 6/magnet 30 | three cash bundles, prorated slot cap and duplicate grants verified");
+                Debug.Log("PANDA_ACCEPTANCE_PASS | Full sorts=2 | 6860 unique toys and rack slots | 219 vertical shelves and 25 quotas | completed-floor reload | truncated last transaction recovered | boosters require credits | three cash bundles, prorated slot cap and duplicate grants verified");
             }
             finally
             {
@@ -378,6 +378,9 @@ namespace CatPanda.Editor
                 }
                 var positions=new HashSet<Vector3>();
                 var lastSlot=new Vector3[floor.RackCount];
+                var decks=new (float bottom,float top)[]{(1.2912f,1.7193f),(.9493f,1.2554f),(.5876f,.9136f),(.2410f,.5518f)};
+                var deckCounts=new int[floor.RackCount,decks.Length];
+                var rowStart=new float[floor.RackCount];
                 var art=PandaArt.Load();
                 int completions=0;
                 foreach(int id in ids)
@@ -393,17 +396,26 @@ namespace CatPanda.Editor
                     Require(floor.RackType(selected)==floor.ToyType(id),"Mixed rack.");
                     var rotation=floor.RackRotation(selected);
                     var slot=Quaternion.Inverse(rotation)*(floor.DisplayCenter(id)-floor.RackBase(selected));
-                    var size=art.toys[floor.ToyType(id)].size;
+                    var size=art.toys[floor.ToyType(id)].size*floor.RackScale(id,selected);
+                    int deck=Array.FindIndex(decks,d=>Mathf.Abs(slot.y-size.y/2-d.bottom)<.0002f && slot.y+size.y/2<d.top);
+                    Require(deck>=0,"Toy floats or clips a shelf board: "+id);
+                    deckCounts[selected,deck]++;
                     Require(Quaternion.Angle(rotation,floor.DisplayRotation(id))<.01f &&
                         Mathf.Abs(slot.x-.00355f)+size.x/2<=1.3695f/2 && Mathf.Abs(slot.z-.03375f)+size.z/2<=.4915f/2,
                         "Toy does not face forward inside its shelf.");
-                    if(floor.RackFilled(selected)>1)
+                    if(floor.RackFilled(selected)==1)rowStart[selected]=slot.x;
+                    else
                     {
                         var prev=lastSlot[selected];
                         bool sameDeck=Mathf.Abs(slot.y-prev.y)<.0001f;
                         bool sameRow=Mathf.Abs(slot.z-prev.z)<.0001f;
                         Require(slot.y<prev.y-.0001f || sameDeck &&
                             (slot.z>prev.z+.0001f || sameRow && slot.x<prev.x-.0001f),"Shelf fill order changed.");
+                        if(!sameDeck || !sameRow)
+                        {
+                            Require(Mathf.Abs((rowStart[selected]+prev.x)/2-.00355f)<.0001f,"Off-centre shelf row.");
+                            rowStart[selected]=slot.x;
+                        }
                     }
                     lastSlot[selected]=slot;
                     Require(positions.Add(floor.DisplayCenter(id)),"Duplicate logical display position.");
@@ -419,6 +431,9 @@ namespace CatPanda.Editor
                     Require(floor.IsTallShelf(r)&&!floor.IsIslandBin(r),"Horizontal fixture "+r);
                     Require(floor.RackFilled(r)==floor.RackSlots(r) && floor.RackSlots(r)==ExpectedStock[type]/ExpectedRackUses[type],
                         "Unfinished shelf or incorrect capacity "+r);
+                    Require(Mathf.Abs((rowStart[r]+lastSlot[r].x)/2-.00355f)<.0001f,"Off-centre final shelf row.");
+                    for(int deck=0;deck<decks.Length;deck++)
+                        Require(Mathf.Abs(deckCounts[r,deck]-floor.RackSlots(r)/4f)<1f,"Uneven or skipped deck on rack "+r);
                     used[type]++;
                 }
                 for(int t=0;t<count.Length;t++)Require(used[t]==ExpectedRackUses[t],"Shelf quota mismatch: "+t);
@@ -441,11 +456,20 @@ namespace CatPanda.Editor
                 using(var floor=new PandaFloor(layout,path))
                 {
                     int type=floor.ToyType(0);
-                    Require(floor.BoosterVariant(-1)==-1 && floor.BoosterVariant(0)==-1 &&
-                        !floor.UseSearch(type,0) && !floor.UseMagnet(type,hits,0),"Empty rack accepted a booster.");
                     Require(floor.Pick(0),"Missing rack test toy.");
+                    Require(!floor.UseSearch(type) && !floor.UseMagnet(type,hits) && hits.Count==0 &&
+                        floor.InventoryCount==1 && floor.SupplyBalance("Cash")==200,"Empty booster used on a held toy.");
                     rack=floor.ChooseRack(0,Vector3.zero);
                     Require(floor.Place(0,rack,out _),"Could not stock the booster rack.");
+                    long before=new FileInfo(path).Length;
+                    Require(floor.BoosterVariant(rack)==type && !floor.UseSearch(type,rack) && !floor.UseMagnet(type,hits,rack) &&
+                        hits.Count==0 && floor.InventoryCount==0 && floor.SupplyBalance("Cash")==200 &&
+                        new FileInfo(path).Length==before,"Empty booster changed the wallet, hand or journal on a stocked rack.");
+                    Require(floor.GrantSupply("Search",1,"rack-search") && floor.GrantSupply("Magnet",1,"rack-magnet"),
+                        "Could not refill boosters.");
+                    int empty=rack==0?1:0;
+                    Require(floor.BoosterVariant(-1)==-1 && floor.BoosterVariant(empty)==-1 &&
+                        !floor.UseSearch(type,empty) && !floor.UseMagnet(type,hits,empty),"Empty rack accepted a booster.");
                     int otherType=(type+1)%ExpectedStock.Length;
                     int other=floor.NearestLoose(otherType,Vector3.zero);
                     Require(floor.Pick(other) && floor.BoosterVariant(rack)==otherType &&
@@ -454,21 +478,22 @@ namespace CatPanda.Editor
                     cash=floor.SupplyBalance("Cash");
                     Require(cash==200 && floor.BoosterVariant(rack)==type && floor.UseSearch(type,rack),
                         "Invalid attempts charged cash or rack search failed.");
-                    Require(floor.GrantSupply("Magnet",1,"rack-test-credit") && floor.UseMagnet(type,hits,rack) &&
-                        hits.Count==floor.InventoryCapacity,"Rack magnet did not use the available slots.");
+                    Require(floor.UseMagnet(type,hits,rack) && hits.Count==floor.InventoryCapacity,
+                        "Rack magnet did not use the available slots.");
                     foreach(var hit in hits)Require(hit.id!=0 && floor.ToyType(hit.id)==type,"Rack magnet collected the wrong toy.");
-                    cash-=PandaFloor.SearchPrice;
                     selected=floor.SelectedId;
-                    Require(floor.SupplyBalance("Cash")==cash && floor.SupplyBalance("Magnet")==0,"Rack boosters charged twice.");
+                    Require(floor.SupplyBalance("Cash")==cash && floor.SupplyBalance("Search")==0 &&
+                        floor.SupplyBalance("Magnet")==0,"Rack boosters did not spend exactly one credit each.");
                 }
                 using(var floor=new PandaFloor(layout,path))
                 {
                     Require(floor.InventoryCount==hits.Count && floor.SelectedId==selected && floor.ItemRack(0)==rack &&
-                        floor.RackFilled(rack)==1 && floor.SupplyBalance("Cash")==cash && floor.SupplyBalance("Magnet")==0,
+                        floor.RackFilled(rack)==1 && floor.SupplyBalance("Cash")==cash &&
+                        floor.SupplyBalance("Search")==0 && floor.SupplyBalance("Magnet")==0,
                         "Rack booster state changed on reload.");
                     foreach(var hit in hits)Require(floor.ToyState(hit.id)==PandaDisplayState.Carried,"Rack magnet pickup lost on reload.");
                 }
-                Debug.Log("PANDA_RACK_BOOSTERS_PASS | held priority, empty rack, search cash, magnet credit and save replay");
+                Debug.Log("PANDA_RACK_BOOSTERS_PASS | held priority, empty rack, zero credits, refill and save replay");
             }
             finally {if(File.Exists(path))File.Delete(path);}
         }
@@ -485,10 +510,11 @@ namespace CatPanda.Editor
                 Require(floor.GrantSupply("Slot",1,"slot-receipt") && floor.InventoryCapacity==11,"Slot receipt not applied.");
                 Require(floor.Pick(0),"First pick failed.");
                 int t=floor.ToyType(0);expected.Add(0);
-                Require(floor.UseSearch(t) && floor.SupplyBalance("Cash")==194,"Search debit failed.");
+                Require(floor.GrantSupply("Search",1,"test-search") && floor.UseSearch(t) && !floor.UseSearch(t) &&
+                    floor.SupplyBalance("Cash")==200,"Search did not stop at zero credits.");
                 Require(floor.UseMagnet(t,pickups) && pickups.Count==10,"Magnet could not fill free inventory.");
                 foreach(var hit in pickups)Require(expected.Add(hit.id) && floor.ToyType(hit.id)==t,"Invalid magnet IDs.");
-                Require(!floor.UseMagnet(t,pickups) && floor.SupplyBalance("Magnet")==0 && floor.SupplyBalance("Cash")==194,"Full magnet charged twice.");
+                Require(!floor.UseMagnet(t,pickups) && floor.SupplyBalance("Magnet")==0 && floor.SupplyBalance("Cash")==200,"Full magnet charged twice.");
                 floor.CycleHeld();selected=floor.SelectedId;
                 Require(floor.Drop(selected,restoredDrop,Quaternion.Euler(0,40,0)),"Drop failed.");
                 expected.Remove(selected);
@@ -505,7 +531,7 @@ namespace CatPanda.Editor
                 Require(floor.ToyState(selected)==PandaDisplayState.Loose && floor.DisplayCenter(selected)==restoredDrop,"Dropped toy not restored.");
                 Require(floor.PlayerPosition==restoredPlayer && floor.PlayerLook==new Vector2(22,8),"Player pose not restored.");
                 Require(floor.GrantSupply("Magnet",1,tx) && floor.SupplyBalance("Magnet")==0,"Replayed receipt granted twice.");
-                Require(floor.SupplyBalance("Cash")==194 && floor.Pick(selected),"Recovered journal could not append.");
+                Require(floor.SupplyBalance("Cash")==200 && floor.Pick(selected),"Recovered journal could not append.");
             }
             using(var floor=new PandaFloor(layout,path))Require(floor.InventoryCount==11,"Post-recovery action lost.");
         }
@@ -513,12 +539,10 @@ namespace CatPanda.Editor
         {
             using(var floor=new PandaFloor(layout,path))
             {
-                Require(floor.Pick(0) && floor.UseMagnet(floor.ToyType(0),new List<PandaMagnetPickup>()),"Cash magnet failed.");
-                Require(floor.SupplyBalance("Cash")==170,"Incorrect cash magnet price.");
-                Require(floor.BuyBundle("Search") && floor.SupplyBalance("Search")==5 && floor.SupplyBalance("Cash")==140,"Search bundle mismatch.");
-                Require(floor.BuyBundle("Magnet") && floor.SupplyBalance("Magnet")==3 && floor.SupplyBalance("Cash")==50,"Magnet bundle mismatch.");
-                Require(!floor.BuyBundle("Slot") && floor.InventoryCapacity==10 && floor.SupplyBalance("Cash")==50,"Unaffordable bundle changed balances.");
-                Require(floor.GrantSupply("Cash",300,"qa-cash"),"Cash grant failed.");
+                Require(floor.BuyBundle("Search") && floor.SupplyBalance("Search")==5 && floor.SupplyBalance("Cash")==170,"Search bundle mismatch.");
+                Require(floor.BuyBundle("Magnet") && floor.SupplyBalance("Magnet")==3 && floor.SupplyBalance("Cash")==80,"Magnet bundle mismatch.");
+                Require(!floor.BuyBundle("Slot") && floor.InventoryCapacity==10 && floor.SupplyBalance("Cash")==80,"Unaffordable bundle changed balances.");
+                Require(floor.GrantSupply("Cash",270,"qa-cash"),"Cash grant failed.");
                 Require(floor.BuyBundle("Slot") && floor.InventoryCapacity==14 && floor.SupplyBalance("Cash")==200,"Slot bundle mismatch.");
                 Require(floor.GrantSupply("Slot",44,"qa-slots"),"Could not approach capacity cap.");
                 Require(floor.BuyBundle("Slot") && floor.InventoryCapacity==60 && floor.SupplyBalance("Cash")==125,"Partial slot bundle mismatch.");

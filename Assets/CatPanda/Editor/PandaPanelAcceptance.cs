@@ -189,8 +189,12 @@ namespace CatPanda.Editor
             rideStart.y=.04f;
             rideViewTarget=rideStart+alongAisle*3+Vector3.up*1.45f;
             entry.Player.SetEditorView(rideStart,rideViewTarget);
-            while(floor.SupplyBalance("Cash")>=PandaFloor.RackRidePrice)
-                Require(floor.UseSearch(floor.ToyType(floor.SelectedId)),"Could not stage insufficient cash.");
+            int price=floor.BundleCost("Search");
+            int remainder=floor.SupplyBalance("Cash")%price;
+            if(remainder>=PandaFloor.RackRidePrice)
+                Require(floor.GrantSupply("Cash",price-remainder,"qa-round-wallet"),"Could not round the test wallet.");
+            while(floor.SupplyBalance("Cash")>=price)
+                Require(floor.BuyBundle("Search"),"Could not stage insufficient cash.");
             NextPanelStep(100,.5f);
         }
 
@@ -216,11 +220,13 @@ namespace CatPanda.Editor
                     PressPage("Store");NextPanelStep(101);break;
                 case 101:
                     var offer=ButtonIn("Cat Panda services UI","Watch Cash");
-                    Require(offer && offer.GetComponentInChildren<Text>().text.Contains("50"),"Insufficient cash did not open the Store reward offer.");
+                    int reward=Resources.Load<LabServiceSettings>("CatPanda/ServiceSettings").rewardedCashAmount;
+                    Require(offer && offer.GetComponentInChildren<Text>().text.EndsWith("+"+reward.ToString("N0")),
+                        "Insufficient cash did not open the configured Store reward offer.");
                     Require(Vector3.Distance(entry.Player.transform.position,rideStart)<.16f,"Unfunded ride moved the player.");
-                    Require(PandaServices.Instance.JournalReward(SupplyKind.Cash,50,"qa-rack-ride-cash") &&
-                        PandaServices.Instance.JournalReward(SupplyKind.Cash,50,"qa-rack-ride-cash") &&
-                        floor.SupplyBalance("Cash")==cash+50,"Cash ad receipt did not grant exactly once.");
+                    Require(PandaServices.Instance.JournalReward(SupplyKind.Cash,reward,"qa-rack-ride-cash") &&
+                        PandaServices.Instance.JournalReward(SupplyKind.Cash,reward,"qa-rack-ride-cash") &&
+                        floor.SupplyBalance("Cash")==cash+reward,"Cash ad receipt did not grant exactly once.");
                     NextPanelStep(102,.1f);break;
                 case 102:
                     Require(GameObject.Find("Cash earned") && GameObject.Find("Earned cash"),"Missing credit feedback in Store.");
@@ -380,6 +386,13 @@ namespace CatPanda.Editor
                     var zone=GameObject.Find("Movement zone").GetComponent<RectTransform>();
                     var look=GameObject.Find("Look touchpad").GetComponent<RectTransform>();
                     stickHome=stick.anchoredPosition;
+                    float size=Mathf.Clamp(PlayerPrefs.GetFloat("CatPanda.JoystickSize",1),.85f,1.15f);
+                    Require(Mathf.Approximately(stick.rect.width,155*size) && stickHome==Vector2.one*(115+(stick.rect.width-155)*.5f) &&
+                        Mathf.Approximately(GameObject.Find("Move thumb").GetComponent<RectTransform>().rect.width,60*size),
+                        "Joystick size or rest position changed.");
+                    var target=GameObject.Find("Target name").GetComponent<Text>();
+                    Require(target.fontSize==23 && target.resizeTextMaxSize==23 && target.GetComponent<Outline>().effectDistance.x>1.8f,
+                        "Hover text lost its size or outline.");
                     Require(stick.gameObject.activeInHierarchy && look.GetComponent<Image>().color.a==0 && look.GetComponentsInChildren<Graphic>().Length==1,"Look surface must stay clear during play.");
                     walkSurface=TouchDown("Movement zone",ScreenAt(zone,new Vector2(.58f,.47f)),21,out walkPointer);
                     Require(stick.anchoredPosition!=stickHome,"Joystick did not follow the left finger.");

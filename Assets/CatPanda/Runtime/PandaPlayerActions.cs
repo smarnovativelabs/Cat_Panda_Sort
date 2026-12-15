@@ -29,9 +29,9 @@ namespace CatPanda
         bool Drop(int id,Vector3 center,Quaternion orientation,int support=-1);
         void CycleHeld();
         int ChooseRack(int heldId,Vector3 player);
-        int ItemRack(int id);
         int NearestLoose(int variant,Vector3 origin);
         int BoosterVariant(int aimedRack);
+        int SupplyBalance(string kind);
         bool UseSearch(int variant,int aimedRack=-1);
         // Fill results with world-space origins; debit exactly once after a nonempty successful batch.
         bool UseMagnet(int variant,List<PandaMagnetPickup> results,int aimedRack=-1);
@@ -140,7 +140,8 @@ namespace CatPanda
         void ShowPlacement(int id,int rack,float delay,bool newBinding,bool completed)
         {
             int type=Variant(id);HandPose(type,out var start,out var from,out float scale);
-            StartFlight(id,type,FlightKind.Place,start,from,scale,world.ToyCenter(id),floor.DisplayRotation(id),1,delay,completed);
+            StartFlight(id,type,FlightKind.Place,start,from,scale,world.ToyCenter(id),floor.DisplayRotation(id),
+                floor.RackScale(id,rack),delay,completed);
             Feedback?.Invoke("place",type,1);
             if(newBinding)Feedback?.Invoke("rack_assigned",type,rack);
             if(completed){Notify("Rack complete");Feedback?.Invoke("rack_complete",type,rack);}
@@ -198,18 +199,13 @@ namespace CatPanda
             if(type>=0)return true;
             Reject("Aim at a stocked rack");return false;
         }
-        bool NeedsCash(string booster,int price)
-        {
-            if(Stock==null || Stock.SupplyBalance(booster)>0 || Stock.SupplyBalance("Cash")>=price)return false;
-            CashRequired?.Invoke(price);return true;
-        }
         void Search()
         {
             if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||training!=Lesson.None)return;
+            if(floor.SupplyBalance("Search")<=0){Notify("No Searches left!");PandaSkin.Pulse(hud.SearchRefill,1.16f);return;}
             if(searchVariant>=0 && Time.unscaledTime<searchUntil){Notify("Search already active");return;}
             if(!TryBoosterTarget(out int type,out int rack))return;
             if(floor.NearestLoose(type,transform.position)<0){Reject("No loose matches");return;}
-            if(NeedsCash("Search",PandaFloor.SearchPrice))return;
             if(!floor.UseSearch(type,rack)){Reject("Search unavailable");return;}
             searchVariant=type;searchUntil=Time.unscaledTime+30f;nextGuide=0;
             Feedback?.Invoke("search",type,1);Play(searchClip,.72f);RefreshHud(true);
@@ -217,10 +213,10 @@ namespace CatPanda
         void Magnet()
         {
             if(!ready||rideRack>=0||menuOpen||!isActiveAndEnabled||training!=Lesson.None)return;
+            if(floor.SupplyBalance("Magnet")<=0){Notify("No Magnets left!");PandaSkin.Pulse(hud.MagnetRefill,1.16f);return;}
             if(!TryBoosterTarget(out int type,out int rack))return;
             if(floor.InventoryCount>=floor.InventoryCapacity){Reject("Inventory full");return;}
             if(floor.NearestLoose(type,transform.position)<0){Reject("No loose matches");return;}
-            if(NeedsCash("Magnet",PandaFloor.MagnetPrice))return;
             catches.Clear();
             if(!floor.UseMagnet(type,catches,rack)||catches.Count==0){Reject("No available matches");return;}
             foreach(var item in catches)StopFlight(item.id);

@@ -6,7 +6,7 @@ namespace CatPanda
     public sealed partial class PandaServices
     {
         const string LessonKey="CatPanda.TutorialStep", DoneKey="CatPanda.TutorialViewed";
-        const float ToolReadingTime=2.5f;
+        const float ToolReadingTime=0.8f;
         // Keep the persisted lesson numbers stable across upgrades.
         static readonly Lesson[] lessonOrder={Lesson.Move,Lesson.Look,Lesson.Pick,Lesson.Place,Lesson.Search,Lesson.Magnet,Lesson.Ride,Lesson.Capacity};
         static readonly string[] lessonText={

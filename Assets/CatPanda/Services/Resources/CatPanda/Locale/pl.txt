@@ -479,6 +479,8 @@ Rack limit reached	Osiągnięto limit regałów
 Fill its rack first	Najpierw zapełnij jej regał
 Use a matching rack	Wybierz pasujący regał
 Aim at a stocked rack	Wskaż regał z zabawkami
+No Searches left!	Brak wyszukiwań!
+No Magnets left!	Brak magnesów!
 
 Move with the joystick.	Poruszaj się joystickiem.
 Swipe right side to look.	Przesuń palcem po prawej, aby się rozejrzeć.

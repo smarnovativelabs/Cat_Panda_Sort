@@ -194,10 +194,10 @@ namespace CatPanda
                 ids[e.index]=last;entries[last].index=e.index;ids.RemoveAt(ids.Count-1);e.cell.dirty=true;e.cell=null;
             }
             e.type=floor.ToyType(id); e.state=floor.ToyState(id); e.center=floor.DisplayCenter(id); e.rotation=floor.DisplayRotation(id);
-            e.rack=e.state==PandaDisplayState.Placed && floor is IPandaPlayerFloor playerFloor?playerFloor.ItemRack(id):-1;
+            e.rack=e.state==PandaDisplayState.Placed?floor.ItemRack(id):-1;
             if(e.rack>=0)(fixtures[e.rack].placed??=new List<int>()).Add(id);
             if(e.state==PandaDisplayState.Carried)return;
-            float scale=e.state==PandaDisplayState.Loose?1.5f:1f;
+            float scale=e.state==PandaDisplayState.Loose?1.5f:floor.RackScale(id,e.rack);
             e.tipped=e.state==PandaDisplayState.Loose && Vector3.Dot(e.rotation*Vector3.up,Vector3.up)<.995f;
             e.realAtDistance=e.state==PandaDisplayState.Loose && floor is PandaFloor f && (f.PileSupport(id)>=0||f.SupportsPileToy(id));
             e.restCenter=e.waveCenter=e.center;e.restRotation=e.rotation;
@@ -307,9 +307,11 @@ namespace CatPanda
             if(toy==ghostToy&&rack==ghostRack&&slot==ghostSlot)return;
             ghostToy=toy;ghostRack=rack;ghostSlot=slot;
             if(toy<0)return;
-            ghostMatrix=Matrix4x4.TRS(pose.position,pose.rotation,Vector3.one)*art.toys[floor.ToyType(toy)].MeshMatrix;
+            var model=art.toys[floor.ToyType(toy)];
+            float scale=floor.RackScale(toy,rack);
+            ghostMatrix=Matrix4x4.TRS(pose.position,pose.rotation,Vector3.one*scale)*model.MeshMatrix;
             ghostProps.SetVector(CenterWS,pose.position);
-            var size=art.toys[floor.ToyType(toy)].size;
+            var size=model.size*scale;
             ghostProps.SetVector("_SweepDir",floor.RackRotation(rack)*Vector3.right/Mathf.Max(.1f,size.x));
             ghostProps.SetFloat("_SweepH",1f/Mathf.Max(.1f,size.y));
             ghostSince=Time.unscaledTime;

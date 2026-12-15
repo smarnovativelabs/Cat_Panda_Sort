@@ -36,12 +36,12 @@ MonoBehaviour:
   searchPackAmount: 25
   magnetPackAmount: 10
   slotPackAmount: 5
-  rewardedCashAmount: 50
-  rewardedSearchAmount: 3
+  rewardedCashAmount: 30
+  rewardedSearchAmount: 5
   rewardedMagnetAmount: 2
   rewardedSlotAmount: 1
-  smallCashAmount: 1000
-  largeCashAmount: 5000
+  smallCashAmount: 350
+  largeCashAmount: 1500
   googlePlayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cee+4VnebiCenJlX+VmfJ5nMDkdG9BJyqKTVR3Buk9ONQfJxMw6IMwVMjIaz1GuZUUbm8XR2s3wyn6Fw/l6N7fU4Nw1o6NOKsLXcr1ouO3fUe57JEoKaLLarfPQegZKVbF4vs1dgo26ousVeAhoiAE050gNQQlp/KrYVllE75TFJjLsjodJ5gg6jXPL0DTKk1urxQlsAJah0eMDvrYoF4QLNDMG2FlDkKksbRNy6YxG56JCkAG98Q3jQaI0mI/JzGeltaMVdZzZ7lsmWSyV13OhkS96bNZ1/Dxb/GJyH/tRqT6uV5A7UXJKvQEG+Bt9ZUFR6l7sQmDaDEbUfNmqbQIDAQAB
   tenjinApiKey: LSEH3JM97YRBQZYJVF6RP7F6NHEFZRZA
   iosTenjinApiKey: T5GX4MD6AMZCYVSAXGUDMYPHSL8BVDGH

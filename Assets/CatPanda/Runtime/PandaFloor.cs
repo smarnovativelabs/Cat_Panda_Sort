@@ -79,7 +79,8 @@ namespace CatPanda
         const byte PickOp=1, PlaceOp=2, DropOp=3, SelectOp=4, SearchOp=5, MagnetOp=6, GrantOp=7, PoseOp=8, BundleOp=9, RewardedPlaceOp=10;
         const byte RackSearchOp=11, RackMagnetOp=12, PileDropOp=13, RackRideOp=14, BatchPlaceOp=15;
         const byte MixedGroundTransaction=16, SpillFloorTransaction=32, RackPlanBoundary=64, FlatFloorTransaction=128;
-        public const int RackRidePrice=10, SearchPrice=6, MagnetPrice=30, MaximumCapacity=60;
+        public const int RackRidePrice=10, MaximumCapacity=60;
+        const int LegacySearchPrice=6, LegacyMagnetPrice=30;
 
         public PandaFloor(byte[] bytes,string saveFile=null)
         {
@@ -189,6 +190,9 @@ namespace CatPanda
         public Quaternion RackRotation(int r)=>racks[r].rotation;
         public bool IsTallShelf(int r)=>racks[r].profile==2;
         public bool IsIslandBin(int r)=>racks[r].profile==1;
+        // The slot centres in RebakeRackLayout.py use the shortest deck's usable height.
+        const float MaxShelfHeight=.305f;
+        public float RackScale(int id,int r)=>IsTallShelf(r)?Mathf.Min(1f,MaxShelfHeight/variants[toys[id].type].size.y):1f;
         public int RackType(int r)=>racks[r].type;
         public int RackFilled(int r)=>racks[r].filled;
         public float RackStockTop(int r)=>racks[r].stockTop;
@@ -410,7 +414,7 @@ namespace CatPanda
             b.filled++;
             toy.state=PandaDisplayState.Placed;toy.rack=r;
             toy.center=pose.position;toy.rotation=pose.rotation;
-            b.stockTop=Mathf.Max(b.stockTop,toy.center.y+variant.size.y*.5f);
+            b.stockTop=Mathf.Max(b.stockTop,toy.center.y+variant.size.y*RackScale(id,r)*.5f);
             if(b.filled==variant.slots[b.profile].Length)partial[t]=-1;
             slotOrder.Add(id);
             PlacedCount++;
@@ -537,16 +541,19 @@ namespace CatPanda
             if(selected>=0)return toys[selected].type;
             return hand.Count==0 && (uint)aimedRack<(uint)racks.Length && racks[aimedRack].filled>0 ? racks[aimedRack].type : -1;
         }
+        bool ValidSearchTarget(int variant,int aimedRack) =>
+            variant>=0 && BoosterVariant(aimedRack)==variant && NearestLoose(variant,PlayerPosition)>=0;
         public bool UseSearch(int variant,int aimedRack=-1)
         {
-            if(variant<0||BoosterVariant(aimedRack)!=variant||NearestLoose(variant,PlayerPosition)<0||(searchCredits==0&&cash<SearchPrice))return false;
+            if(searchCredits<=0||!ValidSearchTarget(variant,aimedRack))return false;
             if(selected>=0)Record(SearchOp,w=>w.Write((byte)variant));
             else Record(RackSearchOp,w=>w.Write((ushort)racks[aimedRack].firstToy));
-            if(searchCredits>0)searchCredits--;else ChangeCash(-SearchPrice);return true;
+            searchCredits--;return true;
         }
         public bool UseMagnet(int variant,List<PandaMagnetPickup> results,int aimedRack=-1)
         {
-            results.Clear();if(variant<0||BoosterVariant(aimedRack)!=variant||hand.Count>=capacity||(magnetCredits==0&&cash<MagnetPrice))return false;
+            results.Clear();
+            if(magnetCredits<=0||variant<0||BoosterVariant(aimedRack)!=variant||hand.Count>=capacity)return false;
             foreach(int id in variants[variant].copies)
             {
                 if(toys[id].state!=PandaDisplayState.Loose)continue;
@@ -560,7 +567,7 @@ namespace CatPanda
                 w.Write((byte)results.Count);foreach(var a in results)w.Write((ushort)a.id);
             });
             foreach(var a in results)Collect(a.id);
-            if(magnetCredits>0)magnetCredits--;else ChangeCash(-MagnetPrice);return true;
+            magnetCredits--;return true;
         }
         internal event Action<int> CashChanged;
         void ChangeCash(int delta,bool notify=true)
@@ -808,16 +815,20 @@ namespace CatPanda
                     }
                     break;
                 case SelectOp:int next=rd.ReadUInt16();ok=hand.Contains(next);if(ok)selected=next;break;
-                case SearchOp:ok=UseSearch(rd.ReadByte());break;
+                case SearchOp:
                 case RackSearchOp:
-                    int searchRack=ReadBoosterRack(rd);ok=UseSearch(racks[searchRack].type,searchRack);break;
+                    int searchRack=op==RackSearchOp?ReadBoosterRack(rd):-1;
+                    int searchType=op==RackSearchOp?racks[searchRack].type:rd.ReadByte();
+                    if(!ValidSearchTarget(searchType,searchRack))throw new InvalidDataException("Invalid search target.");
+                    ReplayBooster(ref searchCredits,LegacySearchPrice);break;
                 case MagnetOp:
                 case RackMagnetOp:
                     int magnetType=BoosterVariant(op==RackMagnetOp?ReadBoosterRack(rd):-1);
                     int n=rd.ReadByte();var ids=new HashSet<int>();var ordered=new List<int>(n);
-                    if(magnetType<0||n==0||hand.Count+n>capacity||magnetCredits<=0&&cash<MagnetPrice)throw new InvalidDataException("Invalid magnet transaction.");
+                    if(magnetType<0||n==0||hand.Count+n>capacity)throw new InvalidDataException("Invalid magnet transaction.");
                     for(int j=0;j<n;j++){int id=rd.ReadUInt16();if(!ValidId(id)||toys[id].state!=PandaDisplayState.Loose||toys[id].type!=magnetType||!ids.Add(id))throw new InvalidDataException("Invalid magnet inventory.");ordered.Add(id);}
-                    foreach(int id in ordered)Collect(id);if(magnetCredits>0)magnetCredits--;else cash-=MagnetPrice;break;
+                    ReplayBooster(ref magnetCredits,LegacyMagnetPrice);
+                    foreach(int id in ordered)Collect(id);break;
                 case GrantOp:ok=GrantSupply(rd.ReadString(),rd.ReadInt32(),rd.ReadString());break;
                 case PoseOp:
                     RememberPlayer(ReadVector(rd),new Vector2(rd.ReadSingle(),rd.ReadSingle()));
@@ -832,6 +843,13 @@ namespace CatPanda
                 default:throw new InvalidDataException("Unsupported floor transaction.");
             }
             if(!ok)throw new InvalidDataException("Floor save violates item ownership.");
+        }
+        // Older journals include uses paid for with cash after the last credit ran out.
+        void ReplayBooster(ref int credits,int legacyPrice)
+        {
+            if(credits>0){credits--;return;}
+            if(cash<legacyPrice)throw new InvalidDataException("Unfunded legacy booster transaction.");
+            cash-=legacyPrice;
         }
         int ReadBoosterRack(BinaryReader reader)
         {

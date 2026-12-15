@@ -19,6 +19,8 @@ namespace CatPanda
         Quaternion RackRotation(int rack); // local +Z faces the aisle
         bool IsTallShelf(int rack);
         bool IsIslandBin(int rack);
+        int ItemRack(int id);
+        float RackScale(int id,int rack);
         int RackType(int rack); // -1 = unbound
         int RackFilled(int rack);
         float RackStockTop(int rack);

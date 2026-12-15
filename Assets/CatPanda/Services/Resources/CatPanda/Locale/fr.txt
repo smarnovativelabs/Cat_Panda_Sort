@@ -473,6 +473,8 @@ Rack limit reached	Limite atteinte
 Fill its rack first	Remplis son bac
 Use a matching rack	Choisis le bon bac
 Aim at a stocked rack	Vise un bac garni
+No Searches left!	Plus de recherches disponibles !
+No Magnets left!	Plus d’aimants disponibles !
 
 Move with the joystick.	Bouge avec le joystick.
 Swipe right side to look.	Glisse sur la droite pour regarder.

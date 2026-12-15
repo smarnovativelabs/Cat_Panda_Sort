@@ -44,11 +44,11 @@ namespace CatPanda
             }
         }
 
-        internal static void Outline(Text label, bool overScene=false)
+        internal static void Outline(Text label, bool overScene=false, float sceneWidth=1.8f)
         {
             var outline = label.gameObject.AddComponent<Outline>();
             outline.effectColor = overScene ? new Color32(40,18,12,255) : new Color32(50,21,15,215);
-            float width=overScene?1.8f:1.1f;
+            float width=overScene?sceneWidth:1.1f;
             outline.effectDistance = new Vector2(width, -width);
         }
 
@@ -77,12 +77,12 @@ namespace CatPanda
             face.anchorMax=new Vector2(1,1-inset);
         }
 
-        internal static void Pulse(RectTransform face)
+        internal static void Pulse(RectTransform face,float peak=1.06f)
         {
             face.DOKill();face.localScale=Vector3.one;
             if(ReducedMotion)return;
             DOTween.Sequence().SetTarget(face).SetUpdate(true).SetLink(face.gameObject,LinkBehaviour.KillOnDisable)
-                .Append(face.DOScale(1.06f,.07f)).Append(face.DOScale(1f,.14f).SetEase(Ease.OutCubic));
+                .Append(face.DOScale(peak,.07f)).Append(face.DOScale(1f,.14f).SetEase(Ease.OutCubic));
         }
         internal static void Pop(RectTransform art,float delay=0)
         {
