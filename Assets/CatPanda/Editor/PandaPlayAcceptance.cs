@@ -22,7 +22,7 @@ namespace CatPanda.Editor
         static readonly string[] IntKeys = { Intro, "CatPanda.Event.floor_start", "CatPanda.Event.first_pick", "CatPanda.Event.first_place",
             "CatPanda.TutorialStep","CatPanda.TutorialViewed","CatPanda.ReducedMotion","CatPanda.ReviewRequested","CatPanda.Event.floor_complete" };
         static readonly string[] StringKeys = { Language, "CatPanda.Quality", "CatPanda.PendingEarnedReward" };
-        static bool sawOpening;
+        static bool sawOpening,simulatedInternet;
         static int openingPhase;
         static Vector3 stockedView;
         static PandaOpeningStock[] openingBays;
@@ -144,6 +144,11 @@ namespace CatPanda.Editor
             {
                 PandaServices.EventObserved-=Observe;PandaServices.EventObserved+=Observe;
                 var boot = PandaBoot.Active;
+                if(!simulatedInternet && PandaServices.Instance)
+                {
+                    SimulateConnection(true,true);
+                    simulatedInternet=true;
+                }
                 if (boot && !sawOpening && boot.GetComponentInChildren<CinemachineCamera>() &&
                     boot.GetComponentInChildren<CinemachineImpulseSource>() && boot.GetComponentInChildren<CinemachineBrain>())
                 {
@@ -292,7 +297,7 @@ namespace CatPanda.Editor
             {
                 Require(PandaServices.Language=="pl","Language picker did not apply Polish.");
                 VerifyRackMarker(true);
-                Require(ButtonIn("Cat Panda services UI","Privacy").GetComponentInChildren<Text>().text!="Privacy options","Privacy remained in English.");
+                Require(ButtonIn("Cat Panda services UI","Privacy").GetComponentInChildren<Text>().text==PandaServices.Translate("PRIVACY POLICY"),"Privacy policy translation mismatch.");
                 Capture("settings-pl");firstFrame=Time.frameCount;step=29;
             }
             else if(step==29)
@@ -559,13 +564,13 @@ namespace CatPanda.Editor
             {
                 Require(!HintVisible(fastOpening) && HintVisible(slowOpening),"Black-screen loading hint did not distinguish a quick reveal from a longer wait.");
                 slowOpening.Reveal(Object.FindFirstObjectByType<PandaFloorEntry>().View,()=>slowHandedOff=true);
-                Require(!HintVisible(slowOpening) && !slowHandedOff,"Loading hint or control remained active at the start of the slow reveal.");
+                Require(HintVisible(slowOpening) && slowOpening.GetComponentInChildren<RawImage>() && !slowHandedOff,"Loading art must fade with the curtain before controls start.");
                 firstFrame=Time.frameCount;step=14;
             }
             else if(step==14)
             {
-                Require(!HintVisible(fastOpening) && !HintVisible(slowOpening),"Loading hint reappeared during a reveal.");
                 if(!fastHandedOff || !slowHandedOff)return;
+                Require(!HintVisible(fastOpening) && !HintVisible(slowOpening),"Loading art remained active after the reveal.");
                 Object.Destroy(fastOpening.gameObject);
                 Object.Destroy(slowOpening.gameObject);
                 Debug.Log("PANDA_LOADING_HANDOFF_PASS | fast reveal hid loading, slow wait showed it; controls followed fade | setup frames observed="+setupFrames);

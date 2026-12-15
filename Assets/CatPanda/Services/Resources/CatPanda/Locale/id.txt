@@ -482,3 +482,5 @@ Tap anywhere to continue	Ketuk layar untuk melanjutkan
 Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Lari otomatis ke rak yang tepat. Bayar {0} saat tiba.
 More cash needed	Uang yang kurang
 Loading	Memuat
+Please wait	Mohon tunggu
+INTERNET REQUIRED	PERLU INTERNET

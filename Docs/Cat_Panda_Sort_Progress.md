@@ -14,7 +14,7 @@ The playable Unity project is on the desktop in `TalhaProjects/Cat_Panda_Sort`. 
 | Lab gameplay services | Guided onboarding and replay, the privacy link, HUD Store and refill buttons, short goals, milestone rewards and an offline Retry notice are wired. Native review eligibility starts at 150 sorted toys and five active minutes. | Check physical connectivity changes and store-delivered review prompts. A probe endpoint is optional. |
 | Ads, purchases and analytics | An ARM64 IL2CPP development APK was built. Android identity, AdMob/MAX units, the shared MAX SDK key, all four Lab mediation adapters, Android Tenjin, the matching Firebase Android client and the Google Play purchase verification key are configured. Gameplay events carry sorting-specific parameters. Rewarded and interstitial display failures now emit an event with the format and MAX error code. | Register the six IAP products and verify device purchases, mediation mappings and vendor dashboard delivery. iOS release configuration remains outstanding. |
 
-The on-screen connection notice allows sorting to continue offline. The native review request runs once when the player's hands are empty and the controls are idle, or after the completed-floor panel is dismissed. Lab's optional second store-rating prompt still depends on a published store listing.
+Sorting requires a verified internet connection at startup and during play. The native review request runs once when the player's hands are empty and the controls are idle, or after the completed-floor panel is dismissed. Lab's optional second store-rating prompt still depends on a published store listing.
 
 See `Docs/Services-and-Build.md` for configuration locations and `Docs/Feel-DOTween-Guide.md` for animation recipes.
 
@@ -118,9 +118,9 @@ The Android and iOS player C# branches compiled offline with Unity 6000.3.13f1 p
 
 Unity exercised the Skip button bounds and the game’s skip handler. The first session returned control with one active camera/listener and saved a toy on rack 21. A second Play Mode session reopened the temporary save, bypassed the intro, retained the toy and player pose, and returned control without a blocking menu. Physical touch remains a device check. The floor plan and coordinate sheet have been regenerated from Floor1.bytes and now show all 46 real rack placements, the four island pairs and the current stock allocation.
 
-### Offline sorting and rack guidance
+### Connectivity and rack guidance
 
-An isolated Unity test drove the actual HUD and connectivity status with simulated interface and probe outcomes. Picking and shelving worked with the connection offline. A local interface with a failed probe remained Local network, double Retry issued a single probe, and the state followed pause, resume and reconnection. Vendor traffic and a physical radio were outside this test.
+The internet panel blocks picking and shelving when the network interface is offline or a connection cannot be verified. It clears after a successful check. Retry requests are throttled to avoid sending duplicate probes.
 
 The guide uses a 3,054-byte walk mask with player clearance around the authored walls, rack bodies and islands. All 46 approach destinations were reachable from spawn in the route test. For a destination obstructed by two islands, the guide selected a walkable detour, reached the arrival point and retargeted on held-item change or rack completion.
 
@@ -173,7 +173,7 @@ The 4.3-second recording `Floor1-Intro-Handoff.mp4` shows the actual Unity Edito
 
 ### 10 December 2026 · Guided sorting, cash rewards and Firebase events
 
-`PandaGuidance.cs` and the service panels guide a new player through movement, looking, picking, placing and three tool explanations. The lesson is saved and Settings → How to Play can replay it. The tutorial uses the floor journal for its one-time three-cash bonus. The HUD opens Store and individual cash refills. The connection notice offers Retry while sorting continues. Reduced motion controls the intro impulse, modal scaling and rack-sign pulse.
+`PandaGuidance.cs` and the service panels guide a new player through movement, looking, picking, placing and three tool explanations. The lesson is saved and Settings → How to Play can replay it. The tutorial uses the floor journal for its one-time three-cash bonus. The HUD opens Store and individual cash refills. The connection panel offers Retry and blocks controls until reconnection. Reduced motion controls the intro impulse, modal scaling and rack-sign pulse.
 
 `PandaFloor.cs` records placement and earned cash in the same checksummed transaction. Every 25 placements earns two cash and each completed rack earns one. The first ten toys, first completed category, half floor and completed floor also earn bonuses. Legacy placement records retain their original wallet. Two complete Unity simulations filled all 54 racks. Each ended at 802 cash from a starting 200, and replay preserved the balance.
 

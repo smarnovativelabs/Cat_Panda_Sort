@@ -32,16 +32,27 @@ namespace CatPanda
         SupplyCommerce commerce;
 #endif
         public bool Initialized => Player && grant!=null && balance!=null;
-        public bool CanInterruptGameplay => Initialized && Player.isActiveAndEnabled && !menu && !choosingLanguage && !TutorialActive;
+        public bool CanInterruptGameplay => Initialized && !ConnectionBlocked && Player.isActiveAndEnabled && !menu && !choosingLanguage && !TutorialActive;
         public int RemainingSlotUpgrades => balance==null?0:Mathf.Max(0,balance("Slot"));
+        internal static PandaServices EnsureStarted()
+        {
+            return Instance?Instance:new GameObject("Cat Panda Services").AddComponent<PandaServices>();
+        }
         public static void Bind(PandaPlayer player,Func<string,int> balance,Func<string,int,string,bool> grant)
         {
             if(!player || balance==null || grant==null)throw new ArgumentNullException();
-            var self=Instance;
-
-            if(!self)self=new GameObject("Cat Panda Services").AddComponent<PandaServices>();
+            var self=EnsureStarted();
             if(self.Player)Unbind(self.Player);
             self.Player=player;self.balance=balance;self.grant=grant;
+#if CATPANDA_LIVE_SERVICES
+            // Start commerce with the player session, after the opening and network check.
+            if(!self.commerce)
+            {
+                self.commerce=self.gameObject.AddComponent<SupplyCommerce>();
+                self.commerce.settings=self.settings;
+                self.commerce.StatusChanged+=self.OnStatus;
+            }
+#endif
             self.RecoverReward();
             player.Translate=Translate;player.SettingsRequested=self.OpenSettings;
             player.CatalogueRequested=()=>self.OpenExtraPage(Page.Catalogue);
@@ -49,10 +60,12 @@ namespace CatPanda
             player.StoreRequested=()=>self.OpenExtraPage(Page.Store);
             player.CashRequired=self.ShowCashRequired;
             player.RefillRequested=kind=>{self.refillKind=kind;self.OpenExtraPage(Page.Refill);};
-            player.ExternalMenuOpen=()=>self.menu||self.closedFrame==Time.frameCount;
+            player.ExternalMenuOpen=()=>self.ConnectionBlocked||self.menu||self.closedFrame==Time.frameCount;
             player.RefreshPreferences();
             player.Feedback+=self.OnFeedback;
             self.choosingLanguage=!PlayerPrefs.HasKey(LanguageKey);
+            if(self.ConnectionBlocked && self.connectionGate)player.SetMenu(true);
+            self.UpdateConnection();
             self.playedSeconds=0;
             self.ApplyFonts();
             if(pendingIntroSkip>=0)
@@ -82,15 +95,14 @@ namespace CatPanda
             ApplyQuality(PlayerPrefs.GetString(QualityKey,"Auto"));
             settings=Resources.Load<LabServiceSettings>("CatPanda/ServiceSettings");
             if(!settings) settings=ScriptableObject.CreateInstance<LabServiceSettings>();
+#if CATPANDA_LIVE_SERVICES
+            var telemetry=gameObject.AddComponent<LabTelemetry>();telemetry.settings=settings;
+#endif
             internet=gameObject.AddComponent<InternetConnectivity>();
             internet.Configure(settings.networkProbeUrl,settings.networkProbeSuccessCode,
                 settings.networkFallbackProbeUrl,settings.networkFallbackSuccessCode);
+            firstCheckStarted=Time.realtimeSinceStartup;
             StartCoroutine(internet.InitializeRoutine());
-#if CATPANDA_LIVE_SERVICES
-            var telemetry=gameObject.AddComponent<LabTelemetry>();telemetry.settings=settings;
-            commerce=gameObject.AddComponent<SupplyCommerce>();commerce.settings=settings;
-            commerce.StatusChanged+=OnStatus;
-#endif
         }
         void OnDestroy()
         {
@@ -103,6 +115,8 @@ namespace CatPanda
         }
         void Update()
         {
+            UpdateConnection();
+            if(ConnectionBlocked)return;
             if(Player && Player.isActiveAndEnabled && choosingLanguage&&!menu)OpenSettings();
             if(menu && Input.GetKeyDown(KeyCode.Escape) && !choosingLanguage)ClosePanel();
             if(Player && Player.isActiveAndEnabled)

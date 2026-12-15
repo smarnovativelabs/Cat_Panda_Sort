@@ -15,6 +15,23 @@ namespace CatPanda
         }
     }
 
+    internal sealed class PandaGlint : MaskableGraphic
+    {
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            mesh.AddVert(Vector3.zero,Color.white,Vector2.zero);
+            for(int i=0;i<8;i++)
+            {
+                float angle=i*Mathf.PI*.25f;
+                float radius=rectTransform.rect.width*(i%2==0?.5f:.12f);
+                var point=new Vector3(Mathf.Cos(angle)*.82f,Mathf.Sin(angle),0)*radius;
+                mesh.AddVert(point,new Color(1,.96f,.72f,i%2==0?0:.94f),Vector2.zero);
+            }
+            for(int i=0;i<8;i++)mesh.AddTriangle(0,1+(i+1)%8,i+1);
+        }
+    }
+
     public sealed class PandaOpening : MonoBehaviour
     {
         const int PreviewLayer=30;
@@ -32,6 +49,9 @@ namespace CatPanda
         GameObject stage,skip;
         CanvasGroup curtain;
         RectTransform loading;
+        RectTransform progress;
+        Sprite progressSprite;
+        float progressGoal,displayed;
         CinemachineCamera introCamera;
         CinemachineImpulseListener listener;
         CinemachineImpulseManager.ImpulseEvent quake;
@@ -207,8 +227,14 @@ namespace CatPanda
             {
                 if(!revealing && !loading.gameObject.activeSelf && Time.realtimeSinceStartupAsDouble-blackSince>=LoadingHintDelay)
                     ShowLoading();
+                if(progress && displayed<progressGoal)
+                {
+                    displayed=reduced?progressGoal:Mathf.MoveTowards(displayed,progressGoal,Time.unscaledDeltaTime*2.8f);
+                    progress.anchorMax=new Vector2(displayed,1);
+                }
                 return;
             }
+            if(PandaServices.Instance && PandaServices.Instance.ConnectionBlocked)return;
             if(closing||!skip||!skip.activeInHierarchy)return;
             // A cold shader or scene load must not consume an entire camera cut in one frame.
             float previous=shotTime;
@@ -255,32 +281,76 @@ namespace CatPanda
         public void Reveal(Camera gameplayCamera,Action onPlayable)
         {
             if(revealing||!Opaque)return;
-            revealing=true;loading.gameObject.SetActive(false);
+            revealing=true;
             if(view!=gameplayCamera)
             {
                 view.enabled=false;var ears=view.GetComponent<AudioListener>();if(ears)ears.enabled=false;
             }
             gameplayCamera.enabled=true;
             var gameEars=gameplayCamera.GetComponent<AudioListener>();if(gameEars)gameEars.enabled=true;
-            fading=DOTween.To(()=>curtain.alpha,a=>curtain.alpha=a,0,.30f).SetUpdate(true)
+            fading=DOTween.To(()=>curtain.alpha,a=>curtain.alpha=a,0,.30f).SetUpdate(true).SetEase(Ease.InOutSine)
                 .OnComplete(()=>{curtain.gameObject.SetActive(false);onPlayable?.Invoke();});
+        }
+        internal void ReportLoading(float value)
+        {
+            if(!loading.gameObject.activeSelf)ShowLoading();
+            progressGoal=Mathf.Clamp01(value);
+        }
+        static RawImage Layer(string name,RectTransform parent,Texture2D texture,float left,float bottom,float right,float top)
+        {
+            var image=Rect(name,parent,new Vector2(left,bottom),new Vector2(right,top)).gameObject.AddComponent<RawImage>();
+            image.texture=texture;image.raycastTarget=false;
+            return image;
         }
         void ShowLoading()
         {
             loading.gameObject.SetActive(true);
-            // Use only the small UI atlas here. The toy catalogue is still loading asynchronously.
-            var cat=Rect("Mascot",loading,Vector2.zero,Vector2.zero).gameObject.AddComponent<Image>();
-            PandaPlayerHud.Dock(cat.rectTransform,.5f,.5f,0,68,156,156);
-            PandaSkin.Decorate(cat,"Mascot");cat.raycastTarget=false;
-            PandaSkin.Pop(cat.rectTransform);
-            var ribbon=Rect("Ribbon",loading,Vector2.zero,Vector2.zero).gameObject.AddComponent<Image>();
-            PandaPlayerHud.Dock(ribbon.rectTransform,.5f,.5f,0,-49,330,77);
-            PandaSkin.Decorate(ribbon,"Red");ribbon.raycastTarget=false;
-            var label=Label("Caption",ribbon.rectTransform,new Vector2(.11f,.12f),new Vector2(.89f,.88f),PandaServices.Translate("Loading"),34);
-            label.alignByGeometry=true;label.resizeTextForBestFit=true;label.resizeTextMinSize=16;label.resizeTextMaxSize=34;
-            PandaSkin.Outline(label);
-            var dots=PandaPlayerHud.Dock(Rect("Waiting",loading,Vector2.zero,Vector2.zero),.5f,.5f,0,-119,120,40);
-            PandaSkin.LoadingDots(dots);
+            var art=Resources.Load<PandaLoadingArt>("CatPanda/LoadingArt");
+            if(!art || !art.illustration || !art.track || !art.fill)
+            {
+                Label("Loading",loading,Vector2.zero,Vector2.one,PandaServices.Translate("Loading")+"...",36);
+                return;
+            }
+            reduced=PandaSkin.ReducedMotion;
+            // Preserve the logo and toy proportions in the centre. Only extend the scenery
+            // at the outer edges on wide phones, cropping the sides on tablets.
+            var board=Rect("Toy shop",loading,new Vector2(.5f,0),new Vector2(.5f,1));
+            var center=Layer("Cat Panda Sort",board,art.illustration,.20f,0,.80f,1);
+            center.uvRect=new Rect(.20f,0,.60f,1);
+            var left=Layer("Left toys",board,art.illustration,0,0,.20f,1);
+            var right=Layer("Right toys",board,art.illustration,.80f,0,1,1);
+            left.uvRect=new Rect(0,0,.20f,1);right.uvRect=new Rect(.80f,0,.20f,1);
+            loading.gameObject.AddComponent<PandaLoadingLayout>().Fit(board,left.rectTransform,right.rectTransform,
+                (float)art.illustration.width/art.illustration.height);
+
+            // Cover the printed progress example with the matching empty paw frame.
+            // The transparent margins of both original textures are excluded.
+            var track=Layer("Paw frame",board,art.track,.238f,.168f,.762f,.314f);
+            track.uvRect=new Rect(.013f,.259f,.974f,.462f);
+            var slot=Rect("Track",track.rectTransform,new Vector2(.129f,.242f),new Vector2(.871f,.779f));
+            progress=Rect("Progress",slot,Vector2.zero,Vector2.up);
+            var gold=progress.gameObject.AddComponent<Image>();
+            var w=art.fill.width;
+            var h=art.fill.height;
+            progressSprite=Sprite.Create(art.fill,new Rect(w*.014f,h*.318f,w*.972f,h*.355f),
+                new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(w*.061f,0,w*.061f,0));
+            gold.sprite=progressSprite;gold.type=Image.Type.Sliced;gold.raycastTarget=false;
+            gold.gameObject.AddComponent<PandaCapFit>();
+            if(reduced)return;
+            Sparkle(board,.357f,.755f,38,.05f);
+            Sparkle(board,.659f,.591f,32,.56f);
+            Sparkle(board,.467f,.618f,26,1.16f);
+            Sparkle(progress,.97f,.78f,24,.31f);
+        }
+        static void Sparkle(RectTransform parent,float x,float y,float size,float delay)
+        {
+            var star=PandaPlayerHud.Dock(Rect("Glint",parent,Vector2.zero,Vector2.zero),x,y,0,0,size,size);
+            var graphic=star.gameObject.AddComponent<PandaGlint>();
+            graphic.raycastTarget=false;
+            star.localScale=Vector3.zero;
+            DOTween.Sequence().SetLink(star.gameObject,LinkBehaviour.KillOnDisable).SetUpdate(true).SetLoops(-1)
+                .AppendInterval(delay).Append(star.DOScale(1,.19f).SetEase(Ease.OutSine))
+                .Append(star.DOScale(0,.34f).SetEase(Ease.InSine)).AppendInterval(1.55f-delay);
         }
         void BuildOverlay()
         {
@@ -322,6 +392,7 @@ namespace CatPanda
         }
         void OnDestroy()
         {
+            if(progressSprite)Destroy(progressSprite);
             fading?.Kill();
             StopQuake();
 

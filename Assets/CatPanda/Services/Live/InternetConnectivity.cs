@@ -7,7 +7,7 @@ namespace CatPanda
 {
     public enum ConnectivityStatus { Unknown, Offline, NetworkAvailable, Online }
 
-    /// <summary>Advisory signal. A network adapter or successful probe does not guarantee any SDK's service.</summary>
+    /// <summary>Only Online permits play. A successful probe does not guarantee any SDK's service.</summary>
     [DisallowMultipleComponent]
     public sealed class InternetConnectivity : MonoBehaviour
     {

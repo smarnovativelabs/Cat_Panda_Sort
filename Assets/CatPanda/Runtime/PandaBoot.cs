@@ -48,9 +48,11 @@ namespace CatPanda
             }
             view.tag="MainCamera";
             Application.targetFrameRate=60;
+            var services=PandaServices.EnsureStarted();
             bool show=!PlayerPrefs.HasKey(IntroKey) && !(File.Exists(SaveFile) && new FileInfo(SaveFile).Length>4);
             opening=gameObject.AddComponent<PandaOpening>();
             opening.Begin(view,show);
+            if(opening.Opaque)opening.ReportLoading(0);
             // Let the lightweight camera present a frame before the heavy scene activation.
             yield return null;
             previousPriority=Application.backgroundLoadingPriority;
@@ -62,9 +64,19 @@ namespace CatPanda
             // opaque transition. The asynchronous scene read runs throughout the shot.
             loading.allowSceneActivation=false;
             while(!opening.Opaque)yield return null;
+            // Read the scene while checking connectivity, but never activate it offline.
+            while(services.ConnectionBlocked || loading.progress<.9f)
+            {
+                opening.ReportLoading(.84f*loading.progress/.9f);
+                yield return null;
+            }
             RestorePriority();
+            opening.ReportLoading(.84f);
             loading.allowSceneActivation=true;
-            while(!loading.isDone || !floor || !floor.Ready)yield return null;
+            while(!loading.isDone)yield return null;
+            opening.ReportLoading(.92f);
+            while(!floor || !floor.Ready || services.ConnectionBlocked)yield return null;
+            opening.ReportLoading(1);
             SceneManager.SetActiveScene(floor.gameObject.scene);
             floor.SceneVisible();
             opening.Reveal(floor.View,()=>{

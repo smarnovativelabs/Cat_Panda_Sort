@@ -60,7 +60,7 @@ namespace CatPanda.Editor
             var scroll=GameObject.Find("Store viewport").GetComponent<ScrollRect>();
             var panel=scroll.transform.parent;
             Require(scroll.content.childCount==6 && scroll.horizontalScrollbar && !panel.Find("Previous") &&
-                !panel.Find("Next") && !panel.Find("Privacy") && panel.Find("Watch Cash"),"Wrong store controls.");
+                !panel.Find("Next") && !panel.Find("Privacy") && !panel.Find("Store wallet") && panel.Find("Watch Cash"),"Wrong store controls.");
             foreach(Transform product in scroll.content)
             {
                 Require(product.Find("Price badge/Price") && product.GetComponentsInChildren<Button>().Length==1,
@@ -123,6 +123,16 @@ namespace CatPanda.Editor
                 camera.cullingMask=mask;camera.clearFlags=flags;camera.backgroundColor=background;
                 Canvas.ForceUpdateCanvases();
             }
+        }
+        // Use the real polling routine and UI with deterministic interface and HTTPS results.
+        static void SimulateConnection(bool link,bool probe)
+        {
+            var connection=PandaServices.Instance.internet;
+            const System.Reflection.BindingFlags fields=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            connection.enabled=false;
+            typeof(InternetConnectivity).GetField("InterfaceAvailableForTests",fields).SetValue(connection,(System.Func<bool>)(()=>link));
+            typeof(InternetConnectivity).GetField("ProbeSuccessForTests",fields).SetValue(connection,(System.Func<bool>)(()=>probe));
+            connection.enabled=true;
         }
         static void NextPanelStep(int number,float delay=.34f)
         {
@@ -395,9 +405,18 @@ namespace CatPanda.Editor
                     PressPage("Settings");PressPage("Language");NextPanelStep(63);break;
                 case 63: Capture("languages");NextPanelStep(64);break;
                 case 64: PressPage("Close");NextPanelStep(65);break;
-                case 65: PressHud("Pause");PressPage("Settings");PressPage("Privacy");NextPanelStep(66);break;
-                case 66: Capture("privacy");NextPanelStep(67);break;
-                case 67: PressPage("Close");NextPanelStep(68);break;
+                case 65:
+                    PressHud("Pause");PressPage("Settings");
+                    Require(ButtonIn("Cat Panda services UI","Privacy").interactable,"Missing privacy URL.");
+                    SimulateConnection(false,false);NextPanelStep(66);break;
+                case 66:
+                    Require(GameObject.Find("Retry connection") && PandaServices.Instance.ConnectionBlocked,"Missing internet gate.");
+                    Capture("offline");NextPanelStep(67);break;
+                case 67: SimulateConnection(true,true);NextPanelStep(97);break;
+                case 97:
+                    if(PandaServices.Instance.ConnectionBlocked || GameObject.Find("Internet gate"))return;
+                    Require(GameObject.Find("Privacy"),"Reconnect lost the active menu.");
+                    PressPage("Close");NextPanelStep(68);break;
                 case 68: PressHud("Pause");PressPage("Settings");PressPage("Help");NextPanelStep(69);break;
                 case 69: Capture("help");NextPanelStep(70);break;
                 case 70: PressPage("Next");NextPanelStep(95);break;
@@ -454,13 +473,13 @@ namespace CatPanda.Editor
                     Finish("");break;
 #if CATPANDA_LIVE_SERVICES
                 case 90:
-                    Require(GameObject.Find("Purchase message") && !GameObject.Find("Continue playing"),"Store did not block the first purchase wait.");
+                    Require(GameObject.Find("Please wait") && GameObject.Find("Purchase message") && !GameObject.Find("Continue playing"),"Store did not block the first purchase wait.");
                     MockStoreWait(false,0);NextPanelStep(91);break;
                 case 91:
                     Require(GameObject.Find("Store viewport"),"Resolved purchase did not return to the store.");
                     MockStoreWait(true,31);NextPanelStep(92);break;
                 case 92:
-                    Require(GameObject.Find("Continue playing"),"Pending store response did not offer resume.");
+                    Require(GameObject.Find("Continue playing") && !GameObject.Find("Please wait"),"Pending store response did not offer resume.");
                     Capture("purchase-pending");NextPanelStep(93);break;
                 case 93: PressPage("Continue playing");NextPanelStep(94);break;
                 case 94:

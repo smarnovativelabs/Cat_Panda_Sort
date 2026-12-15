@@ -21,8 +21,8 @@ namespace CatPanda
         };
         bool tutorialPending,TutorialActive;
         Lesson lesson;
-        RectTransform lessonPanel,connectionPanel;
-        Text lessonLabel,stepLabel,connectionLabel;
+        RectTransform lessonPanel;
+        Text lessonLabel,stepLabel;
         bool wasReady,wasSeeking;
         RectTransform lessonNext;
         Text tapHint;
@@ -163,25 +163,7 @@ namespace CatPanda
                     if(gestureTotal>=(lesson==Lesson.Move?1.5f:45f))EnterLesson(lesson==Lesson.Move?Lesson.Look:Lesson.Pick);
                 }
             }
-            bool showConnection=visible && !TutorialActive && internet.ConnectionProblem;
-            if(showConnection && !connectionPanel)
-            {
-                EnsureOverlay();
-                connectionPanel=PandaPlayerHud.Dock(Box("Connection notice",safe,0,0,0,0,Color.white).rectTransform,0,0,208,240,376,96);
-                var background=connectionPanel.GetComponent<Image>();PandaSkin.Decorate(background,"Dark");background.raycastTarget=false;
-                connectionLabel=Label("Connection state",connectionPanel,.075f,.16f,.587f,.84f,"",19,Cream);
-                var retry=ButtonAt("Retry connection",.618f,.20f,.927f,.80f,Translate("Retry"),internet.CheckNow,parent:connectionPanel,face:"Gold");
-                retry.GetComponentInChildren<Text>().resizeTextMaxSize=22;
-                PandaSkin.Pop(connectionPanel);
-            }
-            if(showConnection)
-            {
-                string key=internet.Status==ConnectivityStatus.Offline?"Offline — sorting is still available.":"Local network";
-                if(lastConnectionKey!=key){lastConnectionKey=key;connectionLabel.text=Translate(key);}
-            }
-            else if(connectionPanel){RemoveWidget(ref connectionPanel);lastConnectionKey=null;}
         }
-        string lastConnectionKey;
         void CheckReview()
         {
             if(Application.isEditor||!Application.isMobilePlatform||Time.unscaledTime<nextReviewCheck)return;
@@ -196,8 +178,8 @@ namespace CatPanda
         }
         void ClearGuidance()
         {
-            TutorialActive=tutorialPending=false;lastConnectionKey=null;
-            CloseSpotlight();RemoveWidget(ref lessonPanel);RemoveWidget(ref connectionPanel);
+            TutorialActive=tutorialPending=false;
+            CloseSpotlight();RemoveWidget(ref lessonPanel);
         }
         void RemoveWidget(ref RectTransform widget)
         {

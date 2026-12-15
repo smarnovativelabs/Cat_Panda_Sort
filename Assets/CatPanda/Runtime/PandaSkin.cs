@@ -143,11 +143,17 @@ namespace CatPanda
         }
     }
 
-    internal sealed class PandaPressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, ICancelHandler
+    internal sealed class PandaPressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler, ICancelHandler
     {
         internal RectTransform Visual;
         Tween motion;
-        bool pressed;
+        bool pressed,hovered;
+        public void OnPointerEnter(PointerEventData e)
+        {
+            if(e.pointerId>=0 || pressed || !Visual || !GetComponent<Button>().IsInteractable() || PandaSkin.ReducedMotion)return;
+            hovered=true;motion?.Kill();
+            motion=Visual.DOScale(1.018f,.12f).SetEase(Ease.OutCubic).SetUpdate(true);
+        }
         public void OnPointerDown(PointerEventData e)
         {
             if(!Visual||!GetComponent<Button>().IsInteractable()||PandaSkin.ReducedMotion)return;
@@ -159,11 +165,17 @@ namespace CatPanda
             if(!pressed)return;
             pressed=false;motion?.Kill();
             if(PandaSkin.ReducedMotion){Visual.localScale=Vector3.one;return;}
-            motion=DOTween.Sequence().SetUpdate(true).Append(Visual.DOScale(1.025f,.055f)).Append(Visual.DOScale(1f,.10f).SetEase(Ease.OutCubic));
+            motion=DOTween.Sequence().SetUpdate(true).Append(Visual.DOScale(1.025f,.055f)).Append(Visual.DOScale(hovered?1.018f:1f,.10f).SetEase(Ease.OutCubic));
         }
-        public void OnPointerExit(PointerEventData e){if(pressed)ResetFace();}
+        public void OnPointerExit(PointerEventData e)
+        {
+            if(pressed){ResetFace();return;}
+            if(!hovered || !Visual)return;
+            hovered=false;motion?.Kill();
+            motion=Visual.DOScale(1,.10f).SetEase(Ease.OutCubic).SetUpdate(true);
+        }
         public void OnCancel(BaseEventData e)=>ResetFace();
         void OnDisable()=>ResetFace();
-        void ResetFace(){pressed=false;motion?.Kill();motion=null;if(Visual)Visual.localScale=Vector3.one;}
+        void ResetFace(){pressed=hovered=false;motion?.Kill();motion=null;if(Visual)Visual.localScale=Vector3.one;}
     }
 }

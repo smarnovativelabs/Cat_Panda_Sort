@@ -492,3 +492,5 @@ Tap anywhere to continue	Коснись экрана, чтобы продолж�
 Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Беги к нужному стеллажу. По прибытии спишется {0}.
 More cash needed	Не хватает
 Loading	Загрузка
+Please wait	Подождите
+INTERNET REQUIRED	НУЖЕН ИНТЕРНЕТ

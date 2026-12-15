@@ -489,3 +489,5 @@ Tap anywhere to continue	Toca la pantalla para continuar
 Run to rack takes you to the right shelf. Pay {0} cash on arrival.	Ve al estante correcto automáticamente. Pagas {0} al llegar.
 More cash needed	Dinero que falta
 Loading	Cargando
+Please wait	Espera un momento
+INTERNET REQUIRED	SE NECESITA INTERNET

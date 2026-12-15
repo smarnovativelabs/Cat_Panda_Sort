@@ -7,7 +7,7 @@ namespace CatPanda
 {
     public sealed partial class PandaServices
     {
-        enum Page { Pause, Settings, Languages, Store, Privacy, Catalogue, Capacity, Help, Complete, Refill, PurchaseWait, Welcome, Shortfall }
+        enum Page { Pause, Settings, Languages, Store, Catalogue, Capacity, Help, Complete, Refill, PurchaseWait, Welcome, Shortfall }
 #if CATPANDA_LIVE_SERVICES
         bool dismissedPurchase;
         GameObject resumePurchase;
@@ -59,7 +59,11 @@ namespace CatPanda
             PandaSkin.Decorate(image,skin);
             var button=hit.gameObject.AddComponent<Button>();button.targetGraphic=image;button.interactable=enabled;
             PandaSkin.PressFeedback(button,image.rectTransform);
-            if(click!=null)button.onClick.AddListener(()=>{if(Player)Player.UiTap();click();});
+            if(click!=null)button.onClick.AddListener(()=>{
+                if(ConnectionBlocked && key!="Retry connection")return;
+                if(Player)Player.UiTap();
+                click();
+            });
             if(key=="Close")return image;
             string icon=key=="Settings"?"Settings":key=="Graphics"?"GraphicQuality":key=="Store"?"Shop":key=="Capacity"?"Carry":
                 key=="Watch Cash"?"Video":key=="Language"||key=="Privacy"?key:null;
@@ -95,6 +99,11 @@ namespace CatPanda
             previousSafe=Screen.safeArea;
             safe.anchorMin=new Vector2(previousSafe.xMin/Screen.width,previousSafe.yMin/Screen.height);
             safe.anchorMax=new Vector2(previousSafe.xMax/Screen.width,previousSafe.yMax/Screen.height);
+            if(connectionGate)
+            {
+                var bounds=(RectTransform)connectionGate.Find("Safe area");
+                bounds.anchorMin=safe.anchorMin;bounds.anchorMax=safe.anchorMax;
+            }
             if(card)FitCard();
         }
         void FitCard()
@@ -175,7 +184,7 @@ namespace CatPanda
                 return;
             }
             string title=target==Page.Shortfall?"Not enough cash":target==Page.Pause?"PAUSED":target==Page.Settings?"Settings":target==Page.Languages?"Choose language":
-                target==Page.Privacy?"Privacy options":target==Page.Catalogue?"ALL ITEMS":
+                target==Page.Catalogue?"ALL ITEMS":
                 target==Page.Capacity?"CARRY CAPACITY":target==Page.Help?"HOW TO PLAY":
                 target==Page.Complete?"Floor complete":target==Page.Refill?refillKind:"Store";
             float inset=target==Page.Store?.31f:target==Page.Settings?.26f:target==Page.Pause?.20f:.18f;
@@ -184,7 +193,7 @@ namespace CatPanda
             float bottom=tall?.834f:target==Page.Pause?.793f:.802f;
             var banner=Icon("Title banner","Red",card,inset,bottom,1-inset,top);
             string emblem=target==Page.Shortfall?"Cash":target==Page.Pause?"Mascot":target==Page.Store?"Shop":
-                target==Page.Settings?"Settings":target==Page.Privacy?"Privacy":target==Page.Languages?"Language":
+                target==Page.Settings?"Settings":target==Page.Languages?"Language":
                 target==Page.Capacity?"Carry":target==Page.Refill?refillKind:target==Page.Help?"Mascot":target==Page.PurchaseWait?"Shop":"Pile";
             var badge=Icon("Page icon",emblem,banner.transform,.083f,.19f,.216f,.81f);
             var heading=Label("Title",banner.transform,.226f,.13f,.774f,.87f,Translate(title),35,Cream);
@@ -205,7 +214,9 @@ namespace CatPanda
                 var parcel=Icon("Purchase icon","Carry",card,.39f,.51f,.61f,.756f);
                 PandaSkin.Pop(parcel.rectTransform,.09f);
                 Label("Purchase message",card,.08f,.33f,.92f,.50f,Translate("Connecting to store..."),25,Ink);
-                PandaSkin.LoadingDots(Rect("Waiting",card,.39f,.16f,.61f,.265f));
+                var waiting=Rect("Waiting",card,.08f,.08f,.92f,.33f);
+                Label("Please wait",waiting,.06f,.49f,.94f,1,Translate("Please wait"),23,Ink);
+                PandaSkin.LoadingDots(Rect("Dots",waiting,.375f,.04f,.625f,.46f));
                 resumePurchase=ButtonAt("Continue playing",.26f,.098f,.74f,.29f,Translate("RESUME"),ClosePanel,face:"Green").transform.parent.gameObject;
                 resumePurchase.SetActive(false);
                 return;
@@ -231,20 +242,9 @@ namespace CatPanda
                 ButtonAt("Apply",.32f,.06f,.68f,.19f,Translate("APPLY"),()=>SelectLanguage(Codes[pendingLanguage]),face:"Green");
                 return;
             }
-            if(target==Page.Privacy){
+            if(target==Page.Settings){
                 bool validPolicy=Uri.TryCreate(settings.privacyPolicyUrl,UriKind.Absolute,out var policy)
                     && policy.Scheme==Uri.UriSchemeHttps && string.IsNullOrEmpty(policy.UserInfo);
-                ButtonAt("Privacy policy",.25f,.12f,.75f,.27f,Translate("PRIVACY POLICY"),
-                    ()=>Application.OpenURL(policy.AbsoluteUri),validPolicy);
-                PrefButton("Analytics","CatPanda.AnalyticsConsent",.07f,.56f,0);
-                PrefButton("Attribution","CatPanda.AttributionConsent",.52f,.56f,0);
-                PrefButton("Diagnostics","CatPanda.DiagnosticsConsent",.07f,.34f,0);
-#if CATPANDA_LIVE_SERVICES
-                ButtonAt("Ad privacy",.52f,.34f,.935f,.477f,Translate("Ad privacy"),commerce.ShowPrivacyOptions);
-#endif
-                return;
-            }
-            if(target==Page.Settings){
                 PrefButton("Sound","CatPanda.Sound",.07f,.624f);
                 PrefButton("Haptics","CatPanda.Haptic",.515f,.624f);
                 SettingSlider("LOOK SENSITIVITY","CatPanda.LookSpeed",.07f,.45f,.50f,1.80f);
@@ -254,12 +254,12 @@ namespace CatPanda
                     var levels=new[]{"Auto","Low","Medium","High"};ApplyQuality(levels[(Array.IndexOf(levels,QualityChoice)+1)%4]);PlayerPrefs.Save();ShowPage(page);});
 #if CATPANDA_LIVE_SERVICES
                 ButtonAt("Help",.07f,.107f,.31f,.235f,Translate("HOW TO PLAY"),()=>OpenExtraPage(Page.Help),face:"Gold");
-                ButtonAt("Privacy",.327f,.107f,.647f,.235f,Translate("Privacy options"),()=>ShowPage(Page.Privacy));
+                ButtonAt("Privacy",.327f,.107f,.647f,.235f,Translate("PRIVACY POLICY"),()=>Application.OpenURL(policy.AbsoluteUri),validPolicy);
                 ButtonAt("Restore",.664f,.107f,.93f,.235f,Translate("Restore purchases"),commerce.RestorePurchases);
                 status=Label("Settings message",card,.08f,.038f,.92f,.10f,"",18,Ink);
 #else
                 ButtonAt("Help",.07f,.107f,.485f,.235f,Translate("HOW TO PLAY"),()=>OpenExtraPage(Page.Help),face:"Gold");
-                ButtonAt("Privacy",.515f,.107f,.93f,.235f,Translate("Privacy options"),()=>ShowPage(Page.Privacy));
+                ButtonAt("Privacy",.515f,.107f,.93f,.235f,Translate("PRIVACY POLICY"),()=>Application.OpenURL(policy.AbsoluteUri),validPolicy);
 #endif
             }else ShowStore();
         }
@@ -285,9 +285,9 @@ namespace CatPanda
                 PlayerPrefs.SetFloat(key,v);value.text=Display(v);if(Player)Player.ReadControls();
             });
         }
-        void PrefButton(string label,string key,float x,float y,int defaultValue=1)
+        void PrefButton(string label,string key,float x,float y)
         {
-            bool on=PlayerPrefs.GetInt(key,defaultValue)!=0;
+            bool on=PlayerPrefs.GetInt(key,1)!=0;
             Image chip=null;
             Text state=null;
             void RefreshState()
@@ -299,13 +299,6 @@ namespace CatPanda
                 on=!on;
                 PlayerPrefs.SetInt(key,on?1:0);PlayerPrefs.Save();
                 if(Player)Player.RefreshPreferences();
-#if CATPANDA_LIVE_SERVICES
-                if(page==Page.Privacy)
-                {
-                    var telemetry=GetComponent<LabTelemetry>();
-                    if(telemetry)telemetry.ApplyChoices();
-                }
-#endif
                 RefreshState();
                 PandaSkin.Pulse(chip.rectTransform);
             },face:"Ivory");
@@ -389,25 +382,24 @@ namespace CatPanda
                 };
 #endif
             }
-            var wallet=Icon("Store wallet","Ivory",card,.077f,.083f,.302f,.176f);
-            Icon("Cash","Cash",wallet.transform,.102f,.145f,.304f,.855f);
-            var funds=Label("Balance",wallet.transform,.325f,.12f,.893f,.88f,"",25,Ink);
-            refreshStore+=()=>funds.text=Player.Stock.SupplyBalance("Cash").ToString("N0");
             int reward=settings.rewardedCashAmount;
             Action watch=null;
 #if CATPANDA_LIVE_SERVICES
             watch=()=>commerce.Watch(SupplyKind.Cash);
+            const float offerLeft=.178f;
+#else
+            const float offerLeft=.329f;
 #endif
-            var offer=ButtonAt("Watch Cash",.329f,.078f,.671f,.181f,Translate("WATCH AD")+"  +"+reward.ToString("N0"),
+            var offer=ButtonAt("Watch Cash",offerLeft,.078f,offerLeft+.342f,.181f,Translate("WATCH AD")+"  +"+reward.ToString("N0"),
                 watch,false,face:"Gold");
             Icon("Cash reward","Cash",offer.transform,.788f,.18f,.916f,.82f);
 #if CATPANDA_LIVE_SERVICES
             var video=offer.GetComponentInParent<Button>();
             refreshStore+=()=>video.interactable=commerce.RewardReady&&reward>0;
-            ButtonAt("Restore",.698f,.083f,.923f,.176f,Translate("Restore purchases"),commerce.RestorePurchases);
+            ButtonAt("Restore",.546f,.078f,.822f,.181f,Translate("Restore purchases"),commerce.RestorePurchases);
 #endif
             status=Label("Store message",card,.09f,.025f,.91f,.076f,Translate(lastStatus),18,Ink);
-            refreshStore();
+            refreshStore?.Invoke();
             Canvas.ForceUpdateCanvases();
             storeScroll.horizontalNormalizedPosition=storePosition;
         }
@@ -433,7 +425,7 @@ namespace CatPanda
         void FinishClose()
         {
             DestroyPanel();menu=false;closedFrame=Time.frameCount;
-            if(Player)Player.SetMenu(false);
+            if(Player)Player.SetMenu(ConnectionBlocked);
             ReviewAfterCompletion();
         }
         void DestroyPanel()
