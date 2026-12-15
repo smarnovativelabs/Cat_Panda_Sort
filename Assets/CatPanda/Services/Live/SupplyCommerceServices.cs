@@ -56,7 +56,7 @@ namespace CatPanda
             MaxSdkCallbacks.Rewarded.OnAdRevenuePaidEvent+=AdRevenue;MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent+=AdRevenue;
             MaxSdkCallbacks.Interstitial.OnAdHiddenEvent+=InterstitialHidden;MaxSdkCallbacks.Interstitial.OnAdDisplayFailedEvent+=InterstitialFailed;MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent+=InterstitialLoadFailed;
             SubscribeAnalytics(true);subscribed=true;
-            // The SDK key is written into the Android manifest from AppLovinSettings (Integration Manager) at build time.
+            // MAX reads its Android SDK key from res/raw/applovin_settings.json at startup.
             // Development builds log every MAX request to logcat (tag AppLovinSdk).
             if(Debug.isDebugBuild)MaxSdk.SetVerboseLogging(true);
             if(settings.testDeviceAdvertisingIds!=null&&settings.testDeviceAdvertisingIds.Length>0)MaxSdk.SetTestDeviceAdvertisingIdentifiers(settings.testDeviceAdvertisingIds);
