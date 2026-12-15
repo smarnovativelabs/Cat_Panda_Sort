@@ -73,9 +73,10 @@ namespace CatPanda
         internal bool FirstCategoryJustCompleted {get; private set;}
         bool firstCategoryComplete;
         public bool Restored {get; private set;}
-        public static readonly Vector3 Spawn=new Vector3(-6.90f,.04f,30.35f);
+        public static readonly Vector3 Spawn=new Vector3(-7.84f,.04f,33.75f);
+        public static readonly Vector2 SpawnLook=new Vector2(0f,26.5f);
         public Vector3 PlayerPosition {get; private set;}=Spawn;
-        public Vector2 PlayerLook {get; private set;}=new Vector2(3.7f,25f);
+        public Vector2 PlayerLook {get; private set;}=SpawnLook;
         const byte PickOp=1, PlaceOp=2, DropOp=3, SelectOp=4, SearchOp=5, MagnetOp=6, GrantOp=7, PoseOp=8, BundleOp=9, RewardedPlaceOp=10;
         const byte RackSearchOp=11, RackMagnetOp=12, PileDropOp=13, RackRideOp=14, BatchPlaceOp=15;
         const byte MixedGroundTransaction=16, SpillFloorTransaction=32, RackPlanBoundary=64, FlatFloorTransaction=128;

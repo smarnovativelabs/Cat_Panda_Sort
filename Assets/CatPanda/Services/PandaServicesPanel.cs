@@ -22,6 +22,7 @@ namespace CatPanda
         Page page;
         Rect previousSafe;
         string lastStatus="";
+        float rewardMessageRemaining;
         float nextOfferCheck;
         int lastOffers;
         bool closing;
@@ -128,7 +129,21 @@ namespace CatPanda
             card.anchorMin=card.anchorMax=new Vector2(.5f,.5f);card.sizeDelta=size*Mathf.Max(.1f,fit);
             card.anchoredPosition=page==Page.Welcome?Vector2.down*card.sizeDelta.y*.13f:Vector2.zero;
         }
-        void OnStatus(string message){lastStatus=message;if(status)status.text=Translate(message);}
+        void OnStatus(string message)
+        {
+            rewardMessageRemaining=0;
+            lastStatus=message;
+            if(status)status.text=Translate(message);
+        }
+        // Only the currently open Store owns this confirmation. A late ad callback
+        // still delivers the reward, even when there is no longer a panel to update.
+        public void ShowRewardConfirmation(SupplyKind kind,int amount)
+        {
+            lastStatus="";
+            if(!status || !menu || closing || page!=Page.Store || kind!=SupplyKind.Cash)return;
+            status.text=TranslateText("+{0} Cash added!",amount.ToString("N0"));
+            rewardMessageRemaining=2.5f;
+        }
         void DrawWelcome()
         {
             var art=PandaArt.Load();
@@ -433,6 +448,7 @@ namespace CatPanda
             closing=false;panelMotion?.Kill();panelMotion=null;
             if(page==Page.Settings && card)PlayerPrefs.Save();
             if(shade){shade.gameObject.SetActive(false);Destroy(shade.gameObject);}
+            rewardMessageRemaining=0;
             shade=null;card=null;modalGroup=null;storeScroll=null;refreshStore=null;status=null;
         }
         void UpdateCountdown(float seconds)
@@ -455,6 +471,12 @@ namespace CatPanda
         void LateUpdate()
         {
             if(safe && previousSafe!=Screen.safeArea)SizeSafe();
+            if(rewardMessageRemaining>0 && status)
+            {
+                // Do not consume the whole message on a long frame returning from a video.
+                rewardMessageRemaining-=Mathf.Min(Time.unscaledDeltaTime,.1f);
+                if(rewardMessageRemaining<=0)status.text="";
+            }
 #if CATPANDA_LIVE_SERVICES
             if(commerce)
             {

@@ -10,6 +10,7 @@ namespace CatPanda.Editor
         static PointerEventData lessonPointer;
         static GameObject lessonPad;
         static int lessonDestination,lessonCash;
+        static Vector3 afterWalk;
         static readonly int[] sampleToys=new int[25];
         static readonly Matrix4x4[] samplePose=new Matrix4x4[25];
         static void CheckEastAisle(PandaFloorEntry entry)
@@ -122,9 +123,9 @@ namespace CatPanda.Editor
                     Require(swipe.anchorMax.x-swipe.anchorMin.x>.45f && swipe.anchorMax.y-swipe.anchorMin.y>.55f,
                         "Touchpad tutorial opening is too small.");
                     Capture("tutorial-look");
-                    var feet=PandaFloor.Spawn;feet.y=entry.Player.transform.position.y;
-                    var eye=feet+Vector3.up*PandaPlayer.EyeHeight;
-                    entry.Player.SetEditorView(feet,eye+Quaternion.Euler(25,3.7f,0)*Vector3.forward);
+                    afterWalk=entry.Player.transform.position;
+                    Require(afterWalk.z-PandaFloor.Spawn.z>=1.49f &&
+                        Mathf.Abs(afterWalk.x-PandaFloor.Spawn.x)<.12f,"Tutorial did not walk straight from spawn.");
                     NextPanelStep(55,.12f);break;
                 case 55:
                     SwipeLesson(-25);
@@ -146,6 +147,7 @@ namespace CatPanda.Editor
                     ExecuteEvents.Execute(down,tap,ExecuteEvents.pointerUpHandler);
                     ExecuteEvents.Execute(down,tap,ExecuteEvents.pointerClickHandler);
                     Require(entry.Floor.InventoryCount==1 && PlayerPrefs.GetInt("CatPanda.TutorialStep")==3,"Pickup must lead straight to Place.");
+                    Require(entry.Floor.SelectedId==0,"First guided pickup missed the starter panda.");
                     lessonDestination=entry.Floor.ChooseRack(entry.Floor.SelectedId,entry.Player.transform.position);
                     lessonCash=entry.Floor.SupplyBalance("Cash");
                     NextPanelStep(127,.12f);break;
@@ -156,6 +158,9 @@ namespace CatPanda.Editor
                         "Tutorial must face the nearest valid rack for free. Expected "+lessonDestination+", hit "+hit+
                         " at "+entry.Player.transform.position+" with "+entry.Floor.SupplyBalance("Cash")+" cash.");
                     CheckPrimaryButton(true);
+                    Require(Vector3.Distance(afterWalk,entry.Player.transform.position)<.1f,
+                        "Tutorial needed an extra ride after walking straight to the first shelf.");
+                    Debug.Log("PANDA_FIRST_WALK_PASS | panda pickup and direct placement aim at rack "+(hit+1)+" from "+afterWalk);
                     Capture("tutorial-place");
                     Debug.Log("PANDA_TUTORIAL_MASK_PASS | outside Pick/Store/stick taps blocked, movement and swipe passed, selected pickup reachable.");
                     NextPanelStep(17,.15f);break;

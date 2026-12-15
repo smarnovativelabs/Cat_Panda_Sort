@@ -88,7 +88,7 @@ namespace CatPanda.Editor
             var pos=PandaFloor.Spawn+Vector3.up*PandaPlayer.EyeHeight;
             var target=floor.DisplayCenter(0);
             // Start in the aisle at player eye level, inside the roof and entrance walls.
-            if(floor.ToyState(0)!=PandaDisplayState.Loose)target=pos+Quaternion.Euler(25,3.7f,0)*Vector3.forward*3;
+            if(floor.ToyState(0)!=PandaDisplayState.Loose)target=pos+Quaternion.Euler(PandaFloor.SpawnLook.y,PandaFloor.SpawnLook.x,0)*Vector3.forward*3;
             var direction=target-pos;
             sceneView.in2DMode=false;
             sceneView.LookAt(target,Quaternion.LookRotation(direction),direction.magnitude*

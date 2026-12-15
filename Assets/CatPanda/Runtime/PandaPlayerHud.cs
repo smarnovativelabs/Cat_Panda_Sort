@@ -72,7 +72,7 @@ namespace CatPanda
             LookPad.Tap=tap;
             // The tutorial opens this part of the free-look surface between the HUD buttons.
             TutorialSwipeArea=Area("Tutorial swipe area",LookPad.transform,.39f,.11f,.865f,.72f);
-            Settings=Tool("Pause","Pause",0,1,45,-51,58,settings);
+            Settings=Tool("Pause","Pause",0,1,45,-51,68,settings);
             Items=Tool("Floor progress • All items","Pile",0,1,146,-51,68,()=>OpenCatalogue?.Invoke(),captionSize:18);
             // Reserve two lines for longer translations above the satchel.
             Items.rectTransform.offsetMin=new Vector2(-30,-5);

@@ -485,3 +485,4 @@ More cash needed	Denaro mancante
 Loading	Caricamento
 Please wait	Attendi
 INTERNET REQUIRED	INTERNET NECESSARIO
++{0} Cash added!	+{0} in contanti!

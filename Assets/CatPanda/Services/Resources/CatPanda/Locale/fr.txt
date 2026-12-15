@@ -488,3 +488,4 @@ More cash needed	Montant manquant
 Loading	Chargement
 Please wait	Veuillez patienter
 INTERNET REQUIRED	INTERNET REQUIS
++{0} Cash added!	+{0} en espèces ajoutés !

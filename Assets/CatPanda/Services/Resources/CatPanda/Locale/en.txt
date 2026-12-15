@@ -672,3 +672,4 @@ More cash needed	More cash needed
 Loading	Loading
 Please wait	Please wait
 INTERNET REQUIRED	INTERNET REQUIRED
++{0} Cash added!	+{0} Cash added!

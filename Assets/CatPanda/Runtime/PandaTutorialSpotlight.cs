@@ -58,7 +58,13 @@ namespace CatPanda
             RectTransform allowed=(step==Lesson.Move||step==Lesson.Look)?null:LessonButton(step);
             foreach(var button in hud.Safe.GetComponentsInChildren<Button>(true))
                 if(button.interactable && button.transform!=allowed && !(step==Lesson.Place && button.transform==LessonDrop)){button.interactable=false;disabledLessonButtons.Add(button);}
-            if(step==Lesson.Pick){lessonToy=aimingToy;nextLessonScan=0;}
+            if(step==Lesson.Pick)
+            {
+                // The movement lesson takes us past the original crosshair. Keep the
+                // starter panda if reachable, otherwise use the normal nearby search.
+                lessonToy=floor.PlacedCount==0 && floor.InventoryCount==0 && VisibleLessonToy(0)?0:aimingToy;
+                nextLessonScan=0;
+            }
             if(step!=Lesson.Place || ActiveItem()<0)return;
             lessonRack=floor.ChooseRack(ActiveItem(),transform.position);
             UpdateGuide();

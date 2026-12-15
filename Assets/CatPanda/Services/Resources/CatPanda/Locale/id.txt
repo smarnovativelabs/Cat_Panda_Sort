@@ -486,3 +486,4 @@ More cash needed	Uang yang kurang
 Loading	Memuat
 Please wait	Mohon tunggu
 INTERNET REQUIRED	PERLU INTERNET
++{0} Cash added!	+{0} uang ditambahkan!

@@ -493,3 +493,4 @@ More cash needed	不足額
 Loading	読み込み中
 Please wait	お待ちください
 INTERNET REQUIRED	インターネット接続が必要です
++{0} Cash added!	現金を{0}獲得！

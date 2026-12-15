@@ -496,3 +496,4 @@ More cash needed	Не хватает
 Loading	Загрузка
 Please wait	Подождите
 INTERNET REQUIRED	НУЖЕН ИНТЕРНЕТ
++{0} Cash added!	+{0} наличных!

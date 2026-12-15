@@ -176,7 +176,7 @@ namespace CatPanda.Editor
                 var first=order.Where(i=>Starter(bodies[i].center)).Take(60).ToArray();
                 order=first.Concat(order.Except(first)).ToArray();
             }
-            static bool Starter(Vector3 p)=>p.z>31.2f && p.z<35.4f && Mathf.Abs(p.x+6.8f)<2.7f;
+            static bool Starter(Vector3 p)=>p.z>PandaFloor.Spawn.z && p.z<PandaFloor.Spawn.z+3.5f && Mathf.Abs(p.x-PandaFloor.Spawn.x)<2.7f;
             void Neighbors(Vector3 p)
             {
                 neighbors.Clear();var key=Cell(p);
@@ -192,7 +192,8 @@ namespace CatPanda.Editor
                 bool Pillar(float x,float z)=>l.x<x+.75f&&h.x>x-.75f&&l.z<z+.68f&&h.z>z-.68f;
                 if(Pillar(-2.18f,20.41f)||Pillar(-2.18f,8.77f)||Pillar(5.53f,28.40f))return false;
                 // Keep the starting capsule and its narrow central pick ray clear.
-                return !(l.x< -6.58f&&h.x> -7.22f&&l.z<33.20f&&h.z>29.90f);
+                var start=PandaFloor.Spawn;
+                return !(l.x<start.x+.37f&&h.x>start.x-.37f&&l.z<start.z+2.9f&&h.z>start.z-.37f);
             }
             bool Clear(int id,int support,Bounds footprint,Vector2[] hull)
             {

@@ -117,7 +117,9 @@ namespace CatPanda
             void Present(int placed,bool completed,int matching)
             {
                 float interval=Mathf.Min(.14f,1.5f/Mathf.Max(1,matching-1));
-                ShowPlacement(placed,rack,index*interval,newBinding && index==0,completed);
+                // A nearly full shelf can take only one toy even if the hand has several matches.
+                bool single=index==0 && (matching==1 || completed);
+                ShowPlacement(placed,rack,index*interval,newBinding && index==0,completed,single);
                 index++;
             }
             if(Stock!=null)Stock.PlaceMatching(id,rack,Present);
@@ -137,11 +139,11 @@ namespace CatPanda
             }
             return selected;
         }
-        void ShowPlacement(int id,int rack,float delay,bool newBinding,bool completed)
+        void ShowPlacement(int id,int rack,float delay,bool newBinding,bool completed,bool single)
         {
             int type=Variant(id);HandPose(type,out var start,out var from,out float scale);
             StartFlight(id,type,FlightKind.Place,start,from,scale,world.ToyCenter(id),floor.DisplayRotation(id),
-                floor.RackScale(id,rack),delay,completed);
+                floor.RackScale(id,rack),delay,completed,singlePlacement:single);
             Feedback?.Invoke("place",type,1);
             if(newBinding)Feedback?.Invoke("rack_assigned",type,rack);
             if(completed){Notify("Rack complete");Feedback?.Invoke("rack_complete",type,rack);}

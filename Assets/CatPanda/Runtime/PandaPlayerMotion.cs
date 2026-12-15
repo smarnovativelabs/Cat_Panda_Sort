@@ -20,7 +20,7 @@ namespace CatPanda
             public List<Vector3> dropPath;
             public FlightKind kind;
             public bool rackComplete,floorComplete;
-            public float started,delay;
+            public float started,delay,travelTime;
             public bool launched;
         }
         readonly List<Flight> flights=new List<Flight>(12);
@@ -33,13 +33,18 @@ namespace CatPanda
         Vector2 handOffset;
         float handRoll;
 
-        const float FrameSlotTime=.34f, PlaceTravelTime=.43f, LandedHold=.22f, ReturnTime=.29f;
+        const float BatchFrameTime=.34f, BatchTravelTime=.43f;
+        const float SingleFrameTime=.20f, SingleTravelTime=.30f;
         Flight placementFlight;
+#if UNITY_EDITOR
+        public Vector2 EditorPlacementTiming=>placementFlight==null?Vector2.zero:
+            new Vector2(placementFlight.delay,placementFlight.travelTime);
+#endif
         int lastLandedRack=-1;
         float lastShelfContact;
         const float PlaceSequenceGap=1.25f;
         bool placementView,cutToSlot,risingFromShelf;
-        float frameStarted,frameFromHeight,slotViewHeight;
+        float frameStarted,frameFromHeight,slotViewHeight,frameTime,returnAt,returnTime;
         Vector3 framingSlot;
         Quaternion frameFrom;
 
@@ -57,7 +62,7 @@ namespace CatPanda
             handRoll=Mathf.Lerp(.38f*breath,1.5f*Mathf.Sin(stridePhase),walkBlend);
         }
 
-        void FramePlacement(Flight f)
+        void FramePlacement(Flight f,bool single)
         {
             placementFlight=f;
             var slot=view.WorldToViewportPoint(f.target);
@@ -66,6 +71,11 @@ namespace CatPanda
             slotViewHeight=Mathf.Clamp(f.target.y-transform.position.y+.12f+.22f*reach.magnitude,.60f,EyeHeight);
             if(!placementView && EyeHeight-slotViewHeight<.025f && slot.z>0 &&
                slot.x>.29f && slot.x<.61f && slot.y>.38f && slot.y<.67f)return;
+            // Only wait for the camera when it actually needs to reframe a single toy.
+            if(single && !PandaSkin.ReducedMotion)f.delay=SingleFrameTime;
+            frameTime=single?SingleFrameTime:EyeHeight-slotViewHeight>.08f?.30f:.20f;
+            returnAt=f.delay+f.travelTime+(single?.10f:.22f);
+            returnTime=single?.20f:.29f;
             frameFrom=view.transform.rotation;
             frameFromHeight=view.transform.localPosition.y;
             framingSlot=f.target;frameStarted=f.started;
@@ -85,11 +95,9 @@ namespace CatPanda
                 return;
             }
             float age=Time.time-frameStarted;
-            const float returnAt=FrameSlotTime+PlaceTravelTime+LandedHold;
-            if(age>=returnAt+ReturnTime){ResetPlacementView();return;}
-            float frameTime=EyeHeight-slotViewHeight>.08f?.30f:.20f;
+            if(age>=returnAt+returnTime){ResetPlacementView();return;}
             float enter=cutToSlot?1:Mathf.SmoothStep(0,1,age/frameTime);
-            float leave=cutToSlot?0:Mathf.SmoothStep(0,1,(age-returnAt)/ReturnTime);
+            float leave=cutToSlot?0:Mathf.SmoothStep(0,1,(age-returnAt)/returnTime);
             SetViewHeight(Mathf.Lerp(Mathf.Lerp(frameFromHeight,slotViewHeight,enter),EyeHeight,leave));
             var delta=framingSlot-view.transform.position;
             if(delta.sqrMagnitude<.01f){ResetPlacementView();return;}
@@ -164,7 +172,7 @@ namespace CatPanda
             }
             p=view.transform.position+delta*fraction;scale*=fraction*1.12f;
         }
-        void StartFlight(int id,int type,FlightKind kind,Vector3 start,Quaternion from,float scale,Vector3 end,Quaternion to,float endScale,float delay=0,bool completed=false,List<Vector3> dropPath=null)
+        void StartFlight(int id,int type,FlightKind kind,Vector3 start,Quaternion from,float scale,Vector3 end,Quaternion to,float endScale,float delay=0,bool completed=false,List<Vector3> dropPath=null,bool singlePlacement=false)
         {
             StopFlight(id);
             if(kind==FlightKind.Place||kind==FlightKind.Drop)world.SetHidden(id,true);
@@ -175,7 +183,9 @@ namespace CatPanda
             if(kind==FlightKind.Place)
             {
                 flight.floorComplete=floor.PlacedCount==floor.ToyCount;
-                if(delay==0)FramePlacement(flight);
+                flight.travelTime=singlePlacement?SingleTravelTime:BatchTravelTime;
+                if(!singlePlacement)flight.delay+=BatchFrameTime;
+                if(delay==0)FramePlacement(flight,singlePlacement);
                 else t.gameObject.SetActive(false);
                 return;
             }
@@ -235,15 +245,15 @@ namespace CatPanda
                 var f=flights[i];
                 if(f.kind==FlightKind.Place)
                 {
-                    float travelAge=Time.time-f.started-FrameSlotTime-f.delay;
-                    if(f.delay>0 && travelAge<0)continue;
+                    float travelAge=Time.time-f.started-f.delay;
+                    if(!f.visual.gameObject.activeSelf && travelAge<0)continue;
                     if(!f.visual.gameObject.activeSelf)f.visual.gameObject.SetActive(true);
                     if(!f.launched)
                     {
                         HandPose(f.type,out f.start,out f.from,out f.scale);
                         f.launched=travelAge>=0;
                     }
-                    f.progress=Mathf.Clamp01(travelAge/PlaceTravelTime);
+                    f.progress=Mathf.Clamp01(travelAge/f.travelTime);
                 }
                 float p=f.progress;
                 if(f.kind==FlightKind.Magnet && p<=0)continue;

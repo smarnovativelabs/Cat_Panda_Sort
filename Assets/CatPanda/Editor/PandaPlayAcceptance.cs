@@ -188,6 +188,18 @@ namespace CatPanda.Editor
                     entry.World.FirstViewReady && entry.View.enabled && Camera.main == entry.View && entry.Player.enabled,
                     "The bootstrap did not hand control to the shop camera, renderer and player.");
                 Require(entry.Floor.ToyCount == 6860 && entry.Floor.PlacedCount == 0, "Unexpected starting inventory.");
+                Require(Vector3.Distance(entry.Player.transform.position,PandaFloor.Spawn)<.1f,"Fresh start missed the baked spawn.");
+                var ray=entry.View.ViewportPointToRay(new Vector3(.5f,.5f));
+                entry.World.AimRack(ray,3.5f,out float reach);
+                Require(entry.World.AimToy(ray,reach)==0,"First crosshair did not point at Mochi Panda.");
+                foreach(var name in new[]{"Pause","Floor progress • All items","Store","Interact"})
+                {
+                    var button=ButtonIn("Sorting HUD",name);
+                    float size=name=="Interact"?122:68;
+                    Require(((RectTransform)button.transform.Find("Face")).rect.size==Vector2.one*size,
+                        "Wrong HUD button size: "+name);
+                }
+                Debug.Log("PANDA_START_PASS | HUD sizes and direct first ray at "+entry.Player.transform.position);
                 nextStep = EditorApplication.timeSinceStartup + .8;
                 firstFrame = Time.frameCount;
                 step = 2;
@@ -321,8 +333,30 @@ namespace CatPanda.Editor
             }
             else if(step==25)
             {
+                PandaServices.Instance.ShowRewardConfirmation(SupplyKind.Cash,30);
+                Require(GameObject.Find("Store message").GetComponent<Text>().text=="+30 Cash added!","Missing cash confirmation.");
                 ButtonIn("Cat Panda services UI","Close").onClick.Invoke();
-                firstFrame=Time.frameCount;step=18;
+                NextPanelStep(139,.3f);
+            }
+            else if(step==139)
+            {
+                if(GameObject.Find("Modal backdrop"))return;
+                PandaServices.Instance.ShowRewardConfirmation(SupplyKind.Cash,30);
+                PressHud("Store");
+                Require(GameObject.Find("Store message").GetComponent<Text>().text=="","Reopened store replayed an old ad reward.");
+                PandaServices.Instance.ShowRewardConfirmation(SupplyKind.Cash,30);
+                NextPanelStep(140,.4f);
+            }
+            else if(step==140)
+            {
+                Require(GameObject.Find("Store message").GetComponent<Text>().text=="+30 Cash added!","Reward hidden too soon.");
+                NextPanelStep(141,2.6f);
+            }
+            else if(step==141)
+            {
+                Require(GameObject.Find("Store message").GetComponent<Text>().text=="","Reward stayed on the paused Store.");
+                Debug.Log("PANDA_REWARD_UI_PASS | close, late callback, reopen, timed expiry");
+                PressPage("Close");NextPanelStep(18,.25f);
             }
             else if(step==18)
             {
@@ -413,7 +447,8 @@ namespace CatPanda.Editor
                 // Resolve the live HUD hit before moving its parent. Test the throw
                 // from the same clear aisle used by the original drop regression.
                 var feet=PandaFloor.Spawn;feet.y=entry.Player.transform.position.y;
-                entry.Player.SetEditorView(feet,feet+Vector3.up*PandaPlayer.EyeHeight+Quaternion.Euler(25,3.7f,0)*Vector3.forward);
+                entry.Player.SetEditorView(feet,feet+Vector3.up*PandaPlayer.EyeHeight+
+                    Quaternion.Euler(PandaFloor.SpawnLook.y,PandaFloor.SpawnLook.x,0)*Vector3.forward);
                 UnityEngine.EventSystems.ExecuteEvents.Execute(button,tap,UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
                 UnityEngine.EventSystems.ExecuteEvents.Execute(button,tap,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
                 Require(entry.Floor.InventoryCount==0 && entry.Floor.PlacedCount==0 &&
@@ -824,12 +859,13 @@ namespace CatPanda.Editor
             // Use the capture target's projection while the ordinary HUD positions the pin.
             if(!string.IsNullOrWhiteSpace(captureDirectory))entry.View.aspect=1280f/720f;
             var floor=entry.Floor;
-            Require(floor.TryPlacementPose(cueToy,cueRack,out _),"No preview pose.");
+            Require(floor.TryPlacementPose(cueToy,cueRack,out var preview),"No preview pose.");
             var front=floor.RackRotation(cueRack)*Vector3.forward;
             var basePoint=floor.RackBase(cueRack);
             var feet=basePoint+front*1.22f;
             feet.y=.04f;
-            entry.Player.SetEditorView(feet,entry.World.RackPosition(cueRack));
+            // Cover both cases: a centered high slot, and a slot below the aimed board.
+            entry.Player.SetEditorView(feet,floor.ToyType(cueToy)==1?preview.position:entry.World.RackPosition(cueRack));
             firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.55;
         }
         static void CheckPlacementCue()
@@ -838,6 +874,10 @@ namespace CatPanda.Editor
             if(step==47||step==49)
             {
                 ButtonIn("Sorting HUD","Interact").onClick.Invoke();
+                var expectedTiming=new Vector2(step==47?0:.20f,.30f);
+                Require(entry.Player.EditorPlacementTiming==expectedTiming,
+                    "Single Place delay/travel "+entry.Player.EditorPlacementTiming+" expected "+expectedTiming);
+                Debug.Log("PANDA_SINGLE_PLACE_PASS | delay and travel "+entry.Player.EditorPlacementTiming);
                 Require(entry.Floor.ItemRack(cueToy)==cueRack && entry.World.EditorGhostRack==cueRack &&
                     entry.World.EditorGhostMatrix==previewBeforeTap,"The landing cue moved when the toy left the hand.");
                 var model=PandaArt.Load().toys[entry.Floor.ToyType(cueToy)];

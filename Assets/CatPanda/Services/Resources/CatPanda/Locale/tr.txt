@@ -495,3 +495,4 @@ More cash needed	Eksik nakit
 Loading	Yükleniyor
 Please wait	Lütfen bekleyin
 INTERNET REQUIRED	İNTERNET GEREKLİ
++{0} Cash added!	+{0} nakit eklendi!

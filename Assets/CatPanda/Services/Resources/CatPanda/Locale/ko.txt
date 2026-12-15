@@ -496,3 +496,4 @@ More cash needed	부족한 캐시
 Loading	불러오는 중
 Please wait	잠시만 기다려 주세요
 INTERNET REQUIRED	인터넷 연결 필요
++{0} Cash added!	현금 {0} 획득!

@@ -493,3 +493,4 @@ More cash needed	Dinero que falta
 Loading	Cargando
 Please wait	Espera un momento
 INTERNET REQUIRED	SE NECESITA INTERNET
++{0} Cash added!	¡Se añadieron {0} de efectivo!

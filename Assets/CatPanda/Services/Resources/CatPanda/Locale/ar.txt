@@ -495,3 +495,4 @@ More cash needed	المبلغ المتبقي
 Loading	جارٍ التحميل
 Please wait	يرجى الانتظار
 INTERNET REQUIRED	الاتصال بالإنترنت مطلوب
++{0} Cash added!	تمت إضافة {0} نقدًا!

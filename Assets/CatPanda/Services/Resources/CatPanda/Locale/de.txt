@@ -483,3 +483,4 @@ Loading	Wird geladen
 Please wait	Bitte warten
 INTERNET REQUIRED	INTERNET ERFORDERLICH
 Your progress is saved. Reconnect to continue.	Dein Fortschritt ist gespeichert. Verbinde dich erneut, um weiterzuspielen.
++{0} Cash added!	+{0} Bargeld erhalten!

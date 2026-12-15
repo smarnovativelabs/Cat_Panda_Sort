@@ -228,7 +228,20 @@ namespace CatPanda
         void LoadAd(){if(initializedAds&&consent&&consent.CanRequestAds){LabTelemetry.Event("ad_request","rewarded");MaxSdk.LoadRewardedAd(settings.RewardedId);}}
         void OnReward(string id,MaxSdkBase.Reward reward,MaxSdkBase.AdInfo info)
         {if(id!=settings.RewardedId||rewardToken==null||rewardGranted)return;rewardGranted=true;SaveAdReward();}
-        void SaveAdReward(){if(session&&session.Initialized&&session.JournalReward(rewardKind,rewardAmount,rewardToken)){Status="Reward added!";LabTelemetry.Event("reward_ad_completed",rewardKind.ToString(),rewardAmount);}else{Status="Reward saving. Please wait.";if(rewardSaveRetry==null)rewardSaveRetry=StartCoroutine(RetryAdReward());}}
+        void SaveAdReward()
+        {
+            if(session&&session.Initialized&&session.JournalReward(rewardKind,rewardAmount,rewardToken))
+            {
+                Status="";
+                session.ShowRewardConfirmation(rewardKind,rewardAmount);
+                LabTelemetry.Event("reward_ad_completed",rewardKind.ToString(),rewardAmount);
+            }
+            else
+            {
+                Status="Reward saving. Please wait.";
+                if(rewardSaveRetry==null)rewardSaveRetry=StartCoroutine(RetryAdReward());
+            }
+        }
         // A rewarded video also restarts the automatic interstitial clock, so players never get two ads back to back.
         void OnAdHidden(string id,MaxSdkBase.AdInfo info){if(id!=settings.RewardedId)return;LabTelemetry.Event("ad_closed","rewarded");ResetInterstitialTimer();if(rewardToken==null)return;QueueRewardClose();LoadAd();}
         void EndReward(){busy=false;if(!rewardGranted)Status="Video closed. Reward requires completion.";if(rewardSaveRetry==null){rewardToken=null;rewardGranted=false;}else{busy=true;QueueRewardClose();}}

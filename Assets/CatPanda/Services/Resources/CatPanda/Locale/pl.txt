@@ -494,3 +494,4 @@ More cash needed	Brakująca kwota
 Loading	Ładowanie
 Please wait	Proszę czekać
 INTERNET REQUIRED	WYMAGANY INTERNET
++{0} Cash added!	Dodano {0} gotówki!

@@ -237,8 +237,13 @@ def _available(obstacles, x0, z0, x1, z1):
     return True
 
 
+# Match PandaFloor.Spawn. Face the middle of the wall shelf along +Z.
+SPAWN = (-7.84, 33.75)
+STARTER = (SPAWN[0], SPAWN[1] + 2.71, 180.0)
+
+
 def _clear_spawn(x, z, u, v, hx, hz):
-    dx, dz = (-6.9 - x, 30.35 - z)
+    dx, dz = (SPAWN[0] - x, SPAWN[1] - z)
     if abs(dx) > 1.1 or abs(dz) > 1.1:
         return True
     # Reserve only the walker's physical capsule and the displacement wave. Toys can
@@ -256,7 +261,8 @@ def _ground_clear(available, toy_id, x, z, u, v, hx, hz, ex, ez):
     if not available(x - ex, z - ez, x + ex, z + ez):
         return False
     # Preserve the starter panda's direct pickup ray at its pin near the north wall.
-    return not (toy_id and abs(x + 6.73) < ex + 0.035 and z + ez > 32.58 and z - ez < 33.0)
+    return not (toy_id and abs(x - STARTER[0]) < ex + .21
+                and z + ez > STARTER[1] - .52 and z - ez < STARTER[1] + .18)
 
 
 def overlaps(a, b):
@@ -390,7 +396,7 @@ def make_piles(dims, counts, order, rack_bodies=None):
                 edge_candidates.append((index, side))
         poses[toy_id] = (t, toy_id, x, z, yaw % 360)
         return True
-    if not place(0, -6.72, 33.12, 184.0):
+    if not place(0, *STARTER):
         raise ValueError('Starter clashes with store geometry')
     sites = []
     alpha, beta = (0.7548776662466927, 0.5698402909980532)
@@ -853,7 +859,7 @@ def _repack_rows(poses, dims, rack_bodies, families):
     raise RuntimeError('Cannot stagger the packed aisles.')
 
 
-def _mix_ground(poses, dims, rack_bodies, families, radius):
+def _mix_ground(poses, dims, rack_bodies, families, radius, mix_start=False):
     """Break up same-family chains while retaining toy IDs and the starter pickup."""
     widths = [d[0] * .75 for d in dims]
     depths = [d[2] * .75 for d in dims]
@@ -880,7 +886,15 @@ def _mix_ground(poses, dims, rack_bodies, families, radius):
                 adjacent[j].append(i)
         bins[cell(x, z)].append(i)
     # Free the most crowded positions first, leaving harmless singles and pairs in place.
+    # An in-place bake can move the start without rerolling unrelated piles.
+    # Only move toys in the new capsule, pickup lane or starter footprint.
     moving = set()
+    for i, (t, _, x, z, yaw) in enumerate(poses):
+        if not i or abs(x - SPAWN[0]) > 1.1 or not SPAWN[1]-1.1 < z < STARTER[1]+1.1:
+            continue
+        shape = _footprint(x, z, yaw, widths[t], depths[t])
+        if not _ground_clear(available, i, *shape):
+            moving.add(i)
     degree = list(map(len, adjacent))
     for level in range(max(degree, default=0), 1, -1):
         for i in range(1, len(poses)):
@@ -911,7 +925,7 @@ def _mix_ground(poses, dims, rack_bodies, families, radius):
     ids.sort(key=lambda i: -(widths[poses[i][0]] * depths[poses[i][0]]) * rng.uniform(.85, 1.15))
     for i in ids:
         t, support = poses[i][:2]
-        for attempt in range(50000):
+        for attempt in range(180000):
             former, _, x, z, yaw = rng.choice(vacancies)
             if attempt < 120 and families[former] == family[i]:
                 continue
@@ -939,6 +953,13 @@ def _mix_ground(poses, dims, rack_bodies, families, radius):
                     gap = -gap
                 slide = rng.uniform(-hz, hz)
                 x, z = ax + u*gap - v*slide, az + v*gap + u*slide
+            # Reuse the previous spawn and panda vacancies first during a migration.
+            if mix_start and attempt < 400:
+                x, z, yaw = (-6.9, 30.35, 0.) if attempt % 2 == 0 else (-6.72, 33.12, 184.)
+                if attempt > 1:
+                    x += rng.uniform(-.24, .24)
+                    z += rng.uniform(-.24, .24)
+                    yaw = rng.randrange(4) * 90
             shape = _footprint(x, z, yaw, widths[t] + .0003, depths[t] + .0003)
             if not _ground_clear(available, i, *shape):
                 continue
@@ -1004,6 +1025,9 @@ def rebuild(source, *, mix_existing=False):
         poses = list(toy.iter_unpack(source[position:]))
         if any(p[1] != i for i, p in enumerate(poses)):
             raise ValueError('Mixing in place requires a baked single-layer floor.')
+        if names[poses[0][0]] != 'Mochi Panda':
+            raise ValueError('The first toy should be Mochi Panda.')
+        poses[0] = (*poses[0][:2], *STARTER)
     else:
         poses = make_piles(dims, [order.count(t) for t in range(25)], order, rack_bodies)
     families = [n.split()[-1] if n.endswith((' Ruby', ' Starberry', ' Truffle')) else n for n in names]
@@ -1011,7 +1035,7 @@ def rebuild(source, *, mix_existing=False):
     # Use the same precision as the Unity floor when checking consecutive spacing passes.
     for radius in (.60, .68):
         poses = [toy.unpack(toy.pack(*pose)) for pose in poses]
-        poses = _mix_ground(poses, dims, rack_bodies, families, radius)
+        poses = _mix_ground(poses, dims, rack_bodies, families, radius, mix_existing)
     return source[:position] + b''.join(toy.pack(*pose) for pose in poses)
 
 

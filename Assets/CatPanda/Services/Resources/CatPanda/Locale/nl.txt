@@ -484,3 +484,4 @@ Loading	Laden
 Please wait	Even geduld
 INTERNET REQUIRED	INTERNET VEREIST
 Your progress is saved. Reconnect to continue.	Je voortgang is opgeslagen. Maak opnieuw verbinding om door te gaan.
++{0} Cash added!	+{0} geld erbij!
