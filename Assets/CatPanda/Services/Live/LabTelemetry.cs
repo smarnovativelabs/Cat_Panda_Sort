@@ -34,9 +34,10 @@ namespace CatPanda
         [Serializable] sealed class StoreReceipt{public string Store,TransactionID,Payload;}
         [Serializable] sealed class GoogleReceipt{public string json,signature;}
         [Serializable] sealed class AdRevenueData{public double revenue;public string ad_revenue_currency="USD",country,network_name,ad_unit_id,format,placement,network_placement,creative_id,revenue_precision;}
-        public static bool AnalyticsAllowed=>PlayerPrefs.GetInt("CatPanda.AnalyticsConsent",0)==1;
-        public static bool AttributionAllowed=>PlayerPrefs.GetInt("CatPanda.AttributionConsent",0)==1;
-        public static bool DiagnosticsAllowed=>PlayerPrefs.GetInt("CatPanda.DiagnosticsConsent",0)==1;
+        // Match Lab Sorting for new installs. Keep explicit opt-outs from the old Privacy page.
+        public static bool AnalyticsAllowed=>PlayerPrefs.GetInt("CatPanda.AnalyticsConsent",1)==1;
+        public static bool AttributionAllowed=>PlayerPrefs.GetInt("CatPanda.AttributionConsent",1)==1;
+        public static bool DiagnosticsAllowed=>PlayerPrefs.GetInt("CatPanda.DiagnosticsConsent",1)==1;
         public static event Action<string> Observed;
         bool Live=>settings&&settings.enableLiveServices&&!Application.isEditor;
         internal bool ReadyForAttribution(RuntimePlatform platform)
@@ -83,8 +84,9 @@ namespace CatPanda
                         if(completed.GetAwaiter().GetResult()==DependencyStatus.Available)
                         {
                             app=FirebaseApp.DefaultInstance;
-                            ready=true;ApplyChoices();
+                            ApplyChoices();
                             Crashlytics.ReportUncaughtExceptionsAsFatal=true;Crashlytics.SetCustomKey("game","cat_panda_sort");
+                            ready=true;
                         }
                     }
                 }
@@ -110,16 +112,18 @@ namespace CatPanda
             if(outbox.Add(message)){dirty=true;if(message.kind!="event")Persist();}
         }
         bool Persist(){if(!dirty)return true;if(!outbox.Save(OutboxPath))return false;dirty=false;return true;}
+        static void ConfigureFirebase()
+        {
+            FirebaseAnalytics.SetConsent(new System.Collections.Generic.Dictionary<ConsentType,ConsentStatus>{
+                {ConsentType.AnalyticsStorage,AnalyticsAllowed?ConsentStatus.Granted:ConsentStatus.Denied},
+                {ConsentType.AdStorage,ConsentStatus.Denied},{ConsentType.AdUserData,ConsentStatus.Denied},{ConsentType.AdPersonalization,ConsentStatus.Denied}});
+            FirebaseAnalytics.SetAnalyticsCollectionEnabled(AnalyticsAllowed);
+            Crashlytics.IsCrashlyticsCollectionEnabled=DiagnosticsAllowed;
+        }
         public void ApplyChoices()
         {
             if(!Live)return;
-            if(ready){
-                FirebaseAnalytics.SetConsent(new System.Collections.Generic.Dictionary<ConsentType,ConsentStatus>{
-                    {ConsentType.AnalyticsStorage,AnalyticsAllowed?ConsentStatus.Granted:ConsentStatus.Denied},
-                    {ConsentType.AdStorage,ConsentStatus.Denied},{ConsentType.AdUserData,ConsentStatus.Denied},{ConsentType.AdPersonalization,ConsentStatus.Denied}});
-                FirebaseAnalytics.SetAnalyticsCollectionEnabled(AnalyticsAllowed);
-                Crashlytics.IsCrashlyticsCollectionEnabled=DiagnosticsAllowed;
-            }
+            if(app!=null)ConfigureFirebase();
             if(tenjin&&!AttributionAllowed){tenjin.OptOut();Destroy(tenjin.gameObject);tenjin=null;}
             if(outbox!=null){
                 foreach(var message in outbox.messages){message.firebaseSent|=!AnalyticsAllowed;message.tenjinSent|=!AttributionAllowed;}
@@ -198,6 +202,10 @@ namespace CatPanda
             if(data.itemCount>0)fields.Add(new Parameter("item_count",(long)data.itemCount));
             if(!string.IsNullOrEmpty(data.tutorialStep))fields.Add(new Parameter("tutorial_step",data.tutorialStep));
             if(!string.IsNullOrEmpty(data.milestone))fields.Add(new Parameter("milestone",data.milestone));
+            if(!string.IsNullOrEmpty(data.screen))fields.Add(new Parameter("game_screen",data.screen));
+            if(!string.IsNullOrEmpty(data.reason))fields.Add(new Parameter("reason",data.reason));
+            if(!string.IsNullOrEmpty(data.lastAction))fields.Add(new Parameter("last_action",data.lastAction));
+            if(data.carriedCount>=0)fields.Add(new Parameter("carried_count",(long)data.carriedCount));
             return fields.ToArray();
         }
         // Called only after receipt verification and durable reward delivery, before

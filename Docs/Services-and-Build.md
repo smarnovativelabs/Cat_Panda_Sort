@@ -63,7 +63,9 @@ Each game's MAX units need their own dashboard network mappings. Verify the reso
 
 ## Firebase toy-sorting event matrix
 
-`PandaServices` captures gameplay parameters when an action succeeds. The outbox retains these values through delayed delivery. Each gameplay event carries `floor_id`, `sorted_count`, `quality_tier` and `elapsed_seconds`. Elapsed time counts focused gameplay in the visit, or the duration of the opening shot when skipped. Firebase follows analytics consent and Tenjin follows attribution consent.
+`PandaServices` captures gameplay parameters when an action succeeds. The outbox retains these values through delayed delivery. Each gameplay event carries `floor_id`, `sorted_count`, `quality_tier` and `elapsed_seconds`. Elapsed time counts focused gameplay in the visit, or the duration of the opening shot when skipped.
+
+The Android manifest keeps collection off until runtime initialization. Fresh installs use Lab Sorting's enabled defaults for Analytics, Tenjin and Crashlytics. An explicit off choice saved by the old Privacy page still disables its respective service. Firebase ad storage, ad user data and ad personalization stay denied. MAX uses its existing UMP flow. iOS attribution still requires ATT authorization.
 
 | Event | Trigger and extra parameters | Repeat behavior |
 | --- | --- | --- |
@@ -73,8 +75,11 @@ Each game's MAX units need their own dashboard network mappings. Verify the reso
 | `tutorial_skip`, `tutorial_complete` | Skip or finish the three tool explanations after placement. Includes `tutorial_step`. | Once per run. A stable journal ID protects the three-cash reward. |
 | `first_pick`, `first_place` | First successful manual pickup or placement. Includes the stable `toy_type`, such as `mochi_panda`. | Once per saved first-event preference |
 | `rack_assigned`, `rack_complete` | First accepted toy or last slot in a physical rack. Includes `rack_id` and `toy_type`. | Each forward rack transition |
-| `booster_used` | Successful Search, Magnet collection or guide activation. Includes `booster_type`, `toy_type` and `item_count`. | Failed actions and hiding the guide generate zero use events. |
-| `sorting_progress`, `sorting_milestone`, `floor_complete` | Each 100 total placements, an earned milestone, or the last of 6,600 placements. Milestones include `milestone`. | Restored counts continue from the save. Journal replay emits zero gameplay events. |
+| `booster_used` | Successful Search or Magnet collection. Includes `booster_type`, `toy_type` and `item_count`. | Failed actions do not count. |
+| `store_open`, `store_close` | Opening and leaving the Store. On open, `game_screen` identifies the source. | One pair per visit. Redraws and checkout wait screens stay in the same visit. |
+| `rack_ride_start`, `rack_ride_complete`, `rack_ride_cancel`, `rack_ride_failed`, `rack_ride_no_cash` | Trip started, reached target, interrupted, unavailable, or insufficient funds. Includes `toy_type`, `rack_id` when known, and `tutorial_step` during a lesson. | A rejected request has no start. Paid completion follows a successful fare deduction. |
+| `progress_snapshot` | Background or quit while bound to a floor. Includes `reason`, `game_screen`, `last_action`, `carried_count` and the current tutorial step when applicable. | Suppress duplicate pause notifications. A background transition can include a temporary interruption for an ad or checkout. An abrupt process kill may produce no snapshot. |
+| `sorting_progress`, `sorting_milestone`, `floor_complete` | Each 100 total placements, an earned milestone, or the last of 6,860 placements. Milestones include `milestone`. | Restored counts continue from the save. Journal replay emits zero gameplay events. |
 | `ad_display_failed` | MAX display failure for a configured unit. Existing analytics fields carry the format and provider error code. | The handler continues its retry or reward-recovery path. |
 | `ad_impression`, `panda_purchase_delivered` | MAX paid callback and verified purchase delivery. Parameters identify the ad network, unit and format, or the item and transaction ID, with currency and value. | Purchase transaction IDs are deduplicated. Firebase and Tenjin have independent outbox flags. Device DebugView is needed to check overlap with automatic SDK reporting. |
 

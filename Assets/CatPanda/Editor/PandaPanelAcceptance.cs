@@ -210,9 +210,14 @@ namespace CatPanda.Editor
                     Require(GameObject.Find("Missing cash") && !GameObject.Find("Store viewport"),"Unfunded bundle skipped cash panel.");
                     PressPage("Close");NextPanelStep(130,.45f);break;
                 case 130:
+                    rideStartsBefore=EventCount("rack_ride_start");
+                    rideCancelsBefore=EventCount("rack_ride_cancel");
+                    rideCompletionsBefore=EventCount("rack_ride_complete");
                     PressHud("Rack ride");
                     NextPanelStep(131);break;
                 case 131:
+                    Require(observed.Contains("rack_ride_no_cash") && EventCount("rack_ride_start")==rideStartsBefore,
+                        "Unfunded ride should report a shortfall without counting a trip.");
                     Require(GameObject.Find("Missing cash") && !GameObject.Find("Store viewport"),"Unfunded ride skipped cash panel.");
                     Require(!entry.View.GetComponentInChildren<ParticleSystem>(),"Unfunded ride started speed lines.");
                     Capture("cash-required");NextPanelStep(132,.05f);break;
@@ -332,6 +337,9 @@ namespace CatPanda.Editor
                     if(Time.time-rideClock<2.9f)return;
                     recordingRide=false;Time.captureFramerate=0;
                     CheckRideSave(entry);
+                    Require(EventCount("rack_ride_start")==rideStartsBefore+3 && EventCount("rack_ride_cancel")==rideCancelsBefore+2 &&
+                        EventCount("rack_ride_complete")==rideCompletionsBefore+1,"Unexpected rack ride analytics counts.");
+                    Debug.Log("PANDA_RIDE_TELEMETRY_PASS | shortfall, three starts, two cancellations and one arrival");
                     Debug.Log("PANDA_RACK_RIDE_PASS | automatic guide, cash shortfall panel then Store, single cash grant, cancelled trip free, travel "+rideTravel.ToString("F1")+" m, fare "+PandaFloor.RackRidePrice+", Place on arrival; frames="+rideVideoFrame);
                     entry.Player.SetEditorView(PandaFloor.Spawn,PandaFloor.Spawn+new Vector3(0,.40f,3));
                     NextPanelStep(60,2.0f);break;
@@ -497,6 +505,7 @@ namespace CatPanda.Editor
                 case 93: PressPage("Continue playing");NextPanelStep(94);break;
                 case 94:
                     Require(!GameObject.Find("Modal backdrop")&&PandaServices.Instance.GetComponent<SupplyCommerce>().PurchaseBusy,"Resuming interrupted the pending purchase.");
+                    Require(EventCount("store_open")==EventCount("store_close"),"Checkout left an unpaired Store visit.");
                     MockStoreWait(false,0);
                     Debug.Log("PANDA_CHECKOUT_UI_PASS | simulated store response, resolution and delayed resume; no purchase initiated");
                     PressHud("Satchel");NextPanelStep(81);break;

@@ -30,6 +30,13 @@ namespace CatPanda
         CanvasGroup modalGroup;
         ScrollRect storeScroll;
         float storePosition;
+        bool storeVisit;
+        void EndStoreVisit()
+        {
+            if(!storeVisit)return;
+            storeVisit=false;
+            if(Initialized)TrackGameplay("store_close",GameplayData());
+        }
         static RectTransform Rect(string name,Transform parent,float l,float b,float r,float t)
         {
             var rt=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();rt.SetParent(parent,false);
@@ -183,6 +190,15 @@ namespace CatPanda
         void OpenSettings(){menu=true;if(Player)Player.SetMenu(true);ShowPage(choosingLanguage?Page.Languages:Page.Pause);}
         void ShowPage(Page target)
         {
+            // Store redraws and the temporary checkout screen belong to the same visit.
+            if(target==Page.Store && !storeVisit && Initialized)
+            {
+                storeVisit=true;
+                var opened=GameplayData();
+                opened.screen=card?page.ToString().ToLowerInvariant():"gameplay";
+                TrackGameplay("store_open",opened);
+            }
+            else if(target!=Page.Store && target!=Page.PurchaseWait)EndStoreVisit();
             bool animate=!card || page!=target;
             if(target==Page.Languages&&animate)pendingLanguage=Mathf.Max(0,Array.IndexOf(Codes,Language));
             if(page==Page.Store && storeScroll)storePosition=storeScroll.horizontalNormalizedPosition;
@@ -439,6 +455,7 @@ namespace CatPanda
         }
         void FinishClose()
         {
+            EndStoreVisit();
             DestroyPanel();menu=false;closedFrame=Time.frameCount;
             if(Player)Player.SetMenu(ConnectionBlocked);
             ReviewAfterCompletion();

@@ -9,7 +9,8 @@ namespace CatPanda
     internal sealed class PandaGameplayEvent
     {
         public int floorId=1, sortedCount, rackId=-1, itemCount;
-        public string toyType,qualityTier,booster,tutorialStep,milestone;
+        public string toyType,qualityTier,booster,tutorialStep,milestone,screen,reason,lastAction;
+        public int carriedCount=-1;
         public double elapsedSeconds;
     }
 
@@ -26,6 +27,8 @@ namespace CatPanda
         bool menu, choosingLanguage, reviewOnDismiss;
         int closedFrame=-1;
         float playedSeconds;
+        bool backgrounded;
+        string lastAction;
         static double pendingIntroSkip=-1;
         LabServiceSettings settings;
 #if CATPANDA_LIVE_SERVICES
@@ -67,6 +70,7 @@ namespace CatPanda
             if(self.ConnectionBlocked && self.connectionGate)player.SetMenu(true);
             self.UpdateConnection();
             self.playedSeconds=0;
+            self.lastAction="floor_start";
             self.ApplyFonts();
             if(pendingIntroSkip>=0)
             {
@@ -83,6 +87,7 @@ namespace CatPanda
         {
             if(!Instance||Instance.Player!=player)return;
             var self=Instance;
+            self.EndStoreVisit();
             if(player){player.Train(Lesson.None);player.Feedback-=self.OnFeedback;player.SettingsRequested=null;player.CatalogueRequested=null;player.CapacityRequested=null;player.StoreRequested=null;player.CashRequired=null;player.RefillRequested=null;player.ExternalMenuOpen=null;player.Translate=null;if(self.menu)player.SetMenu(false);}
             self.Player=null;self.balance=null;self.grant=null;self.menu=false;self.choosingLanguage=false;self.reviewOnDismiss=false;
             self.DestroyPanel();self.ClearGuidance();
@@ -131,6 +136,7 @@ namespace CatPanda
         }
         void OnFeedback(string name,int variant,int n)
         {
+            lastAction=name;
             TutorialAction(name);
             if(name=="pick"||name=="place")
             {
@@ -155,7 +161,11 @@ namespace CatPanda
                     TrackGameplay(name,category);
                 }
             }
-            if(name=="rack_assigned"||name=="rack_complete")data.rackId=n;
+            if(name=="rack_assigned"||name=="rack_complete"||name.StartsWith("rack_ride_",StringComparison.Ordinal))
+            {
+                data.rackId=n;
+                if(TutorialActive)data.tutorialStep=lesson.ToString().ToLowerInvariant();
+            }
             TrackGameplay(name,data);
             if(name=="floor_complete"){
                 reviewOnDismiss=CanInterruptGameplay&&!PlayerPrefs.HasKey("CatPanda.ReviewRequested");
@@ -180,6 +190,30 @@ namespace CatPanda
         {
             return new PandaGameplayEvent{sortedCount=Player.Stock.PlacedCount,elapsedSeconds=playedSeconds,
                 toyType=variant<0?null:Player.Stock.AnalyticsToyType(variant),qualityTier=ActiveQuality.ToLowerInvariant()};
+        }
+        // A background transition is a progress snapshot, not proof of abandonment.
+        void ProgressSnapshot(string reason)
+        {
+            if(!Initialized)return;
+            var data=GameplayData();
+            data.reason=reason;
+            data.lastAction=lastAction;
+            data.carriedCount=Player.Stock.InventoryCount;
+            data.screen=ConnectionBlocked?"offline":menu?page.ToString().ToLowerInvariant():"gameplay";
+            if(TutorialActive)data.tutorialStep=lesson.ToString().ToLowerInvariant();
+#if CATPANDA_LIVE_SERVICES
+            if(commerce && commerce.Busy)data.screen=commerce.PurchaseBusy?"checkout":"ad";
+#endif
+            TrackGameplay("progress_snapshot",data);
+        }
+        void OnApplicationPause(bool paused)
+        {
+            if(paused&&!backgrounded)ProgressSnapshot("background");
+            backgrounded=paused;
+        }
+        void OnApplicationQuit()
+        {
+            if(!backgrounded)ProgressSnapshot("quit");
         }
         static void TrackGameplay(string name,PandaGameplayEvent data)
         {

@@ -27,7 +27,14 @@ namespace CatPanda.Editor
         static Vector3 stockedView;
         static PandaOpeningStock[] openingBays;
         static readonly HashSet<string> observed=new HashSet<string>();
-        static void Observe(string name,string context,double value){observed.Add(name);}
+        static readonly Dictionary<string,int> eventCounts=new Dictionary<string,int>();
+        static int EventCount(string name)=>eventCounts.TryGetValue(name,out int count)?count:0;
+        static void Observe(string name,string context,double value)
+        {
+            observed.Add(name);
+            eventCounts[name]=EventCount(name)+1;
+        }
+        static int storeVisitsBefore,storeClosesBefore,rideStartsBefore,rideCancelsBefore,rideCompletionsBefore;
         static bool hasRenderHook;
         static readonly Queue<string> pendingCaptures=new Queue<string>();
         static int step, firstFrame, destinationRack;
@@ -47,6 +54,9 @@ namespace CatPanda.Editor
         public static void Run()
         {
             if (!Application.isBatchMode) throw new InvalidOperationException("Use a batch editor to isolate this run.");
+#if CATPANDA_LIVE_SERVICES
+            PandaTelemetryChecks.Run();
+#endif
             var scene = AssetDatabase.LoadAssetAtPath<SceneAsset>(PandaBoot.StartScene);
             if (!scene) throw new FileNotFoundException("Missing configured bootstrap.", PandaBoot.StartScene);
             if (!string.IsNullOrWhiteSpace(captureDirectory))
@@ -322,6 +332,8 @@ namespace CatPanda.Editor
             else if(step==15)
             {
                 if(GameObject.Find("Modal backdrop"))return;
+                storeVisitsBefore=EventCount("store_open");
+                storeClosesBefore=EventCount("store_close");
                 ButtonIn("Sorting HUD","Store").onClick.Invoke();
                 Require(ButtonIn("Cat Panda services UI","Close"),"HUD Store did not open.");
                 firstFrame=Time.frameCount;nextStep=EditorApplication.timeSinceStartup+.55;step=24;return;
@@ -361,6 +373,17 @@ namespace CatPanda.Editor
             else if(step==18)
             {
                 if(GameObject.Find("Modal backdrop"))return;
+                Require(EventCount("store_open")==storeVisitsBefore+2 && EventCount("store_close")==storeClosesBefore+2,
+                    "Expected one open and close per Store visit.");
+                var services=PandaServices.Instance;
+                int snapshots=EventCount("progress_snapshot");
+                var pause=typeof(PandaServices).GetMethod("OnApplicationPause",
+                    System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                pause.Invoke(services,new object[]{true});
+                pause.Invoke(services,new object[]{true});
+                pause.Invoke(services,new object[]{false});
+                Require(EventCount("progress_snapshot")==snapshots+1,"Background progress missing or duplicated.");
+                Debug.Log("PANDA_STORE_TELEMETRY_PASS | two Store visits and one background snapshot");
                 var stock=Object.FindFirstObjectByType<PandaFloorEntry>().Floor;
                 int owned=stock.SupplyBalance("Search");
                 Require(owned==5 && stock.SupplyBalance("Magnet")==2,"Starter uses missing.");
